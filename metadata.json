@@ -1,0 +1,6 @@
+{
+  "name": "Blank Page",
+  "description": "A simple blank web page.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
