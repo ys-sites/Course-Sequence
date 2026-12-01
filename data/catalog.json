@@ -69,12 +69,12 @@
           "type": "core",
           "prereq": "None",
           "difficulty": {
-            "level": "hard",
-            "score": 4,
+            "level": "medium",
+            "score": 3,
             "hoursPerWeek": null,
-            "why": "Heavy drawings + weekly labs; Saleh: 'heavy course load and many assignments'",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
+            "why": "Exam is visual: views, point/line geometry, solid development and a mechanism sketch; fine if you are good at 3D visualization. Students recommend redoing assignments and past finals.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1ph23nk/",
             "bestTeacher": null,
             "worstTeacher": null
           },
@@ -297,11 +297,11 @@
             "level": "medium",
             "score": 3,
             "hoursPerWeek": null,
-            "why": "Reports + group work",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
+            "why": "Project management + engineering economics; math is mostly high-school level but time-value-of-money exam questions are tricky. Students say 3-4 full days of cramming for the whole course. Difficulty depends heavily on instructor.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1wd4xo6/",
+            "bestTeacher": "Shahram Sharifi",
+            "worstTeacher": "Shahin Karimidorabati"
           },
           "sections": [
             {
@@ -539,11 +539,11 @@
             "level": "medium",
             "score": 3,
             "hoursPerWeek": null,
-            "why": "Programming assignments + problem sets",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
+            "why": "Online/prerecorded; assignments, midterm and final are answer-based (MCQ/short answer). Difficulty depends heavily on instructor: reported easy with Gauthier, harsh with Wuthrich; a recent Hemami section complained about final grading.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/fxezre/",
+            "bestTeacher": "Pierre Gauthier",
+            "worstTeacher": "Rolf Wuthrich"
           },
           "sections": [
             {
@@ -590,13 +590,13 @@
           "prereq": "MATH 203 + PHYS 204",
           "difficulty": {
             "level": "hard",
-            "score": 5,
+            "score": 4,
             "hoursPerWeek": null,
-            "why": "Heavy assignments; Abi-Nader RMP difficulty 4.7",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
+            "why": "Students call it much harder/less intuitive than PHYS 204; exams unlike practice questions; Fall 2026 midterm averages around 54-68%; finals often curved.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1pfzh8r/",
+            "bestTeacher": "Mario d'Amico",
+            "worstTeacher": "Georges Abi-Nader"
           },
           "sections": [
             {
@@ -641,14 +641,14 @@
           "type": "core",
           "prereq": "Engineering Writing Test passed, or ENCS 272 with C- or higher",
           "difficulty": {
-            "level": "medium",
-            "score": 2,
+            "level": "easy",
+            "score": 1,
             "hoursPerWeek": null,
-            "why": "Weekly writing assignments",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
+            "why": "Light writing course ('nothing much to do') but attendance-heavy with compulsory tutorials and lots of take-home work; some students find it tedious. Grades vary a lot by section and TAs grade most assignments.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1hwr3nc/",
+            "bestTeacher": "Bassel Atallah",
+            "worstTeacher": "Paloma Holmes"
           },
           "sections": [
             {
@@ -877,12 +877,12 @@
           "type": "core",
           "prereq": "MECH 211 or MIAE 211",
           "difficulty": {
-            "level": "hard",
-            "score": 4,
+            "level": "medium",
+            "score": 3,
             "hoursPerWeek": null,
-            "why": "Heavy machine drawings + labs; Saleh: 'for 313 it is more material and longer exams, labs more tedious'",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
+            "why": "Students split: 'Not easy with a lot of materials to study for but doable' vs 'Class is hard af'; older posts call it 'not that difficult' and simpler than 211. Covers fits, tolerances, GD&T and gears/belts/chains; labs are four-hour drawing sessions.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1hv8uop/",
             "bestTeacher": null,
             "worstTeacher": null
           },
@@ -1036,11 +1036,11 @@
             "level": "medium",
             "score": 3,
             "hoursPerWeek": null,
-            "why": "Reports + group work",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
+            "why": "Project management + engineering economics; math is mostly high-school level but time-value-of-money exam questions are tricky. Students say 3-4 full days of cramming for the whole course. Difficulty depends heavily on instructor.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1wd4xo6/",
+            "bestTeacher": "Shahram Sharifi",
+            "worstTeacher": "Shahin Karimidorabati"
           },
           "sections": [
             {
@@ -1141,11 +1141,11 @@
             "level": "medium",
             "score": 3,
             "hoursPerWeek": null,
-            "why": "Programming assignments + problem sets",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
+            "why": "Online/prerecorded; assignments, midterm and final are answer-based (MCQ/short answer). Difficulty depends heavily on instructor: reported easy with Gauthier, harsh with Wuthrich; a recent Hemami section complained about final grading.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/fxezre/",
+            "bestTeacher": "Pierre Gauthier",
+            "worstTeacher": "Rolf Wuthrich"
           },
           "sections": [
             {
@@ -1191,14 +1191,14 @@
           "type": "core",
           "prereq": "Engineering Writing Test passed, or ENCS 272 with C- or higher",
           "difficulty": {
-            "level": "medium",
-            "score": 2,
+            "level": "easy",
+            "score": 1,
             "hoursPerWeek": null,
-            "why": "Weekly writing assignments",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
+            "why": "Light writing course ('nothing much to do') but attendance-heavy with compulsory tutorials and lots of take-home work; some students find it tedious. Grades vary a lot by section and TAs grade most assignments.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1hwr3nc/",
+            "bestTeacher": "Bassel Atallah",
+            "worstTeacher": "Paloma Holmes"
           },
           "sections": [
             {
@@ -1564,9 +1564,9 @@
             "level": "medium",
             "score": 3,
             "hoursPerWeek": null,
-            "why": "Lectures + tutorials + labs + manufacturing project (Fall 2023 course outline)",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
+            "why": "Fall 2026 midterm: 'didn't expect so many calculations. 45 mins was not enough time but the questions were fair.' Final allows a one-sided handwritten cheat sheet.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1xs1vnp/",
             "bestTeacher": null,
             "worstTeacher": null
           },
@@ -1708,9 +1708,9 @@
             "level": "medium",
             "score": 3,
             "hoursPerWeek": null,
-            "why": "Team product-design project",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
+            "why": "Mostly theory on bringing a product to market, design requirements and manufacturing, with a heavy team project.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/g0hwyi/",
             "bestTeacher": null,
             "worstTeacher": null
           },
@@ -1832,11 +1832,11 @@
             "level": "medium",
             "score": 3,
             "hoursPerWeek": null,
-            "why": "Programming assignments + problem sets",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
+            "why": "Online/prerecorded; assignments, midterm and final are answer-based (MCQ/short answer). Difficulty depends heavily on instructor: reported easy with Gauthier, harsh with Wuthrich; a recent Hemami section complained about final grading.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/fxezre/",
+            "bestTeacher": "Pierre Gauthier",
+            "worstTeacher": "Rolf Wuthrich"
           },
           "sections": [
             {
@@ -1882,12 +1882,12 @@
           "type": "core",
           "prereq": "ENCS 282 + ENGR 201 + ENGR 202",
           "difficulty": {
-            "level": "medium",
-            "score": 3,
+            "level": "easy",
+            "score": 2,
             "hoursPerWeek": null,
-            "why": "Readings and essays on technology and society",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
+            "why": "Mostly in-class discussion/group activities, a final project/presentation, easy midterm and final quiz. Students say it can be an A+ with modest effort.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1pg7bu6/",
             "bestTeacher": null,
             "worstTeacher": null
           },
@@ -2221,14 +2221,14 @@
           "type": "core",
           "prereq": "ENGR 371",
           "difficulty": {
-            "level": "medium",
-            "score": 3,
+            "level": "hard",
+            "score": 4,
             "hoursPerWeek": null,
-            "why": "Human factors; project + reports",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
+            "why": "Students say assignments are hard, grading is inconsistent and the project is very long; lectures are hard to hear or understand; short due-date notice.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/15twbbv/",
             "bestTeacher": null,
-            "worstTeacher": null
+            "worstTeacher": "Gerard Gouw"
           },
           "sections": [
             {
@@ -2283,13 +2283,13 @@
           "type": "elective",
           "prereq": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
           "difficulty": {
-            "level": "medium",
-            "score": 3,
+            "level": "easy",
+            "score": 1,
             "hoursPerWeek": null,
-            "why": "Entrepreneurship: business-plan project",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
+            "why": "Students call it 'chill' \u2014 chill midterm and final, project-based with team work (feasibility study + business plan). One 2026 commenter said fun but not low effort.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/gge14z/",
+            "bestTeacher": "Douglas Pratt",
             "worstTeacher": null
           },
           "sections": [
@@ -2586,9 +2586,9 @@
             "level": "medium",
             "score": 3,
             "hoursPerWeek": null,
-            "why": "Team product-design project",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
+            "why": "Mostly theory on bringing a product to market, design requirements and manufacturing, with a heavy team project.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/g0hwyi/",
             "bestTeacher": null,
             "worstTeacher": null
           },
@@ -2710,11 +2710,11 @@
             "level": "medium",
             "score": 3,
             "hoursPerWeek": null,
-            "why": "Programming assignments + problem sets",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
+            "why": "Online/prerecorded; assignments, midterm and final are answer-based (MCQ/short answer). Difficulty depends heavily on instructor: reported easy with Gauthier, harsh with Wuthrich; a recent Hemami section complained about final grading.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/fxezre/",
+            "bestTeacher": "Pierre Gauthier",
+            "worstTeacher": "Rolf Wuthrich"
           },
           "sections": [
             {
@@ -2760,12 +2760,12 @@
           "type": "core",
           "prereq": "ENCS 282 + ENGR 201 + ENGR 202",
           "difficulty": {
-            "level": "medium",
-            "score": 3,
+            "level": "easy",
+            "score": 2,
             "hoursPerWeek": null,
-            "why": "Readings and essays on technology and society",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
+            "why": "Mostly in-class discussion/group activities, a final project/presentation, easy midterm and final quiz. Students say it can be an A+ with modest effort.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1pg7bu6/",
             "bestTeacher": null,
             "worstTeacher": null
           },
@@ -2959,13 +2959,13 @@
           "type": "elective",
           "prereq": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
           "difficulty": {
-            "level": "medium",
-            "score": 3,
+            "level": "easy",
+            "score": 1,
             "hoursPerWeek": null,
-            "why": "Entrepreneurship: business-plan project",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
+            "why": "Students call it 'chill' \u2014 chill midterm and final, project-based with team work (feasibility study + business plan). One 2026 commenter said fun but not low effort.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/gge14z/",
+            "bestTeacher": "Douglas Pratt",
             "worstTeacher": null
           },
           "sections": [
@@ -3712,12 +3712,12 @@
           "type": "core",
           "prereq": "ENCS 282 + ENGR 201 + ENGR 202",
           "difficulty": {
-            "level": "medium",
-            "score": 3,
+            "level": "easy",
+            "score": 2,
             "hoursPerWeek": null,
-            "why": "Readings and essays on technology and society",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
+            "why": "Mostly in-class discussion/group activities, a final project/presentation, easy midterm and final quiz. Students say it can be an A+ with modest effort.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1pg7bu6/",
             "bestTeacher": null,
             "worstTeacher": null
           },
@@ -3787,13 +3787,13 @@
           "type": "elective",
           "prereq": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
           "difficulty": {
-            "level": "medium",
-            "score": 3,
+            "level": "easy",
+            "score": 1,
             "hoursPerWeek": null,
-            "why": "Entrepreneurship: business-plan project",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
+            "why": "Students call it 'chill' \u2014 chill midterm and final, project-based with team work (feasibility study + business plan). One 2026 commenter said fun but not low effort.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/gge14z/",
+            "bestTeacher": "Douglas Pratt",
             "worstTeacher": null
           },
           "sections": [
@@ -4481,12 +4481,12 @@
           "type": "core",
           "prereq": "ENCS 282 + ENGR 201 + ENGR 202",
           "difficulty": {
-            "level": "medium",
-            "score": 3,
+            "level": "easy",
+            "score": 2,
             "hoursPerWeek": null,
-            "why": "Readings and essays on technology and society",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
+            "why": "Mostly in-class discussion/group activities, a final project/presentation, easy midterm and final quiz. Students say it can be an A+ with modest effort.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1pg7bu6/",
             "bestTeacher": null,
             "worstTeacher": null
           },
@@ -4556,13 +4556,13 @@
           "type": "elective",
           "prereq": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
           "difficulty": {
-            "level": "medium",
-            "score": 3,
+            "level": "easy",
+            "score": 1,
             "hoursPerWeek": null,
-            "why": "Entrepreneurship: business-plan project",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
+            "why": "Students call it 'chill' \u2014 chill midterm and final, project-based with team work (feasibility study + business plan). One 2026 commenter said fun but not low effort.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/gge14z/",
+            "bestTeacher": "Douglas Pratt",
             "worstTeacher": null
           },
           "sections": [
@@ -4969,13 +4969,13 @@
           "type": "elective",
           "prereq": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
           "difficulty": {
-            "level": "medium",
-            "score": 3,
+            "level": "easy",
+            "score": 1,
             "hoursPerWeek": null,
-            "why": "Entrepreneurship: business-plan project",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
+            "why": "Students call it 'chill' \u2014 chill midterm and final, project-based with team work (feasibility study + business plan). One 2026 commenter said fun but not low effort.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/gge14z/",
+            "bestTeacher": "Douglas Pratt",
             "worstTeacher": null
           },
           "sections": [
@@ -5433,13 +5433,13 @@
           "type": "elective",
           "prereq": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
           "difficulty": {
-            "level": "medium",
-            "score": 3,
+            "level": "easy",
+            "score": 1,
             "hoursPerWeek": null,
-            "why": "Entrepreneurship: business-plan project",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
+            "why": "Students call it 'chill' \u2014 chill midterm and final, project-based with team work (feasibility study + business plan). One 2026 commenter said fun but not low effort.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/gge14z/",
+            "bestTeacher": "Douglas Pratt",
             "worstTeacher": null
           },
           "sections": [
@@ -5658,13 +5658,13 @@
           "type": "elective",
           "prereq": "MECH 311 or MIAE 311",
           "difficulty": {
-            "level": "medium",
-            "score": 3,
+            "level": "hard",
+            "score": 4,
             "hoursPerWeek": null,
-            "why": "Computer integrated manufacturing; labs + project",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
+            "why": "One student calls it a 'WAY HEAVIER 3.5 credit course' than an easy elective; content is CIM: G-code for CNC machines and lab software.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/k0ze4i/",
+            "bestTeacher": "Amar Sabih",
             "worstTeacher": null
           },
           "sections": [],

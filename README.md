@@ -38,9 +38,10 @@ saved, or sent anywhere — planning only.
 - **Best teacher over mosque**: if the best teacher's section clashes with mosque time
   (Mon–Thu 5:30–8:00 PM), it is still offered and flagged with a red badge.
 - **Workload colours**: green = lighter, yellow = medium, red = heavy. Each class has a
-  `difficulty` field (`level` easy/medium/hard + score 1–5 + why + source). The tags
-  are **first-pass estimates** for now (RMP difficulty + course reputation) — real
-  Reddit data goes in later, see "Difficulty data — Reddit research" below.
+  `difficulty` field (`level` easy/medium/hard + score 1–5 + why + source). 12 courses
+  now carry Reddit-sourced difficulty (Nov 30, 2026 research — each links to its
+  Reddit thread); the rest are **first-pass estimates** (RMP difficulty + course
+  reputation), see "Difficulty data — Reddit research" below.
 
 ## Data — play with it
 
@@ -66,28 +67,32 @@ data, re-run the build script, don't hand-edit the generated files):
 
 Reddit scraping does **not** work from the environment this site was built in
 (verified blocked Nov 19 and Nov 30, 2026 — 0 posts read, pages unreadable). So
-every course's `difficulty` tag is a **first-pass estimate** for now
-(`"source": "first-pass estimate"`, from RMP difficulty + course reputation).
+the Reddit research was done by another AI from the prompt in
+`reddit-research-prompt.md`, and its results (Nov 30, 2026,
+`Concordia-IE-Reddit-Difficulty-and-Teachers.pdf`) are integrated here:
+**12 of the 41 catalog courses carry Reddit-sourced difficulty**
+(`"source": "reddit"`, with the thread link in `sourceUrl` and Reddit's
+best/worst teacher in `bestTeacher` / `worstTeacher`). The other 29 courses
+are still **first-pass estimates** (`"source": "first-pass estimate"`, from
+RMP difficulty + course reputation). 8 more courses were Reddit-rated but
+are already completed (ACCO 220, ENGR 201/213/233/245, INDU 211, MIAE 215/221)
+so they are not in this builder; their teacher verdicts are in
+`data/teachers.json` (`reddit` field) where the teacher is in the catalog.
 
-To get the real Reddit data in:
+"**No Reddit data found**" in the research means the thread could not be
+read (Reddit rate-limited the researchers with HTTP 429/403) — never a
+rating. Courses with no Reddit data keep their first-pass estimate; nothing
+was guessed. Full mapping notes, including every conflict the Reddit data
+raised against the existing site data, are in `data/reddit-notes.md`.
 
-1. Copy the prompt in `reddit-research-prompt.md` and paste it to another AI with
-   live web access (ChatGPT, Claude, Perplexity). It asks for each course's
-   difficulty (Easy/Medium/Hard + 1–5 score), hours per week, what makes it
-   hard/easy, best/worst teacher mentioned, and a source thread link per row —
-   with a strict rule to write "No Reddit data found" instead of guessing. It also
-   asks for the real Concordia codes for the project-management, case-competition
-   and entrepreneurship electives.
-2. The AI returns one JSON object per course, shaped exactly like the
-   `difficulty` field already in `data/catalog.json`:
-   `level`, `score`, `hoursPerWeek`, `why`, `source`, `sourceUrl`, `bestTeacher`,
-   `worstTeacher`. Paste each object over that course's `difficulty` object in
-   `data/catalog.json` (field names must match exactly).
-3. Regenerate the site data: `python3 scripts/build_data.py`.
-4. Reload `index.html` — the new tags, scores and source links show on the class
-   bubbles and in each class's section panel. Courses whose `source` is `"reddit"`
-   show the thread link; courses still on `"first-pass estimate"` stay labelled
-   as estimates.
+To add more Reddit data later: paste each new object over that course's
+`difficulty` object in `data/build_catalog.py` (the `REDDIT` dict — field
+names must match exactly: `level`, `score`, `why`, `url`, `best`, `worst`),
+then run `python3 data/build_catalog.py` and `python3 scripts/build_data.py`.
+Reload `index.html` — the new tags, scores and source links show on the class
+bubbles and in each class's section panel. Courses whose `source` is `"reddit"`
+show the thread link; courses still on `"first-pass estimate"` stay labelled
+as estimates.
 
 ## Honesty note
 
@@ -113,7 +118,9 @@ graduation-plan/
 ├── index.html               # landing + builder + teachers + rules
 ├── styles.css               # light theme
 ├── app.js                   # builder logic (grid, overlaps, alternatives, storage)
-├── vercel.json              # security headers for the Vercel deploy
+├── vercel.json              # security headers for the Vercel deploy (no build settings)
+├── .gitignore               # OS/editor/Python/Vercel noise — nothing the site needs
+├── fonts/                   # self-hosted Geist font (woff2, OFL) — no CDN
 ├── reddit-research-prompt.md # copy-paste prompt for the Reddit difficulty research
 ├── AGENTS.md                # agent instructions: data flow, rules, privacy
 ├── teacher-list.md          # researched teacher list (grouped by course, with sources)
@@ -133,7 +140,8 @@ graduation-plan/
 │   ├── build_catalog.py     # source of truth + verifier that produced catalog.json
 │   ├── course-table-2026-27.md # official course table (credits, prereqs, terms)
 │   ├── teachers.json        # source of truth: teachers, RMP ratings/links, photos
-│   └── teachers.js          # generated from teachers.json — do not hand-edit
+│   ├── teachers.js          # generated from teachers.json — do not hand-edit
+│   └── reddit-notes.md      # Reddit integration record: what mapped, what is no-data, conflicts
 ├── images/                  # teacher photos (local)
 └── README.md                # this file
 ```
@@ -143,5 +151,6 @@ graduation-plan/
 - IE sequence PDF (September-Entry Co-op Industrial, Concordia)
 - Fall 2026 / Winter 2027 class data (public class search, VSB, Student Centre)
 - Rate My Professors (ratings checked Nov 30, 2026)
-- Reddit r/Concordia — research pending (see `reddit-research-prompt.md`); current
-  difficulty tags are first-pass estimates from RMP difficulty + course reputation
+- Reddit r/Concordia — research done Nov 30, 2026 (`Concordia-IE-Reddit-Difficulty-and-Teachers.pdf`);
+  12 courses carry Reddit-sourced difficulty, the rest are first-pass estimates from
+  RMP difficulty + course reputation (see `data/reddit-notes.md`)

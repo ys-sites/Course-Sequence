@@ -86,6 +86,11 @@
       if (d.why) t += ' — ' + d.why;
       if (typeof d.hoursPerWeek === 'number') t += ' · ~' + d.hoursPerWeek + ' hrs/week';
       if (d.source === 'first-pass estimate') t += ' · first-pass estimate';
+      if (d.source === 'reddit') {
+        t += ' · Reddit r/Concordia';
+        if (d.bestTeacher) t += ' · Reddit best: ' + d.bestTeacher;
+        if (d.worstTeacher) t += ' · Reddit worst: ' + d.worstTeacher;
+      }
       return t;
     }
     return 'workload: ' + (course.workload || 'medium') + (course.workloadNote ? ' — ' + course.workloadNote : '');
@@ -375,6 +380,13 @@
     var subTxt = course.credits + ' cr · ' + difficultyText(course) + ' · Prereq: ' + (course.prereq || 'none');
     if (course.coreq) subTxt += ' · Co-req: ' + course.coreq;
     panel.appendChild(el('p', 'muted small', subTxt));
+    if (course.difficulty && course.difficulty.source === 'reddit' && course.difficulty.sourceUrl) {
+      var rl = document.createElement('a');
+      rl.href = course.difficulty.sourceUrl; rl.target = '_blank'; rl.rel = 'noopener';
+      rl.className = 'reddit-link';
+      rl.textContent = 'What students say on Reddit →';
+      panel.appendChild(rl);
+    }
     if (course.note) panel.appendChild(el('p', 'muted small', course.note));
     if (course.status === 'not offered') {
       panel.appendChild(el('p', 'muted small', 'Status: not offered in 2026-27 — no sections to place. Check before planning.'));
@@ -626,6 +638,18 @@
         r.textContent = 'No RMP page';
       }
       body.appendChild(r);
+      if (t.note) body.appendChild(el('div', 'tnote', t.note));
+      if (t.reddit) Object.keys(t.reddit).forEach(function (code) {
+        var rd = t.reddit[code];
+        var line = el('div', 'treddit', '');
+        var a = document.createElement('a');
+        a.href = rd.url || ('https://www.reddit.com/r/Concordia/search/?q=' + encodeURIComponent(code));
+        a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'Reddit · ' + code + ': ' + (rd.rating || 'Mixed');
+        line.appendChild(a);
+        if (rd.note) line.appendChild(document.createTextNode(' — ' + rd.note));
+        body.appendChild(line);
+      });
       card.appendChild(body);
       g.appendChild(card);
     });
