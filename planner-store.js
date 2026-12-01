@@ -416,6 +416,22 @@
     });
   }
 
+  function clearAll() {
+    writeProgress(function (record) {
+      STATUS_ORDER.forEach(function (k) { record[k] = []; });
+    });
+    writePlacements(function (saved) {
+      var semesters = (window.PLAN_CATALOG && window.PLAN_CATALOG.semesters) || [];
+      semesters.forEach(function (sem) { saved[sem.id] = []; });
+    });
+  }
+
+  function saveNow() {
+    var okProg = writeProgress(function () {});
+    var okSched = writePlacements(function () {});
+    return okProg && okSched && !sessionOnly;
+  }
+
   function subscribe(fn) {
     listeners.push(fn);
     return function () {
@@ -444,6 +460,8 @@
     exportSnapshot: exportSnapshot,
     importSnapshot: importSnapshot,
     resetToSeed: resetToSeed,
+    clearAll: clearAll,
+    saveNow: saveNow,
     subscribe: subscribe,
     storageAvailable: function () { return !sessionOnly; },
     newerBuild: function () { return newerBuildDetected; },

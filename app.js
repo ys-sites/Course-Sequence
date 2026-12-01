@@ -1278,10 +1278,25 @@
     });
   }
 
-  /* ---------- local data export / import / reset ---------- */
+  /* ---------- local data save / clear / export / import / reset ---------- */
   function bindLocalDataControls() {
     var feedback = $('#data-feedback');
     function say(msg) { if (feedback) feedback.textContent = msg; }
+    var sav = $('#save-data');
+    if (sav) sav.addEventListener('click', function () {
+      var ok = store.saveNow();
+      var now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      say(ok ? ('Saved locally in this browser at ' + now + '.') : 'Browser storage is blocked — changes stay active until you leave.');
+    });
+    var clrAll = $('#clear-all-courses');
+    if (clrAll) clrAll.addEventListener('click', function () {
+      if (!window.confirm('Clear all course statuses and saved schedules so you can start fresh from 0?')) return;
+      store.clearAll();
+      state.selectedCourse = null;
+      state.selectedPlacement = null;
+      refreshLocal();
+      say('All courses cleared — start fresh and click courses to track your own sequence.');
+    });
     var exp = $('#export-data');
     if (exp) exp.addEventListener('click', function () {
       var blob = new Blob([store.exportSnapshot()], { type: 'application/json' });

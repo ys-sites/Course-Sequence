@@ -71,11 +71,13 @@
     </div>
 
     <div class="local-data-bar" aria-label="Browser-local data controls">
-      <span class="muted small">Saved locally in this browser (no account needed).</span>
+      <span class="muted small">Changes auto-save locally in this browser (no account needed).</span>
       <div class="local-data-actions">
+        <button type="button" class="btn sm brand" id="save-data">Save locally</button>
+        <button type="button" class="btn sm ghost" id="clear-all-courses">Clear all courses</button>
         <button type="button" class="btn sm ghost" id="export-data">Export backup</button>
         <label class="btn sm ghost file-btn">Import backup<input type="file" id="import-data" accept="application/json,.json" hidden></label>
-        <button type="button" class="btn sm ghost" id="reset-data">Reset saved data</button>
+        <button type="button" class="btn sm ghost" id="reset-data">Load default plan</button>
       </div>
     </div>
     <p class="muted small" id="data-feedback" aria-live="polite"></p>
