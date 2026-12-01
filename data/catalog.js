@@ -1,7 +1,7 @@
 window.PLAN_CATALOG = {
   "meta": {
     "student": "Mohamed",
-    "program": "Industrial Engineering, Concordia (September-Entry Co-op)",
+    "program": "Industrial Engineering, Concordia (September Entry)",
     "goal": "Finish in 4 years (through Winter 2030), overflow Fall 2030 / Winter 2031",
     "built": "2026-11-30",
     "note": "All Fall 2027+ times and teachers are estimates from 2026-27 patterns, marked with *. Nothing is enrolled or saved — planning only. PHYS 205 is taken in Winter 2027 (waitlist, position 50), so it is not in the Fall 2027 plan; it is tracked as a prior course. ACCO 220 (Winter 2027) is the General Education elective for IE students — no separate Gen Ed course is needed. INDU 490 is a full-year course: enrol in Fall 2029, final report and presentation at the end of Winter 2030. BTM 480 is listed once as a non-placeable entry (confirmed course, needs JMSB permission)."
@@ -55,8 +55,7 @@ window.PLAN_CATALOG = {
           "Fall 2030",
           "Winter 2028",
           "Winter 2029",
-          "Winter 2030",
-          "Winter 2031"
+          "Winter 2030"
         ],
         "prereqs": [],
         "teachers": [
@@ -569,8 +568,8 @@ window.PLAN_CATALOG = {
           "worstTeacher": null
         },
         "terms": [
-          "Fall 2029",
-          "Fall 2030"
+          "Winter 2029",
+          "Winter 2030"
         ],
         "prereqs": [
           "INDU 320"
@@ -992,7 +991,8 @@ window.PLAN_CATALOG = {
         },
         "terms": [
           "Winter 2029",
-          "Winter 2030"
+          "Winter 2030",
+          "Winter 2031"
         ],
         "prereqs": [
           "ENGR 371",
@@ -1707,21 +1707,6 @@ window.PLAN_CATALOG = {
   },
   "milestones": [
     {
-      "label": "Work Term 1 (co-op)",
-      "when": "Summer 2028",
-      "detail": "Needs 30 program credits including ENCS 282 — reachable after Winter 2028 (about 68 credits by then). In the recommended sequence this work term sits in Fall of Year 2; in this re-sequenced plan the natural slot is Summer 2028. Confirm timing with the co-op office."
-    },
-    {
-      "label": "Work Term 2 (co-op)",
-      "when": "Summer 2029",
-      "detail": "Second co-op work term. The recommended sequence places it in Winter of Year 3; in a Fall/Winter-only study plan the natural slot is Summer 2029. Confirm timing with the co-op office."
-    },
-    {
-      "label": "Work Term 3 (co-op)",
-      "when": "Summer 2030",
-      "detail": "Third co-op work term, per the recommended sequence (Summer before Year 4). Confirm timing with the co-op office."
-    },
-    {
       "label": "200-level-before-400-level rule cleared",
       "when": "End of Winter 2028",
       "detail": "All 200-level required courses (ENGR 202, MIAE 211, ENCS 282) complete by end of Winter 2028 on the recommended path, before any 400-level course."
@@ -1729,17 +1714,17 @@ window.PLAN_CATALOG = {
     {
       "label": "75-credit checkpoint for the capstone",
       "when": "Before Fall 2029",
-      "detail": "INDU 490 needs 75 program credits plus ENGR 301, MIAE 380 and INDU 421 (previously or concurrently) — met before Fall 2029 on the recommended path (about 94 credits by end of Winter 2029; the 75-credit line is crossed during Fall 2028)."
+      "detail": "INDU 490 needs 75 program credits plus ENGR 301, MIAE 380 and INDU 421 (previously or concurrently) — met before Fall 2029 on the recommended path."
     },
     {
       "label": "Capstone is a full-year course",
       "when": "Fall 2029 – Winter 2030",
-      "detail": "INDU 490 (6 cr) is a full-year course: enrol in Fall 2029, final report and presentation at the end of Winter 2030. Fall 2029 is 19.5 cr — the heaviest term on this plan and the price of the 4-year finish. If it is too heavy, move the capstone to Fall 2030 and graduate Fall 2030 instead."
+      "detail": "INDU 490 (6 cr) is a full-year course: enrol in Fall 2029, final report and presentation at the end of Winter 2030."
     },
     {
       "label": "Technical electives: 11 credits minimum",
       "when": "By graduation",
-      "detail": "IE needs at least 11 technical-elective credits including at least 3 INDU courses, and at most one *-marked JMSB course (March 2021 curriculum letter — confirm the exact number on the advisement report). The recommended path carries 3 elective credits by Winter 2030 (INDU 441 Six Sigma); the remaining 8 credits sit in the overflow terms, so the degree completes in Winter 2031 unless a term is overloaded or a summer elective is added."
+      "detail": "IE needs at least 11 technical-elective credits including at least 3 INDU courses, and at most one *-marked JMSB course (confirm the exact number on the advisement report)."
     }
   ],
   "semesters": [
@@ -4263,6 +4248,86 @@ window.PLAN_CATALOG = {
           "coreq": null
         },
         {
+          "code": "INDU 321",
+          "title": "Lean Manufacturing",
+          "credits": 3,
+          "type": "core",
+          "prereq": "INDU 320",
+          "difficulty": {
+            "level": "medium",
+            "score": 3,
+            "hoursPerWeek": null,
+            "why": "Lean manufacturing: concepts + cases",
+            "source": "first-pass estimate",
+            "sourceUrl": null,
+            "bestTeacher": null,
+            "worstTeacher": null
+          },
+          "sections": [
+            {
+              "id": "INDU321-A",
+              "section": "A",
+              "teacher": "Kudret Demirli",
+              "rmp": 2.2,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Mon",
+                    "Wed"
+                  ],
+                  "start": "10:15",
+                  "end": "11:30"
+                }
+              ],
+              "estimated": true,
+              "note": "Demirli's faculty page lists INDU 321 Lean Manufacturing; section times are estimated — verify when the timetable publishes."
+            },
+            {
+              "id": "INDU321-B",
+              "section": "B",
+              "teacher": "Kudret Demirli",
+              "rmp": 2.2,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Tue",
+                    "Thu"
+                  ],
+                  "start": "10:15",
+                  "end": "11:30"
+                }
+              ],
+              "estimated": true,
+              "note": "Demirli's faculty page lists INDU 321; section times are estimated — verify when the timetable publishes."
+            },
+            {
+              "id": "INDU321-AKGUNDUZ",
+              "section": "AKGUNDUZ",
+              "teacher": "Ali Akgunduz",
+              "rmp": 2.9,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Tue",
+                    "Thu"
+                  ],
+                  "start": "08:45",
+                  "end": "10:00"
+                }
+              ],
+              "estimated": true,
+              "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list cites Tue/Thu 8:45-10:00 AM); section letter and future times are estimated — verify when the timetable publishes."
+            }
+          ],
+          "coreq": null
+        },
+        {
           "code": "MIAE 380",
           "title": "Product Design and Development",
           "credits": 3,
@@ -5302,86 +5367,6 @@ window.PLAN_CATALOG = {
           "coreq": null
         },
         {
-          "code": "INDU 321",
-          "title": "Lean Manufacturing",
-          "credits": 3,
-          "type": "core",
-          "prereq": "INDU 320",
-          "difficulty": {
-            "level": "medium",
-            "score": 3,
-            "hoursPerWeek": null,
-            "why": "Lean manufacturing: concepts + cases",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
-          },
-          "sections": [
-            {
-              "id": "INDU321-A",
-              "section": "A",
-              "teacher": "Kudret Demirli",
-              "rmp": 2.2,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Mon",
-                    "Wed"
-                  ],
-                  "start": "10:15",
-                  "end": "11:30"
-                }
-              ],
-              "estimated": true,
-              "note": "Demirli's faculty page lists INDU 321 Lean Manufacturing; section times are estimated — verify when the timetable publishes."
-            },
-            {
-              "id": "INDU321-B",
-              "section": "B",
-              "teacher": "Kudret Demirli",
-              "rmp": 2.2,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Tue",
-                    "Thu"
-                  ],
-                  "start": "10:15",
-                  "end": "11:30"
-                }
-              ],
-              "estimated": true,
-              "note": "Demirli's faculty page lists INDU 321; section times are estimated — verify when the timetable publishes."
-            },
-            {
-              "id": "INDU321-AKGUNDUZ",
-              "section": "AKGUNDUZ",
-              "teacher": "Ali Akgunduz",
-              "rmp": 2.9,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Tue",
-                    "Thu"
-                  ],
-                  "start": "08:45",
-                  "end": "10:00"
-                }
-              ],
-              "estimated": true,
-              "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list cites Tue/Thu 8:45-10:00 AM); section letter and future times are estimated — verify when the timetable publishes."
-            }
-          ],
-          "coreq": null
-        },
-        {
           "code": "MIAE 383",
           "title": "Machine Learning for MIAE",
           "credits": 3.5,
@@ -5669,9 +5654,9 @@ window.PLAN_CATALOG = {
       "recommended": [
         "INDU 490",
         "INDU 342",
+        "INDU 321",
         "MIAE 383",
-        "INDU 480",
-        "INDU 466"
+        "INDU 480"
       ],
       "courses": [
         {
@@ -5760,6 +5745,86 @@ window.PLAN_CATALOG = {
               ],
               "estimated": true,
               "note": "Only teacher for this course — Contardo's INDU 342 lecture slides; section times are estimated — verify when the timetable publishes."
+            }
+          ],
+          "coreq": null
+        },
+        {
+          "code": "INDU 321",
+          "title": "Lean Manufacturing",
+          "credits": 3,
+          "type": "core",
+          "prereq": "INDU 320",
+          "difficulty": {
+            "level": "medium",
+            "score": 3,
+            "hoursPerWeek": null,
+            "why": "Lean manufacturing: concepts + cases",
+            "source": "first-pass estimate",
+            "sourceUrl": null,
+            "bestTeacher": null,
+            "worstTeacher": null
+          },
+          "sections": [
+            {
+              "id": "INDU321-A",
+              "section": "A",
+              "teacher": "Kudret Demirli",
+              "rmp": 2.2,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Mon",
+                    "Wed"
+                  ],
+                  "start": "10:15",
+                  "end": "11:30"
+                }
+              ],
+              "estimated": true,
+              "note": "Demirli's faculty page lists INDU 321 Lean Manufacturing; section times are estimated — verify when the timetable publishes."
+            },
+            {
+              "id": "INDU321-B",
+              "section": "B",
+              "teacher": "Kudret Demirli",
+              "rmp": 2.2,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Tue",
+                    "Thu"
+                  ],
+                  "start": "10:15",
+                  "end": "11:30"
+                }
+              ],
+              "estimated": true,
+              "note": "Demirli's faculty page lists INDU 321; section times are estimated — verify when the timetable publishes."
+            },
+            {
+              "id": "INDU321-AKGUNDUZ",
+              "section": "AKGUNDUZ",
+              "teacher": "Ali Akgunduz",
+              "rmp": 2.9,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Tue",
+                    "Thu"
+                  ],
+                  "start": "08:45",
+                  "end": "10:00"
+                }
+              ],
+              "estimated": true,
+              "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list cites Tue/Thu 8:45-10:00 AM); section letter and future times are estimated — verify when the timetable publishes."
             }
           ],
           "coreq": null
@@ -6269,92 +6334,12 @@ window.PLAN_CATALOG = {
       "year": 5,
       "overflow": true,
       "recommended": [
-        "INDU 321",
         "INDU 410",
         "INDU 475",
-        "MANA 300"
+        "MANA 300",
+        "BSTA 478"
       ],
       "courses": [
-        {
-          "code": "INDU 321",
-          "title": "Lean Manufacturing",
-          "credits": 3,
-          "type": "core",
-          "prereq": "INDU 320",
-          "difficulty": {
-            "level": "medium",
-            "score": 3,
-            "hoursPerWeek": null,
-            "why": "Lean manufacturing: concepts + cases",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
-          },
-          "sections": [
-            {
-              "id": "INDU321-A",
-              "section": "A",
-              "teacher": "Kudret Demirli",
-              "rmp": 2.2,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Mon",
-                    "Wed"
-                  ],
-                  "start": "10:15",
-                  "end": "11:30"
-                }
-              ],
-              "estimated": true,
-              "note": "Demirli's faculty page lists INDU 321 Lean Manufacturing; section times are estimated — verify when the timetable publishes."
-            },
-            {
-              "id": "INDU321-B",
-              "section": "B",
-              "teacher": "Kudret Demirli",
-              "rmp": 2.2,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Tue",
-                    "Thu"
-                  ],
-                  "start": "10:15",
-                  "end": "11:30"
-                }
-              ],
-              "estimated": true,
-              "note": "Demirli's faculty page lists INDU 321; section times are estimated — verify when the timetable publishes."
-            },
-            {
-              "id": "INDU321-AKGUNDUZ",
-              "section": "AKGUNDUZ",
-              "teacher": "Ali Akgunduz",
-              "rmp": 2.9,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Tue",
-                    "Thu"
-                  ],
-                  "start": "08:45",
-                  "end": "10:00"
-                }
-              ],
-              "estimated": true,
-              "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list cites Tue/Thu 8:45-10:00 AM); section letter and future times are estimated — verify when the timetable publishes."
-            }
-          ],
-          "coreq": null
-        },
         {
           "code": "INDU 410",
           "title": "Safety Engineering",
@@ -6680,11 +6665,71 @@ window.PLAN_CATALOG = {
       "year": 5,
       "overflow": true,
       "recommended": [
+        "INDU 466",
         "INDU 424",
-        "INDU 431",
-        "BSTA 478"
+        "INDU 431"
       ],
       "courses": [
+        {
+          "code": "INDU 466",
+          "title": "Decision Models in Service Sector",
+          "credits": 3,
+          "type": "elective",
+          "prereq": "ENGR 371 + INDU 320",
+          "difficulty": {
+            "level": "medium",
+            "score": 3,
+            "hoursPerWeek": null,
+            "why": "Decision models; problem sets",
+            "source": "first-pass estimate",
+            "sourceUrl": null,
+            "bestTeacher": null,
+            "worstTeacher": null
+          },
+          "sections": [
+            {
+              "id": "INDU466-A",
+              "section": "A",
+              "teacher": "Onur Kuzgunkaya",
+              "rmp": 2.7,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Mon",
+                    "Wed"
+                  ],
+                  "start": "14:45",
+                  "end": "16:00"
+                }
+              ],
+              "estimated": true,
+              "note": "Kuzgunkaya's Concordia teaching list includes INDU 466 / INDU 6151 Decision Models in Service Sector; section assignment estimated — verify when the timetable publishes."
+            },
+            {
+              "id": "INDU466-B",
+              "section": "B",
+              "teacher": "Makbule Kandakoglu",
+              "rmp": 4.0,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Tue",
+                    "Thu"
+                  ],
+                  "start": "14:45",
+                  "end": "16:00"
+                }
+              ],
+              "estimated": true,
+              "note": "Kandakoglu taught INDU 466 in Winter 2023 (course slides); section assignment estimated — verify when the timetable publishes."
+            }
+          ],
+          "coreq": null
+        },
         {
           "code": "INDU 424",
           "title": "Introduction to Enterprise Resource Planning",
@@ -6780,46 +6825,6 @@ window.PLAN_CATALOG = {
               ],
               "estimated": true,
               "note": "Doulabi is the Winter 2027 pattern teacher (Wed 2:45-5:30 PM) and the only teacher found publicly, but no public page, outline, or schedule names him as the INDU 431 instructor — plausible, not directly confirmed. RMP 2.7 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
-            }
-          ],
-          "coreq": null
-        },
-        {
-          "code": "BSTA 478",
-          "title": "Data Mining Techniques",
-          "credits": 3,
-          "type": "elective",
-          "prereq": "Permission from JMSB",
-          "difficulty": {
-            "level": "medium",
-            "score": 3,
-            "hoursPerWeek": null,
-            "why": "Data mining: software + assignments",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
-          },
-          "sections": [
-            {
-              "id": "BSTA478-A",
-              "section": "A",
-              "teacher": "Krzysztof Dzieciolowski",
-              "rmp": 2.0,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Tue",
-                    "Thu"
-                  ],
-                  "start": "16:15",
-                  "end": "17:30"
-                }
-              ],
-              "estimated": true,
-              "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated — verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
           "coreq": null

@@ -503,26 +503,26 @@ SEMESTERS = [
       "MANA 300", "BSTA 478", "ENGR 411"]),
     ("winter-2029", "Winter 2029", 3, False,
      ["INDU 371", "MIAE 380", "ENGR 391", "ENGR 392", "INDU 441"],
-     ["INDU 371", "MIAE 380", "MIAE 383", "ENGR 391", "ENGR 392",
+     ["INDU 371", "INDU 321", "MIAE 380", "MIAE 383", "ENGR 391", "ENGR 392",
       "INDU 424", "INDU 441", "INDU 466", "MANA 300", "BSTA 478",
       "ENGR 411", "ENGR 412"]),
     ("fall-2029", "Fall 2029", 4, False,
      ["INDU 324", "INDU 330", "INDU 421", "INDU 423", "INDU 490"],
      ["INDU 324", "INDU 330", "INDU 421", "INDU 423", "INDU 490", "INDU 410",
-      "INDU 475", "INDU 321", "MIAE 383", "MANA 300", "BSTA 478",
+      "INDU 475", "MIAE 383", "MANA 300", "BSTA 478",
       "ENGR 411", "ENGR 412"]),
     ("winter-2030", "Winter 2030", 4, False,
-     ["INDU 490", "INDU 342", "MIAE 383", "INDU 480", "INDU 466"],
-     ["INDU 490", "INDU 342", "INDU 424", "INDU 466", "INDU 480",
+     ["INDU 490", "INDU 342", "INDU 321", "MIAE 383", "INDU 480"],
+     ["INDU 490", "INDU 342", "INDU 321", "INDU 424", "INDU 466", "INDU 480",
       "INDU 431", "MIAE 383", "MANA 300", "BSTA 478",
       "ENGR 411", "ENGR 412"]),
     ("fall-2030", "Fall 2030", 5, True,
-     ["INDU 321", "INDU 410", "INDU 475", "MANA 300"],
-     ["INDU 321", "INDU 410", "INDU 475", "MANA 300", "BSTA 478", "ENGR 411",
+     ["INDU 410", "INDU 475", "MANA 300", "BSTA 478"],
+     ["INDU 410", "INDU 475", "MANA 300", "BSTA 478", "ENGR 411",
       "ENGR 412"]),
     ("winter-2031", "Winter 2031", 5, True,
-     ["INDU 424", "INDU 431", "BSTA 478"],
-     ["INDU 424", "INDU 431", "BSTA 478",
+     ["INDU 466", "INDU 424", "INDU 431"],
+     ["INDU 466", "INDU 424", "INDU 431",
       "ENGR 411", "ENGR 412", "INDU 411", "INDU 498"]),
 ]
 
@@ -614,10 +614,10 @@ DONE_BEFORE = {"MATH 203", "MATH 204", "MATH 205", "CHEM 205", "PHYS 204",
                "ENGR 201", "ENGR 233", "ENGR 245", "PHYS 205"}
 DONE_CREDITS = 41  # 15 (MATH/CHEM/PHYS) + 12.5 (Fall 2026) + 13.5 (Winter 2027 incl. PHYS 205)
 
-FALL_ONLY = {"MIAE 311", "MIAE 312", "INDU 311", "INDU 320", "INDU 321",
+FALL_ONLY = {"MIAE 311", "MIAE 312", "INDU 311", "INDU 320",
              "INDU 324", "INDU 330", "INDU 410", "INDU 412", "INDU 421",
              "INDU 423", "INDU 475", "INDU 490"}
-WINTER_ONLY = {"INDU 342", "INDU 371", "INDU 372", "INDU 424",
+WINTER_ONLY = {"INDU 321", "INDU 342", "INDU 371", "INDU 372", "INDU 424",
                "INDU 431", "INDU 441", "INDU 466", "INDU 480", "INDU 323"}
 
 NOT_OFFERED = {"INDU 411", "INDU 498"}  # in the official table but n/a in every 2026-27 term
@@ -688,7 +688,7 @@ def build():
     return {
         "meta": {
             "student": "Mohamed",
-            "program": "Industrial Engineering, Concordia (September-Entry Co-op)",
+            "program": "Industrial Engineering, Concordia (September Entry)",
             "goal": "Finish in 4 years (through Winter 2030), overflow Fall 2030 / Winter 2031",
             "built": "2026-11-30",
             "note": ("All Fall 2027+ times and teachers are estimates from 2026-27 patterns, marked with *. "
@@ -700,20 +700,14 @@ def build():
                      "BTM 480 is listed once as a non-placeable entry (confirmed course, needs JMSB permission).")},
         "graph": build_graph(semesters),
         "milestones": [
-            {"label": "Work Term 1 (co-op)", "when": "Summer 2028",
-             "detail": "Needs 30 program credits including ENCS 282 — reachable after Winter 2028 (about 68 credits by then). In the recommended sequence this work term sits in Fall of Year 2; in this re-sequenced plan the natural slot is Summer 2028. Confirm timing with the co-op office."},
-            {"label": "Work Term 2 (co-op)", "when": "Summer 2029",
-             "detail": "Second co-op work term. The recommended sequence places it in Winter of Year 3; in a Fall/Winter-only study plan the natural slot is Summer 2029. Confirm timing with the co-op office."},
-            {"label": "Work Term 3 (co-op)", "when": "Summer 2030",
-             "detail": "Third co-op work term, per the recommended sequence (Summer before Year 4). Confirm timing with the co-op office."},
             {"label": "200-level-before-400-level rule cleared", "when": "End of Winter 2028",
              "detail": "All 200-level required courses (ENGR 202, MIAE 211, ENCS 282) complete by end of Winter 2028 on the recommended path, before any 400-level course."},
             {"label": "75-credit checkpoint for the capstone", "when": "Before Fall 2029",
-             "detail": "INDU 490 needs 75 program credits plus ENGR 301, MIAE 380 and INDU 421 (previously or concurrently) — met before Fall 2029 on the recommended path (about 94 credits by end of Winter 2029; the 75-credit line is crossed during Fall 2028)."},
+             "detail": "INDU 490 needs 75 program credits plus ENGR 301, MIAE 380 and INDU 421 (previously or concurrently) — met before Fall 2029 on the recommended path."},
             {"label": "Capstone is a full-year course", "when": "Fall 2029 – Winter 2030",
-             "detail": "INDU 490 (6 cr) is a full-year course: enrol in Fall 2029, final report and presentation at the end of Winter 2030. Fall 2029 is 19.5 cr — the heaviest term on this plan and the price of the 4-year finish. If it is too heavy, move the capstone to Fall 2030 and graduate Fall 2030 instead."},
+             "detail": "INDU 490 (6 cr) is a full-year course: enrol in Fall 2029, final report and presentation at the end of Winter 2030."},
             {"label": "Technical electives: 11 credits minimum", "when": "By graduation",
-             "detail": "IE needs at least 11 technical-elective credits including at least 3 INDU courses, and at most one *-marked JMSB course (March 2021 curriculum letter — confirm the exact number on the advisement report). The recommended path carries 3 elective credits by Winter 2030 (INDU 441 Six Sigma); the remaining 8 credits sit in the overflow terms, so the degree completes in Winter 2031 unless a term is overloaded or a summer elective is added."},
+             "detail": "IE needs at least 11 technical-elective credits including at least 3 INDU courses, and at most one *-marked JMSB course (confirm the exact number on the advisement report)."},
         ],
         "semesters": semesters}
 
