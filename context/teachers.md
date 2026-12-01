@@ -59,6 +59,20 @@
 - Across all 73 teachers: 58 have an RMP rating, 46 have a photo. The
   rest show "No RMP page" / initials placeholders, including
   Haghighatmamaghani, Yijing Jiang, Amar Sabih, and Madelaine Longman.
+- **RMP duplicate profiles (Nov 30, 2026):** RMP has two profiles for
+  three of these teachers; the one whose rated courses match was used:
+  Sang Hyeok Han (used 2217464, 2.4 — a second "Sang Han" 2031095, 2.7,
+  CIVI/BCEE courses, also exists), Nabil Esmail (used 1607488, 4.7 — a
+  name-reversed "Esmail Nabil" 1332977, 4.4, also ENGR 311, exists),
+  Herve Robert Horner (used Engineering profile 3012704, 5.0 — a second
+  1-rating Economics profile also has an ENGR 392 rating). Peter
+  Graham's RMP profile is filed under Political Science, but its ratings
+  are ENGR 392 — identity confirmed by course match. Sam Eskandarian's
+  full first name is Mojtaba (page slug `mojtaba-eskandarian.html`); the
+  site uses "Sam Eskandarian" as teacher-list.md does.
+- **Claudio Contardo verified Nov 30, 2026:** RMP profile 2985922 is
+  genuinely Claudio Contardo (Engineering, Concordia), 2.0, 4 ratings,
+  difficulty 3.8, 25% would take again.
 - ENGR 245's teacher is not publicly named. ENGR 202 sections R/TT and
   ENGR 301 section R have no publicly confirmed teacher ("not yet
   known").
