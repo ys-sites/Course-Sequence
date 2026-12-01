@@ -26,6 +26,12 @@
           "Winter 2027"
         ],
         "prereqs": [],
+        "prereqBefore": [],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [
           "Yijing Jiang"
         ],
@@ -64,6 +70,12 @@
           "Winter 2030"
         ],
         "prereqs": [],
+        "prereqBefore": [],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [
           "Krzysztof Dzieciolowski"
         ],
@@ -87,6 +99,12 @@
         "terms": [],
         "prereqs": [],
         "teachers": [],
+        "prereqBefore": [],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "prior": false,
         "status": null,
         "prereqText": "Permission from JMSB (official 2026-27 IE table)",
@@ -109,6 +127,8 @@
         ],
         "prereqs": [],
         "teachers": [],
+        "prereqBefore": [],
+        "prereqSame": [],
         "prior": true,
         "status": null,
         "scheduleNote": null,
@@ -139,6 +159,12 @@
           "Winter 2028"
         ],
         "prereqs": [],
+        "prereqBefore": [],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [
           "Bassel Atallah",
           "Emily Follett-Campbell",
@@ -177,6 +203,12 @@
           "Winter 2027"
         ],
         "prereqs": [],
+        "prereqBefore": [],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [
           "Govind Gopakumar"
         ],
@@ -209,6 +241,12 @@
           "Fall 2027"
         ],
         "prereqs": [],
+        "prereqBefore": [],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [
           "Ivan Kantor"
         ],
@@ -234,6 +272,10 @@
           "MATH 205"
         ],
         "teachers": [],
+        "prereqBefore": [
+          "MATH 205"
+        ],
+        "prereqSame": [],
         "prior": true,
         "status": null,
         "scheduleNote": null,
@@ -265,6 +307,15 @@
         "prereqs": [
           "MATH 204",
           "MATH 205"
+        ],
+        "prereqBefore": [
+          "MATH 204",
+          "MATH 205"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
         ],
         "teachers": [
           "Alireza Nazemi"
@@ -301,6 +352,16 @@
           "ENGR 213",
           "PHYS 204"
         ],
+        "prereqBefore": [
+          "PHYS 204"
+        ],
+        "prereqSame": [
+          "ENGR 213"
+        ],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [
           "Rajamohan Ganesan"
         ],
@@ -334,6 +395,14 @@
         ],
         "prereqs": [
           "MATH 203"
+        ],
+        "prereqBefore": [
+          "MATH 203"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
         ],
         "teachers": [
           "Hoi Dick Ng",
@@ -369,6 +438,12 @@
           "Winter 2028"
         ],
         "prereqs": [],
+        "prereqBefore": [],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [
           "Adel M. Hanna",
           "Fran\u00e7ois Tardy",
@@ -407,6 +482,15 @@
           "ENGR 213",
           "ENGR 233"
         ],
+        "prereqBefore": [
+          "ENGR 213",
+          "ENGR 233"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [
           "Alexandre Paradis",
           "Nabil Esmail",
@@ -442,6 +526,15 @@
         "prereqs": [
           "ENGR 213",
           "ENGR 233"
+        ],
+        "prereqBefore": [
+          "ENGR 213",
+          "ENGR 233"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
         ],
         "teachers": [
           "Hassan Rivaz",
@@ -484,6 +577,16 @@
           "ENGR 233",
           "MIAE 215"
         ],
+        "prereqBefore": [
+          "ENGR 213",
+          "ENGR 233",
+          "MIAE 215"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [
           "Ahmad Hemami",
           "Ida Karimfazli",
@@ -521,6 +624,16 @@
           "ENCS 282",
           "ENGR 201",
           "ENGR 202"
+        ],
+        "prereqBefore": [
+          "ENCS 282",
+          "ENGR 201",
+          "ENGR 202"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
         ],
         "teachers": [
           "Herve Robert Horner",
@@ -562,6 +675,14 @@
         "prereqs": [
           "ENCS 282"
         ],
+        "prereqBefore": [
+          "ENCS 282"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [],
         "prior": false,
         "status": null,
@@ -599,6 +720,14 @@
         "prereqs": [
           "ENCS 282"
         ],
+        "prereqBefore": [
+          "ENCS 282"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [],
         "prior": false,
         "status": null,
@@ -622,6 +751,8 @@
         ],
         "prereqs": [],
         "teachers": [],
+        "prereqBefore": [],
+        "prereqSame": [],
         "prior": true,
         "status": null,
         "scheduleNote": null,
@@ -652,6 +783,13 @@
         ],
         "prereqs": [
           "ENGR 371"
+        ],
+        "prereqBefore": [
+          "ENGR 371"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall"
         ],
         "teachers": [
           "Ali Akgunduz"
@@ -686,6 +824,13 @@
         "prereqs": [
           "INDU 323"
         ],
+        "prereqBefore": [
+          "INDU 323"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall"
+        ],
         "teachers": [
           "Kudret Demirli"
         ],
@@ -719,6 +864,13 @@
         ],
         "prereqs": [
           "INDU 320"
+        ],
+        "prereqBefore": [
+          "INDU 320"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "winter"
         ],
         "teachers": [
           "Ali Akgunduz",
@@ -757,6 +909,16 @@
           "INDU 211",
           "MIAE 215"
         ],
+        "prereqBefore": [
+          "ENGR 213",
+          "ENGR 233",
+          "INDU 211",
+          "MIAE 215"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "winter"
+        ],
         "teachers": [
           "Claudio Contardo",
           "Tommaso Schettini"
@@ -791,6 +953,13 @@
         ],
         "prereqs": [
           "INDU 323"
+        ],
+        "prereqBefore": [
+          "INDU 323"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall"
         ],
         "teachers": [
           "Masoumeh Kazemi Zanjani"
@@ -827,6 +996,15 @@
           "ENCS 282",
           "ENGR 301"
         ],
+        "prereqBefore": [
+          "ENCS 282"
+        ],
+        "prereqSame": [
+          "ENGR 301"
+        ],
+        "offered": [
+          "fall"
+        ],
         "teachers": [
           "Fran\u00e7ois Tardy"
         ],
@@ -859,6 +1037,13 @@
         ],
         "prereqs": [
           "INDU 324"
+        ],
+        "prereqBefore": [
+          "INDU 324"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "winter"
         ],
         "teachers": [
           "Claudio Contardo"
@@ -894,6 +1079,13 @@
         "prereqs": [
           "ENGR 371"
         ],
+        "prereqBefore": [
+          "ENGR 371"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "winter"
+        ],
         "teachers": [
           "Mingyuan Chen"
         ],
@@ -926,6 +1118,13 @@
         ],
         "prereqs": [
           "ENGR 371"
+        ],
+        "prereqBefore": [
+          "ENGR 371"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "winter"
         ],
         "teachers": [
           "Mingyuan Chen"
@@ -962,6 +1161,15 @@
           "MIAE 311",
           "MIAE 312"
         ],
+        "prereqBefore": [
+          "MIAE 311"
+        ],
+        "prereqSame": [
+          "MIAE 312"
+        ],
+        "offered": [
+          "fall"
+        ],
         "teachers": [
           "Sorin Voiculescu"
         ],
@@ -997,6 +1205,13 @@
           "MIAE 311",
           "MIAE 312"
         ],
+        "prereqBefore": [
+          "MIAE 311"
+        ],
+        "prereqSame": [
+          "MIAE 312"
+        ],
+        "offered": [],
         "teachers": [],
         "prior": false,
         "status": "not offered",
@@ -1028,6 +1243,13 @@
         ],
         "prereqs": [
           "ENGR 371"
+        ],
+        "prereqBefore": [
+          "ENGR 371"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall"
         ],
         "teachers": [
           "Gerard Gouw"
@@ -1062,6 +1284,15 @@
         "prereqs": [
           "INDU 311",
           "INDU 320"
+        ],
+        "prereqBefore": [
+          "INDU 320"
+        ],
+        "prereqSame": [
+          "INDU 311"
+        ],
+        "offered": [
+          "fall"
         ],
         "teachers": [
           "Ali Akgunduz",
@@ -1098,6 +1329,13 @@
         "prereqs": [
           "INDU 320"
         ],
+        "prereqBefore": [
+          "INDU 320"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall"
+        ],
         "teachers": [
           "Onur Kuzgunkaya"
         ],
@@ -1132,6 +1370,13 @@
         ],
         "prereqs": [
           "INDU 320"
+        ],
+        "prereqBefore": [
+          "INDU 320"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "winter"
         ],
         "teachers": [
           "Aria Azami"
@@ -1168,6 +1413,13 @@
         "prereqs": [
           "INDU 324"
         ],
+        "prereqBefore": [
+          "INDU 324"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "winter"
+        ],
         "teachers": [
           "Hossein Hashemi Doulabi"
         ],
@@ -1201,6 +1453,13 @@
         ],
         "prereqs": [
           "INDU 372"
+        ],
+        "prereqBefore": [
+          "INDU 372"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "winter"
         ],
         "teachers": [
           "Masoumeh Kazemi Zanjani"
@@ -1239,6 +1498,14 @@
           "ENGR 371",
           "INDU 320"
         ],
+        "prereqBefore": [
+          "ENGR 371",
+          "INDU 320"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "winter"
+        ],
         "teachers": [
           "Makbule Kandakoglu",
           "Onur Kuzgunkaya"
@@ -1276,6 +1543,13 @@
         "prereqs": [
           "INDU 372"
         ],
+        "prereqBefore": [
+          "INDU 372"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall"
+        ],
         "teachers": [],
         "prior": false,
         "status": null,
@@ -1308,6 +1582,14 @@
         "prereqs": [
           "INDU 311",
           "INDU 324"
+        ],
+        "prereqBefore": [
+          "INDU 311",
+          "INDU 324"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "winter"
         ],
         "teachers": [
           "Daria Terekhov"
@@ -1346,6 +1628,16 @@
           "INDU 421",
           "MIAE 380"
         ],
+        "prereqBefore": [
+          "ENGR 301",
+          "MIAE 380"
+        ],
+        "prereqSame": [
+          "INDU 421"
+        ],
+        "offered": [
+          "fall"
+        ],
         "teachers": [],
         "prior": false,
         "status": null,
@@ -1375,6 +1667,9 @@
           "Winter 2031"
         ],
         "prereqs": [],
+        "prereqBefore": [],
+        "prereqSame": [],
+        "offered": [],
         "teachers": [],
         "prior": false,
         "status": "not offered",
@@ -1410,6 +1705,12 @@
           "Winter 2030"
         ],
         "prereqs": [],
+        "prereqBefore": [],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [
           "Alexander Nejinski"
         ],
@@ -1435,6 +1736,8 @@
         ],
         "prereqs": [],
         "teachers": [],
+        "prereqBefore": [],
+        "prereqSame": [],
         "prior": true,
         "status": null,
         "scheduleNote": null,
@@ -1456,6 +1759,8 @@
         ],
         "prereqs": [],
         "teachers": [],
+        "prereqBefore": [],
+        "prereqSame": [],
         "prior": true,
         "status": null,
         "scheduleNote": null,
@@ -1477,6 +1782,8 @@
         ],
         "prereqs": [],
         "teachers": [],
+        "prereqBefore": [],
+        "prereqSame": [],
         "prior": true,
         "status": null,
         "scheduleNote": null,
@@ -1506,6 +1813,12 @@
           "Fall 2027"
         ],
         "prereqs": [],
+        "prereqBefore": [],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [
           "Amar Sabih",
           "Wael Saleh"
@@ -1532,6 +1845,10 @@
           "MATH 204"
         ],
         "teachers": [],
+        "prereqBefore": [
+          "MATH 204"
+        ],
+        "prereqSame": [],
         "prior": true,
         "status": null,
         "scheduleNote": null,
@@ -1555,6 +1872,10 @@
           "CHEM 205"
         ],
         "teachers": [],
+        "prereqBefore": [
+          "CHEM 205"
+        ],
+        "prereqSame": [],
         "prior": true,
         "status": null,
         "scheduleNote": null,
@@ -1585,6 +1906,13 @@
         ],
         "prereqs": [
           "MIAE 313"
+        ],
+        "prereqBefore": [
+          "MIAE 313"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall"
         ],
         "teachers": [
           "Michael Rembacz",
@@ -1621,6 +1949,13 @@
         "prereqs": [
           "MIAE 311"
         ],
+        "prereqBefore": [],
+        "prereqSame": [
+          "MIAE 311"
+        ],
+        "offered": [
+          "fall"
+        ],
         "teachers": [],
         "prior": false,
         "status": null,
@@ -1651,6 +1986,14 @@
         ],
         "prereqs": [
           "MIAE 211"
+        ],
+        "prereqBefore": [
+          "MIAE 211"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
         ],
         "teachers": [
           "Hany Gomaa",
@@ -1690,6 +2033,15 @@
           "ENCS 282",
           "MIAE 211"
         ],
+        "prereqBefore": [
+          "ENCS 282",
+          "MIAE 211"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [
           "Ashok Kaushal"
         ],
@@ -1728,6 +2080,15 @@
           "ENGR 371",
           "MIAE 215"
         ],
+        "prereqBefore": [
+          "ENGR 371",
+          "MIAE 215"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
+        ],
         "teachers": [
           "Yassine Yaakoubi"
         ],
@@ -1751,6 +2112,8 @@
         ],
         "prereqs": [],
         "teachers": [],
+        "prereqBefore": [],
+        "prereqSame": [],
         "prior": true,
         "status": null,
         "scheduleNote": null,
@@ -1782,6 +2145,15 @@
         "prereqs": [
           "MATH 203",
           "PHYS 204"
+        ],
+        "prereqBefore": [
+          "MATH 203",
+          "PHYS 204"
+        ],
+        "prereqSame": [],
+        "offered": [
+          "fall",
+          "winter"
         ],
         "teachers": [
           "Georges Abi-Nader"

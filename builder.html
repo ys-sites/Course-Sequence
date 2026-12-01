@@ -39,9 +39,12 @@
       <!-- left: classes + sections -->
       <div class="panel-col">
         <h3>Classes you can take</h3>
-        <p class="muted small">Click any class to inspect its teachers, status, and sections. Workload: <span class="dot green"></span> lighter <span class="dot yellow"></span> medium <span class="dot red"></span> heavy.</p>
+        <p class="muted small">Search finds any course: <span class="sr-sw eligible"></span> blue = ready to add this term, <span class="sr-sw locked"></span> grey = prereqs not done yet. Click a class to inspect its teachers and sections. Workload: <span class="dot green"></span> lighter <span class="dot yellow"></span> medium <span class="dot red"></span> heavy.</p>
         <div class="search-stack">
-          <div class="search"><input id="course-search" data-filter=".bubble" placeholder="Search code, title, or professor…" aria-label="Search classes or professors"></div>
+          <div class="search course-search-wrap">
+            <input id="course-search" type="search" autocomplete="off" placeholder="Search any course to add — e.g. engr, six sigma, Nazemi" aria-label="Search any course to add" role="combobox" aria-expanded="false" aria-controls="course-search-results" aria-autocomplete="list">
+            <div id="course-search-results" class="search-results" role="listbox" hidden></div>
+          </div>
           <div class="section-controls compact">
             <label for="bubble-rating-filter" class="sr-only">Filter classes by top professor rating</label>
             <select id="bubble-rating-filter" aria-label="Filter classes by professor rating"></select>
@@ -70,17 +73,6 @@
         <div id="placement-detail"></div>
       </div>
     </div>
-
-    <div class="local-data-bar" aria-label="Browser-local data controls">
-      <span class="muted small">Every change saves automatically in this browser (no account needed).</span>
-      <div class="local-data-actions">
-        <button type="button" class="btn sm ghost" id="clear-all-courses">Clear all courses</button>
-        <button type="button" class="btn sm ghost" id="export-data">Export backup</button>
-        <label class="btn sm ghost file-btn">Import backup<input type="file" id="import-data" accept="application/json,.json" hidden></label>
-        <button type="button" class="btn sm ghost" id="reset-data">Load default plan</button>
-      </div>
-    </div>
-    <p class="muted small" id="data-feedback" aria-live="polite"></p>
     <p class="muted small" style="margin-top:16px"><a href="index.html">← Back to the overview</a> · <a href="progress.html">See your progress tree →</a></p>
   </section>
   <p class="wrap muted small storage-notice" hidden>Your browser blocked local storage — changes will stay active until you leave this page.</p>

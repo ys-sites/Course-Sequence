@@ -691,6 +691,7 @@ ELECTIVE_GROUPS = [
 # builder), but it is a real Other-list choice, so the progress page tracks it.
 BTM_480_NODE = {"code": "BTM 480", "title": "Project Management", "credits": 3,
                 "difficulty": None, "terms": [], "prereqs": [], "teachers": [],
+                "prereqBefore": [], "prereqSame": [], "offered": ["fall", "winter"],
                 "prior": False, "status": None,
                 "prereqText": "Permission from JMSB (official 2026-27 IE table)",
                 "gateNote": "No prerequisite courses for IE students — needs JMSB permission. Not placeable in the builder (no published sections). Other IE Elective: at most one from that list."}
@@ -715,6 +716,9 @@ def build_graph(semesters):
         nodes[code] = {"code": code, "title": c["title"], "credits": c["credits"],
                        "difficulty": c["difficulty"], "terms": terms,
                        "prereqs": sorted(set(before + same)),
+                       "prereqBefore": sorted(before), "prereqSame": sorted(same),
+                       "offered": ([] if code in NOT_OFFERED else ["fall"] if code in FALL_ONLY
+                                   else ["winter"] if code in WINTER_ONLY else ["fall", "winter"]),
                        "teachers": teachers, "prior": False,
                        "status": c.get("status"),
                        "prereqText": c.get("prereq") or "None"}
@@ -730,6 +734,7 @@ def build_graph(semesters):
         nodes[code] = {"code": code, "title": title, "credits": credits,
                        "difficulty": None, "terms": [term],
                        "prereqs": sorted(prereqs), "teachers": [],
+                       "prereqBefore": sorted(prereqs), "prereqSame": [],
                        "prior": True, "status": None,
                        "scheduleNote": WINTER_2027_DETAILS.get(code),
                        "prereqText": ", ".join(sorted(prereqs)) or "None"}

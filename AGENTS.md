@@ -19,6 +19,16 @@ Clicking a teacher's face in a section card selects the section — it does
 NOT open Rate My Professors (that was the pop-up glitch: the face was an
 `<a>` inside the clickable card, so selecting a section also opened a new
 RMP tab). RMP opens only from the small "RMP ↗" link on the card.
+Search in the builder finds ANY course (dropdown opens on focus, filters
+as you type) and colours it for the selected term from his own state:
+blue = ready to add (prereqs completed, in progress before that term, or
+planned in an earlier term; co-reqs may sit on the same term; 400-level
+needs every required 200-level course), grey = not yet (reason shown:
+"Needs X first", "Fall only", "400-level rule…"), green completed,
+orange in progress. Clicking blue adds it with the best non-overlapping
+section (courses added from search are re-attached at load from the
+catalog index). Class bubbles use the same blue/grey logic. Everything
+auto-saves — there is no save/backup bar.
 Overlaps are allowed and both blocks stay visible. The right panel shows
 non-overlapping alternative sections for the selected class. Max 5 classes
 per semester, with a visible counter and a warning on a 6th. Each semester

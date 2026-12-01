@@ -133,6 +133,7 @@
   function refreshLocal() {
     progress = store.progress();
     placements = store.schedules();
+    ensureInjected();
     if (state.selectedCourse && isCompleted(state.selectedCourse) && !state.showCompletedInTerm) {
       state.selectedCourse = null;
       state.selectedPlacement = null;
@@ -270,6 +271,227 @@
     saveSemester(placedFor(semId).filter(function (p) { return p.course !== courseCode; }));
     if (state.selectedPlacement && state.selectedPlacement.indexOf(courseCode + '|') === 0) state.selectedPlacement = null;
     renderAll();
+  }
+
+  /* ---------- eligibility: what THIS student can take in a given term ----------
+     A prereq counts as done for term T when it is completed, planned in an
+     earlier term of the builder, or in progress/waitlisted in a term before T.
+     Same-term co-reqs may also sit on T's schedule. 400-level courses also
+     need every required 200-level course done (calendar 71.10.4). */
+  var NODE = {};
+  var COURSE_INDEX = {};
+  function seasonOf(sem) { return /^fall/i.test(sem.id) ? 'fall' : 'winter'; }
+  function termOrd(label) {
+    var m = /(Fall|Winter|Summer)\s+(\d{4})/i.exec(label || '');
+    if (!m) return -Infinity;
+    var s = m[1].toLowerCase();
+    return (+m[2]) * 3 + (s === 'winter' ? 0 : s === 'summer' ? 1 : 2);
+  }
+  function buildIndexes() {
+    NODE = {}; COURSE_INDEX = {};
+    ((CAT.graph && CAT.graph.nodes) || []).forEach(function (n) { NODE[n.code] = n; });
+    CAT.semesters.forEach(function (sem) {
+      var season = seasonOf(sem);
+      (sem.courses || []).forEach(function (c) {
+        if (!c.code || c.addedBySearch) return;
+        var slot = COURSE_INDEX[c.code] = COURSE_INDEX[c.code] || {};
+        if (!slot[season]) slot[season] = c;
+      });
+    });
+  }
+  function courseFor(code, season) {
+    var slot = COURSE_INDEX[code];
+    if (!slot) return null;
+    if (slot[season]) return slot[season];
+    var n = NODE[code];
+    if (n && n.offered && n.offered.indexOf(season) !== -1) return slot.fall || slot.winter || null;
+    return null;
+  }
+  function currentOrd() { return termOrd(CAT.semesters[0].label); }
+  function placedOrd(code) {
+    var best = null;
+    CAT.semesters.forEach(function (s) {
+      if ((placements[s.id] || []).some(function (p) { return p.course === code; })) {
+        var o = termOrd(s.label);
+        if (best === null || o < best) best = o;
+      }
+    });
+    return best;
+  }
+  function doneBy(code, ord) {
+    if (isCompleted(code)) return true;
+    var po = placedOrd(code);
+    if (po !== null && po < ord) return true;
+    var st = progressStatus(code);
+    if (st === 'taking' || st === 'waitlisted') {
+      var n = NODE[code];
+      var o = (n && n.prior) ? termOrd((n.terms || [])[0]) : currentOrd();
+      return (o === -Infinity ? currentOrd() : o) < ord;
+    }
+    return false;
+  }
+  function required200() {
+    return Object.keys(NODE).filter(function (c) {
+      return !NODE[c].electiveGroup && /\s2\d\d$/.test(c);
+    });
+  }
+  /* Why the student cannot take `code` in `sem` yet — null when ready. */
+  function blockers(code, sem) {
+    var n = NODE[code];
+    if (!n) return null;
+    var season = seasonOf(sem), ord = termOrd(sem.label);
+    if (n.status === 'not offered') return { kind: 'notoffered', why: 'Not offered in 2026-27' };
+    if (!courseFor(code, season)) {
+      if (!COURSE_INDEX[code]) return { kind: 'notoffered', why: n.gateNote ? 'No sections listed — needs permission' : 'No sections listed' };
+      var off = (n.offered || []);
+      return { kind: 'notoffered', why: off.length === 1 ? (off[0] === 'fall' ? 'Fall only' : 'Winter only') : ('Not offered in ' + (season === 'fall' ? 'Fall' : 'Winter')) };
+    }
+    var onTerm = placedCourses(sem.id);
+    var missing = (n.prereqBefore || []).filter(function (p) { return NODE[p] && !doneBy(p, ord); });
+    var missingSame = (n.prereqSame || []).filter(function (p) {
+      return NODE[p] && !doneBy(p, ord) && onTerm.indexOf(p) === -1 && !(placedOrd(p) === ord);
+    });
+    if (missing.length) return { kind: 'locked', why: 'Needs ' + missing.join(', ') + ' first' };
+    if (missingSame.length) return { kind: 'locked', why: 'Take with ' + missingSame.join(', ') + ' (same term or earlier)' };
+    if (/\s4\d\d$/.test(code)) {
+      var left = required200().filter(function (c) { return !doneBy(c, ord); });
+      if (left.length) return { kind: 'locked', why: '400-level rule: finish ' + left.slice(0, 3).join(', ') + (left.length > 3 ? ' +' + (left.length - 3) + ' more' : '') + ' first' };
+    }
+    return null;
+  }
+  function eligibility(code, sem) {
+    var n = NODE[code];
+    if (isCompleted(code)) return { kind: 'completed', why: 'Completed' };
+    if (placedCourses(sem.id).indexOf(code) !== -1) return { kind: 'placed', why: 'On this term' };
+    var st = progressStatus(code);
+    if (st === 'taking') return { kind: 'taking', why: 'In progress' };
+    if (st === 'waitlisted') return { kind: 'taking', why: 'Waitlisted' };
+    var po = placedOrd(code);
+    if (po !== null) {
+      var where = CAT.semesters.filter(function (s) { return (placements[s.id] || []).some(function (p) { return p.course === code; }); })[0];
+      return { kind: 'elsewhere', why: 'Planned in ' + (where ? where.label : 'another term') };
+    }
+    var b = blockers(code, sem);
+    if (b) return b;
+    return { kind: 'eligible', why: 'Ready to add' + (n && n.gateNote ? ' · permission needed' : '') };
+  }
+  /* Courses placed from search live outside the term's catalog list:
+     re-attach them (runtime only) so the grid and panels can find them. */
+  function ensureInjected() {
+    CAT.semesters.forEach(function (sem) {
+      (placements[sem.id] || []).forEach(function (p) {
+        if (findCourse(sem, p.course)) return;
+        var c = courseFor(p.course, seasonOf(sem));
+        if (c) { var copy = JSON.parse(JSON.stringify(c)); copy.addedBySearch = true; sem.courses.push(copy); }
+      });
+    });
+  }
+  function addFromSearch(code) {
+    var sem = currentSemester();
+    if (!findCourse(sem, code)) {
+      var c = courseFor(code, seasonOf(sem));
+      if (!c) return;
+      var copy = JSON.parse(JSON.stringify(c)); copy.addedBySearch = true;
+      sem.courses.push(copy);
+    }
+    var course = findCourse(sem, code);
+    var fits = sortCandidateSections((course.sections || []).filter(isSchedulable))
+      .filter(function (s) { return !sectionOverlapsGrid(s, sem.id, code); });
+    if (fits.length) {
+      placeSection(code, fits[0].id);
+    } else {
+      state.selectedCourse = code;
+      renderAll();
+    }
+  }
+
+  /* ---------- smart search dropdown (builder) ---------- */
+  var KIND_ORDER = { eligible: 0, placed: 1, taking: 2, elsewhere: 3, locked: 4, notoffered: 5, completed: 6 };
+  var searchActive = -1;
+  function searchResults(q) {
+    var sem = currentSemester();
+    var toks = q.toLowerCase().split(/\s+/).filter(Boolean);
+    return Object.keys(NODE).map(function (code) {
+      var n = NODE[code];
+      var c = courseFor(code, seasonOf(sem)) || (COURSE_INDEX[code] && (COURSE_INDEX[code].fall || COURSE_INDEX[code].winter));
+      var teachers = (n.teachers || []).concat(((c && c.sections) || []).map(function (s) { return s.teacher || ''; }));
+      var blob = (code + ' ' + code.replace(' ', '') + ' ' + n.title + ' ' + teachers.join(' ')).toLowerCase();
+      if (!toks.every(function (t) { return blob.indexOf(t) !== -1; })) return null;
+      return { code: code, n: n, e: eligibility(code, sem) };
+    }).filter(Boolean).sort(function (a, b) {
+      return (KIND_ORDER[a.e.kind] - KIND_ORDER[b.e.kind]) || a.code.localeCompare(b.code);
+    });
+  }
+  function renderSearchResults() {
+    var input = $('#course-search'), box = $('#course-search-results');
+    if (!input || !box) return;
+    var sem = currentSemester();
+    var res = searchResults(input.value.trim());
+    box.innerHTML = '';
+    var head = el('div', 'sr-head');
+    var ready = res.filter(function (r) { return r.e.kind === 'eligible'; }).length;
+    head.appendChild(el('span', '', res.length + ' course' + (res.length === 1 ? '' : 's') + ' · ' + ready + ' ready for ' + sem.label));
+    var key = el('span', 'sr-key');
+    key.appendChild(el('i', 'sr-sw eligible')); key.appendChild(document.createTextNode('ready '));
+    key.appendChild(el('i', 'sr-sw locked')); key.appendChild(document.createTextNode('not yet'));
+    head.appendChild(key);
+    box.appendChild(head);
+    if (!res.length) box.appendChild(el('p', 'sr-empty', 'No course matches "' + input.value.trim() + '".'));
+    res.forEach(function (r, i) {
+      var row = el('button', 'sr-row k-' + r.e.kind + (i === searchActive ? ' active' : ''));
+      row.type = 'button';
+      row.setAttribute('role', 'option');
+      row.dataset.code = r.code;
+      var main = el('span', 'sr-main');
+      main.appendChild(el('span', 'sr-code', r.code));
+      main.appendChild(el('span', 'sr-title', r.n.title));
+      row.appendChild(main);
+      var side = el('span', 'sr-side');
+      side.appendChild(el('span', 'sr-why', r.e.why));
+      side.appendChild(el('span', 'sr-cr', fmtCredits(r.n.credits) + ' cr'));
+      row.appendChild(side);
+      var addable = r.e.kind === 'eligible';
+      var viewable = addable || r.e.kind === 'placed';
+      if (!viewable) row.setAttribute('aria-disabled', 'true');
+      row.title = r.code + ' — ' + r.n.title + ' · ' + r.e.why + (addable ? ' — click to add to ' + sem.label : '');
+      row.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      row.addEventListener('click', function () {
+        if (addable) { closeSearch(true); addFromSearch(r.code); }
+        else if (r.e.kind === 'placed') { closeSearch(true); state.selectedCourse = r.code; renderAll(); }
+      });
+      box.appendChild(row);
+    });
+    box.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  }
+  function closeSearch(clear) {
+    var input = $('#course-search'), box = $('#course-search-results');
+    if (box) box.hidden = true;
+    if (input) { input.setAttribute('aria-expanded', 'false'); if (clear) input.value = ''; }
+    searchActive = -1;
+  }
+  function bindSmartSearch() {
+    var input = $('#course-search'), box = $('#course-search-results');
+    if (!input || !box) return;
+    input.addEventListener('focus', function () { searchActive = -1; renderSearchResults(); });
+    input.addEventListener('input', function () { searchActive = -1; renderSearchResults(); });
+    input.addEventListener('blur', function () { setTimeout(function () { closeSearch(false); }, 120); });
+    input.addEventListener('keydown', function (e) {
+      var rows = box.querySelectorAll('.sr-row');
+      if (e.key === 'Escape') { closeSearch(false); input.blur(); return; }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!rows.length) return;
+        searchActive = (searchActive + (e.key === 'ArrowDown' ? 1 : -1) + rows.length) % rows.length;
+        rows.forEach(function (r, i) { r.classList.toggle('active', i === searchActive); });
+        rows[searchActive].scrollIntoView({ block: 'nearest' });
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        var pick = rows[searchActive >= 0 ? searchActive : 0];
+        if (pick) pick.click();
+      }
+    });
   }
 
   /* ---------- smart section ranking & conflict-aware suggested plans ---------- */
@@ -640,7 +862,8 @@
       shownCount++;
       var key = courseKey(course);
       var teacherNames = (course.sections || []).map(function (s) { return s.teacher || ''; }).join(' ');
-      var b = el('button', 'bubble' + (placed.indexOf(course.code) !== -1 ? ' placed' : '') + (!course.code ? ' not-confirmed' : '') + (course.status === 'not offered' ? ' not-confirmed' : ''));
+      var block = course.code ? blockers(course.code, sem) : null;
+      var b = el('button', 'bubble' + (placed.indexOf(course.code) !== -1 ? ' placed' : '') + (!course.code ? ' not-confirmed' : '') + (course.status === 'not offered' ? ' not-confirmed' : '') + (block ? ' ineligible' : '') + (!block && course.code && placed.indexOf(course.code) === -1 && !progressStatus(course.code) ? ' ready' : '') + (course.addedBySearch ? ' searched' : ''));
       b.type = 'button';
       b.setAttribute('aria-pressed', state.selectedCourse === key ? 'true' : 'false');
       b.setAttribute('data-search', ((course.code || '') + ' ' + (course.title || '') + ' ' + (course.status || '') + ' ' + teacherNames).toLowerCase());
@@ -651,7 +874,8 @@
       }
       var status = progressStatus(course.code);
       if (status) b.appendChild(el('span', 'bubble-status st-' + status, store.labels[status]));
-      b.title = course.title + ' — ' + difficultyText(course) +
+      if (block && !status) b.appendChild(el('span', 'bubble-why', block.why));
+      b.title = (block ? 'Not ready for ' + sem.label + ': ' + block.why + ' — ' : '') + course.title + ' — ' + difficultyText(course) +
         (typeof rmpVal === 'number' ? ' · Top prof RMP ' + rmpVal.toFixed(1) : '') +
         (course.status === 'not confirmed' ? ' — not confirmed, see the lead' : '') +
         (course.status === 'not offered' ? ' — not offered in 2026-27' : '');
@@ -769,6 +993,10 @@
 
     var h = el('h3', '', course.code ? (course.code + ' — ' + (course.title || '')) : course.title);
     panel.appendChild(h);
+    var blk = course.code ? blockers(course.code, sem) : null;
+    if (blk && !isCompleted(course.code)) {
+      panel.appendChild(el('p', 'not-ready', 'Not ready for ' + sem.label + ': ' + blk.why + '.'));
+    }
     if (course.code) panel.appendChild(store.statusControl(course.code, progress, placements, refreshLocal));
 
     var subTxt = fmtCredits(course.credits) + ' cr · ' + difficultyText(course) + ' · Prereq: ' + (course.prereq || 'none');
@@ -1440,6 +1668,8 @@
       renderAll();
     });
     bindLocalDataControls();
+    buildIndexes();
+    bindSmartSearch();
     refreshLocal();
     window.addEventListener('storage', function (e) { if (store.changed(e.key)) refreshLocal(); });
     window.addEventListener('pageshow', function (e) { if (e.persisted) refreshLocal(); });
