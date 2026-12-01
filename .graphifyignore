@@ -1,0 +1,16 @@
+# Rebuild from the repository root with `python scripts/build_graph.py` (requires graphifyy).
+# Open graphify-out/graph.html or run `graphify explain renderGrid`.
+context/
+images/
+fonts/
+graphify-out/
+node_modules/
+.vercel/
+data/catalog.js
+data/catalog.json
+data/teachers.js
+data/teachers.json
+data/photo-sources.md
+AGENTS.md
+reddit-research-prompt.md
+scripts/build_graph.py

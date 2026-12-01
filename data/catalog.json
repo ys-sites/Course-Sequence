@@ -1754,18 +1754,16 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Lab time is the 2026-27 pattern (Wed 10:45 AM-1:45 PM) \u2014 verify when the timetable publishes."
             },
             {
               "id": "MIAE211-M",
               "section": "M",
               "teacher": "Amar Sabih",
-              "rmp": null,
+              "rmp": 4.1,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Sabih taught section M in Winter 2027; day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -1805,7 +1803,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Ends 5:30 PM."
             },
             {
@@ -1825,7 +1822,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Evening section."
             },
             {
@@ -1836,7 +1832,6 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Section exists in the 2026-27 pattern; day/time not verified \u2014 check when the timetable publishes."
             },
             {
@@ -1847,7 +1842,6 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Section exists in the 2026-27 pattern; day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -1889,7 +1883,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Section V per the Winter 2027 pattern. The schedule named this section's teacher 'Nguyen' \u2014 almost certainly a confusion with Hoi Dick Ng; his own RMP page (4.8, 23 ratings, ENGR 251 reviews) was found Nov 30, 2026 \u2014 the old Nguyen profile (2.5) was NOT transferred."
             },
             {
@@ -1900,7 +1893,6 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Section exists in the 2026-27 pattern; day/time not verified \u2014 check when the timetable publishes."
             },
             {
@@ -1911,18 +1903,16 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Section exists in the 2026-27 pattern; day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR251-KADEM",
               "section": "KADEM",
               "teacher": "Lyes Kadem",
-              "rmp": null,
+              "rmp": 4.9,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Kadem is a confirmed ENGR 251 teacher (Concordia faculty page; Fall 2020 Module III); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -1962,7 +1952,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "In Winter 2027 every tutorial was a Tue/Thu evening \u2014 check tutorial times when the timetable opens."
             },
             {
@@ -1983,51 +1972,46 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Winter 2027 section R teacher was reported as Dziedzic, but no public source confirms it \u2014 do not treat as fact."
             },
             {
               "id": "ENGR301-NASIRI",
               "section": "NASIRI",
               "teacher": "Fuzhan Nasiri",
-              "rmp": null,
+              "rmp": 4.7,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Nasiri is a confirmed ENGR 301 teacher (syllabus Fall 2015; faculty page/CV lists ENGR 301, 2014\u2013present); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR301-HAN",
               "section": "HAN",
               "teacher": "Sang Hyeok Han",
-              "rmp": null,
+              "rmp": 2.4,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Han is a confirmed ENGR 301 teacher (Concordia faculty page; Winter 2022 outline); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR301-HANNA",
               "section": "HANNA",
               "teacher": "Adel M. Hanna",
-              "rmp": null,
+              "rmp": 2.6,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Hanna is a confirmed ENGR 301 teacher (Concordia faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR301-TARDY",
               "section": "TARDY",
               "teacher": "Fran\u00e7ois Tardy",
-              "rmp": null,
+              "rmp": 2.6,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Tardy is a confirmed ENGR 301 teacher (Concordia faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -2068,18 +2052,16 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": ""
             },
             {
               "id": "ENGR311-ESMAIL",
               "section": "ESMAIL",
               "teacher": "Nabil Esmail",
-              "rmp": null,
+              "rmp": 4.7,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Esmail is a confirmed ENGR 311 teacher (Concordia faculty page; AITS coordinator Fall 2022); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
@@ -2090,7 +2072,6 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Paradis is a confirmed ENGR 311 teacher (Concordia faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -2131,7 +2112,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Section letter not published yet \u2014 estimated slot; Rivaz has also taught ENGR 371."
             },
             {
@@ -2142,7 +2122,6 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Kantor's Concordia faculty page lists ENGR 371 among his current courses; section and day/time not verified \u2014 check when the timetable publishes."
             },
             {
@@ -2153,18 +2132,16 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Rivaz is a confirmed ENGR 371 teacher (outlines Winter 2024, Winter 2022, Fall 2021 and earlier); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR371-ESKANDARIAN",
               "section": "ESKANDARIAN",
               "teacher": "Sam Eskandarian",
-              "rmp": null,
+              "rmp": 3.3,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Eskandarian is a confirmed ENGR 371 teacher (outline Fall 2024, Section S); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -2188,6 +2165,16 @@
           },
           "sections": [
             {
+              "id": "ENGR391-EC",
+              "section": "EC",
+              "teacher": "Rolf Wuthrich",
+              "rmp": 3.0,
+              "online": true,
+              "meetings": [],
+              "estimated": true,
+              "note": "Online (eConcordia) lectures confirmed from Fall 2026 outline (Rolf Wuthrich) + mandatory 1-hour weekly tutorial \u2014 check tutorial slot when the timetable publishes."
+            },
+            {
               "id": "ENGR391-F",
               "section": "F",
               "teacher": "Ahmad Hemami",
@@ -2195,19 +2182,7 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Taught section F in 2026-27; day/time not verified for 2027-28."
-            },
-            {
-              "id": "ENGR391-WUTHRICH",
-              "section": "WUTHRICH",
-              "teacher": "Rolf Wuthrich",
-              "rmp": null,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "barrierOverlap": false,
-              "note": "Wuthrich is a confirmed ENGR 391 teacher (eConcordia outline Fall 2026); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR391-KARIMFAZLI",
@@ -2217,7 +2192,6 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Karimfazli is a confirmed ENGR 391 teacher (outline Fall 2018; faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -2258,14 +2232,13 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Longman taught ENCS 282 in Winter 2026 (Jan 2026 slides). Teacher rotates every term; confirm EWT status before counting on it."
             },
             {
               "id": "ENCS282-B",
               "section": "B",
               "teacher": "Stuart MacMillan",
-              "rmp": null,
+              "rmp": 4.9,
               "online": false,
               "meetings": [
                 {
@@ -2279,29 +2252,26 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "MacMillan is a Centre for Engineering in Society lecturer whose teaching list includes ENCS 282. Teacher rotates every term; confirm EWT status before counting on it."
             },
             {
               "id": "ENCS282-ATALLAH",
               "section": "ATALLAH",
               "teacher": "Bassel Atallah",
-              "rmp": null,
+              "rmp": 5.0,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Atallah is a confirmed ENCS 282 teacher (outline Summer 2023; assignment sheets 2024); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENCS282-FOLLETT-CAMPBELL",
               "section": "FOLLETT-CAMPBELL",
               "teacher": "Emily Follett-Campbell",
-              "rmp": null,
+              "rmp": 1.3,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Follett-Campbell is a confirmed ENCS 282 teacher (outline Summer 2024); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
@@ -2312,18 +2282,16 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Ozek Gunyel is a confirmed ENCS 282 teacher (outline Fall 2025); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENCS282-ULUDAG",
               "section": "ULUDAG",
               "teacher": "Pakize Uludag",
-              "rmp": null,
+              "rmp": 5.0,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Uludag is a confirmed ENCS 282 teacher (outline, Section Z); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
@@ -2334,18 +2302,16 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Silas is a confirmed ENCS 282 teacher (outline 2022; ENCS 282 coursepack author; Teaching Excellence Award winner); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENCS282-GOMAA",
               "section": "GOMAA",
               "teacher": "Hany Gomaa",
-              "rmp": null,
+              "rmp": 4.5,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Gomaa is a confirmed ENCS 282 teacher (Concordia faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -2372,7 +2338,7 @@
               "id": "BSTA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
-              "rmp": null,
+              "rmp": 2.0,
               "online": false,
               "meetings": [
                 {
@@ -2386,7 +2352,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -2442,7 +2407,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "RMP page found Nov 30, 2026 (2.0, 4 ratings). Winter + Summer 1 only."
             },
             {
@@ -2453,7 +2417,6 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Schettini is a confirmed INDU 323 teacher (his CV lists Winter INDU 323; course slides Feb\u2013Mar 2025); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -2502,40 +2465,36 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Section letter not published yet \u2014 estimated slots."
             },
             {
               "id": "MIAE313-JOSHI",
               "section": "JOSHI",
               "teacher": "Suraj Joshi",
-              "rmp": null,
+              "rmp": 3.1,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Joshi is a confirmed MIAE 313 teacher (outlines Winter 2022; course coordinator); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "MIAE313-ESKANDARIAN",
               "section": "ESKANDARIAN",
               "teacher": "Sam Eskandarian",
-              "rmp": null,
+              "rmp": 3.3,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Eskandarian is a confirmed MIAE 313 teacher (outline Winter 2023, section X); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "MIAE313-GOMAA",
               "section": "GOMAA",
               "teacher": "Hany Gomaa",
-              "rmp": null,
+              "rmp": 4.5,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Gomaa is a confirmed MIAE 313 teacher (Concordia faculty page; course notes name him instructor); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -2576,7 +2535,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Section V per the Winter 2027 pattern. The schedule named this section's teacher 'Nguyen' \u2014 almost certainly a confusion with Hoi Dick Ng; his own RMP page (4.8, 23 ratings, ENGR 251 reviews) was found Nov 30, 2026 \u2014 the old Nguyen profile (2.5) was NOT transferred."
             },
             {
@@ -2587,7 +2545,6 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Section exists in the 2026-27 pattern; day/time not verified \u2014 check when the timetable publishes."
             },
             {
@@ -2598,18 +2555,16 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Section exists in the 2026-27 pattern; day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR251-KADEM",
               "section": "KADEM",
               "teacher": "Lyes Kadem",
-              "rmp": null,
+              "rmp": 4.9,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Kadem is a confirmed ENGR 251 teacher (Concordia faculty page; Fall 2020 Module III); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -2649,7 +2604,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "In Winter 2027 every tutorial was a Tue/Thu evening \u2014 check tutorial times when the timetable opens."
             },
             {
@@ -2670,51 +2624,46 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Winter 2027 section R teacher was reported as Dziedzic, but no public source confirms it \u2014 do not treat as fact."
             },
             {
               "id": "ENGR301-NASIRI",
               "section": "NASIRI",
               "teacher": "Fuzhan Nasiri",
-              "rmp": null,
+              "rmp": 4.7,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Nasiri is a confirmed ENGR 301 teacher (syllabus Fall 2015; faculty page/CV lists ENGR 301, 2014\u2013present); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR301-HAN",
               "section": "HAN",
               "teacher": "Sang Hyeok Han",
-              "rmp": null,
+              "rmp": 2.4,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Han is a confirmed ENGR 301 teacher (Concordia faculty page; Winter 2022 outline); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR301-HANNA",
               "section": "HANNA",
               "teacher": "Adel M. Hanna",
-              "rmp": null,
+              "rmp": 2.6,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Hanna is a confirmed ENGR 301 teacher (Concordia faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR301-TARDY",
               "section": "TARDY",
               "teacher": "Fran\u00e7ois Tardy",
-              "rmp": null,
+              "rmp": 2.6,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Tardy is a confirmed ENGR 301 teacher (Concordia faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -2738,6 +2687,16 @@
           },
           "sections": [
             {
+              "id": "ENGR391-EC",
+              "section": "EC",
+              "teacher": "Rolf Wuthrich",
+              "rmp": 3.0,
+              "online": true,
+              "meetings": [],
+              "estimated": true,
+              "note": "Online (eConcordia) lectures confirmed from Fall 2026 outline (Rolf Wuthrich) + mandatory 1-hour weekly tutorial \u2014 check tutorial slot when the timetable publishes."
+            },
+            {
               "id": "ENGR391-F",
               "section": "F",
               "teacher": "Ahmad Hemami",
@@ -2745,19 +2704,7 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Taught section F in 2026-27; day/time not verified for 2027-28."
-            },
-            {
-              "id": "ENGR391-WUTHRICH",
-              "section": "WUTHRICH",
-              "teacher": "Rolf Wuthrich",
-              "rmp": null,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "barrierOverlap": false,
-              "note": "Wuthrich is a confirmed ENGR 391 teacher (eConcordia outline Fall 2026); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR391-KARIMFAZLI",
@@ -2767,7 +2714,6 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Karimfazli is a confirmed ENGR 391 teacher (outline Fall 2018; faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -2808,14 +2754,13 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Longman taught ENCS 282 in Winter 2026 (Jan 2026 slides). Teacher rotates every term; confirm EWT status before counting on it."
             },
             {
               "id": "ENCS282-B",
               "section": "B",
               "teacher": "Stuart MacMillan",
-              "rmp": null,
+              "rmp": 4.9,
               "online": false,
               "meetings": [
                 {
@@ -2829,29 +2774,26 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "MacMillan is a Centre for Engineering in Society lecturer whose teaching list includes ENCS 282. Teacher rotates every term; confirm EWT status before counting on it."
             },
             {
               "id": "ENCS282-ATALLAH",
               "section": "ATALLAH",
               "teacher": "Bassel Atallah",
-              "rmp": null,
+              "rmp": 5.0,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Atallah is a confirmed ENCS 282 teacher (outline Summer 2023; assignment sheets 2024); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENCS282-FOLLETT-CAMPBELL",
               "section": "FOLLETT-CAMPBELL",
               "teacher": "Emily Follett-Campbell",
-              "rmp": null,
+              "rmp": 1.3,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Follett-Campbell is a confirmed ENCS 282 teacher (outline Summer 2024); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
@@ -2862,18 +2804,16 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Ozek Gunyel is a confirmed ENCS 282 teacher (outline Fall 2025); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENCS282-ULUDAG",
               "section": "ULUDAG",
               "teacher": "Pakize Uludag",
-              "rmp": null,
+              "rmp": 5.0,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Uludag is a confirmed ENCS 282 teacher (outline, Section Z); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
@@ -2884,18 +2824,16 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Silas is a confirmed ENCS 282 teacher (outline 2022; ENCS 282 coursepack author; Teaching Excellence Award winner); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENCS282-GOMAA",
               "section": "GOMAA",
               "teacher": "Hany Gomaa",
-              "rmp": null,
+              "rmp": 4.5,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Gomaa is a confirmed ENCS 282 teacher (Concordia faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -2936,7 +2874,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record) (his CV, updated Sep 2026); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -2957,7 +2894,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record); section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -2998,7 +2934,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 371 ratings (Jan 2022); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -3019,7 +2954,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 371 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -3060,7 +2994,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 372 ratings (2022-2023); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -3081,7 +3014,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 372 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -3108,7 +3040,7 @@
               "id": "BSTA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
-              "rmp": null,
+              "rmp": 2.0,
               "online": false,
               "meetings": [
                 {
@@ -3122,7 +3054,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -3178,7 +3109,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Portaro taught MIAE 311 in Fall 2023 (Fri 2:45-5:30 PM lecture) and Fall 2025 (RMP rating Jan 2026); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -3199,29 +3129,26 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Portaro taught MIAE 311 in Fall 2023 and Fall 2025; section times are estimated \u2014 verify when the timetable publishes."
             },
             {
               "id": "MIAE311-REMBACZ",
               "section": "REMBACZ",
               "teacher": "Michael Rembacz",
-              "rmp": null,
+              "rmp": 4.3,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Rembacz is a confirmed MIAE 311 teacher (outline Summer 2022); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "MIAE311-PACKIRISAMY",
               "section": "PACKIRISAMY",
               "teacher": "Muthukumaran Packirisamy",
-              "rmp": null,
+              "rmp": 4.1,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Packirisamy is a confirmed MIAE 311 teacher (outline Fall 2022, section TT); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -3261,7 +3188,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Estimated slot \u2014 take with MIAE 311. No publicly named lab instructor found."
             },
             {
@@ -3281,7 +3207,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Estimated slot \u2014 take with MIAE 311. No publicly named lab instructor found."
             }
           ],
@@ -3322,7 +3247,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Kaushal taught MIAE 380 in 2022-23 and 2023-24 (course outlines); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -3343,7 +3267,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Kaushal taught MIAE 380 in 2022-23 and 2023-24; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -3384,7 +3307,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record) (his CV, updated Sep 2026); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -3405,7 +3327,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record); section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -3429,6 +3350,16 @@
           },
           "sections": [
             {
+              "id": "ENGR391-EC",
+              "section": "EC",
+              "teacher": "Rolf Wuthrich",
+              "rmp": 3.0,
+              "online": true,
+              "meetings": [],
+              "estimated": true,
+              "note": "Online (eConcordia) lectures confirmed from Fall 2026 outline (Rolf Wuthrich) + mandatory 1-hour weekly tutorial \u2014 check tutorial slot when the timetable publishes."
+            },
+            {
               "id": "ENGR391-F",
               "section": "F",
               "teacher": "Ahmad Hemami",
@@ -3436,19 +3367,7 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Taught section F in 2026-27; day/time not verified for 2027-28."
-            },
-            {
-              "id": "ENGR391-WUTHRICH",
-              "section": "WUTHRICH",
-              "teacher": "Rolf Wuthrich",
-              "rmp": null,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "barrierOverlap": false,
-              "note": "Wuthrich is a confirmed ENGR 391 teacher (eConcordia outline Fall 2026); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR391-KARIMFAZLI",
@@ -3458,7 +3377,6 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Karimfazli is a confirmed ENGR 391 teacher (outline Fall 2018; faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -3485,33 +3403,30 @@
               "id": "ENGR392-GRAHAM",
               "section": "GRAHAM",
               "teacher": "Peter Graham",
-              "rmp": null,
+              "rmp": 4.1,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Graham is a confirmed ENGR 392 teacher (Concordia faculty page: Winter 2021\u2013Winter 2023; CV 2022\u20132025); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR392-HORNER",
               "section": "HORNER",
               "teacher": "Herve Robert Horner",
-              "rmp": null,
+              "rmp": 5.0,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Horner is a confirmed ENGR 392 teacher (outline Winter 2024, Section RR); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR392-ARAMAKI",
               "section": "ARAMAKI",
               "teacher": "Michiko Aramaki",
-              "rmp": null,
+              "rmp": 2.5,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Aramaki is a confirmed ENGR 392 teacher (outline Fall 2021); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
@@ -3532,7 +3447,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Estimated slot \u2014 teacher not published yet; verify when the timetable publishes."
             }
           ],
@@ -3574,7 +3488,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Akgunduz's Concordia page lists INDU 311 as a current course (Fall, Mon-Wed 1:15-2:30 PM); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -3595,7 +3508,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Akgunduz's Concordia page lists INDU 311 as a current course; section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -3616,7 +3528,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Akgunduz's Concordia page lists INDU 311 as a current course; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -3657,7 +3568,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Demirli's faculty page lists INDU 320 Production Engineering (Fall 2022 outline, Tue-Thu 11:45 AM-1:00 PM); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -3678,7 +3588,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Demirli's faculty page lists INDU 320; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -3735,7 +3644,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Lecture ends 5:30 PM; the lab (6:45-8:35 PM) and tutorial (5:45-6:35 PM) are evenings. Times from the Fall 2022 pattern \u2014 verify."
             }
           ],
@@ -3762,7 +3670,7 @@
               "id": "INDU330-A",
               "section": "A",
               "teacher": "Fran\u00e7ois Tardy",
-              "rmp": null,
+              "rmp": 2.6,
               "online": false,
               "meetings": [
                 {
@@ -3776,14 +3684,13 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Tardy's Concordia teaching list includes INDU 330 Engineering Management; section times are estimated \u2014 verify when the timetable publishes."
             },
             {
               "id": "INDU330-B",
               "section": "B",
               "teacher": "Fran\u00e7ois Tardy",
-              "rmp": null,
+              "rmp": 2.6,
               "online": false,
               "meetings": [
                 {
@@ -3797,7 +3704,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Tardy's Concordia teaching list includes INDU 330; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -3824,7 +3730,7 @@
               "id": "INDU412-A",
               "section": "A",
               "teacher": "Gerard Gouw",
-              "rmp": null,
+              "rmp": 1.8,
               "online": false,
               "meetings": [
                 {
@@ -3838,14 +3744,13 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Gouw's teaching page: INDU 412 Fall 2025-26, Tue-Thu 2:45-4:00 PM; section times are estimated \u2014 verify when the timetable publishes."
             },
             {
               "id": "INDU412-B",
               "section": "B",
               "teacher": "Gerard Gouw",
-              "rmp": null,
+              "rmp": 1.8,
               "online": false,
               "meetings": [
                 {
@@ -3859,7 +3764,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Gouw's teaching page: INDU 412 Fall 2025-26, Tue-Thu 2:45-4:00 PM; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -3899,7 +3803,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             },
             {
@@ -3920,7 +3823,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -3947,7 +3849,7 @@
               "id": "BSTA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
-              "rmp": null,
+              "rmp": 2.0,
               "online": false,
               "meetings": [
                 {
@@ -3961,7 +3863,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -4001,7 +3902,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             },
             {
@@ -4021,7 +3921,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
@@ -4076,7 +3975,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 371 ratings (Jan 2022); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -4097,7 +3995,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 371 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -4138,7 +4035,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 372 ratings (2022-2023); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -4159,7 +4055,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 372 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -4200,7 +4095,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Kaushal taught MIAE 380 in 2022-23 and 2023-24 (course outlines); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -4221,7 +4115,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Kaushal taught MIAE 380 in 2022-23 and 2023-24; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -4262,7 +4155,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record) (his CV, updated Sep 2026); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -4283,7 +4175,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record); section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -4307,6 +4198,16 @@
           },
           "sections": [
             {
+              "id": "ENGR391-EC",
+              "section": "EC",
+              "teacher": "Rolf Wuthrich",
+              "rmp": 3.0,
+              "online": true,
+              "meetings": [],
+              "estimated": true,
+              "note": "Online (eConcordia) lectures confirmed from Fall 2026 outline (Rolf Wuthrich) + mandatory 1-hour weekly tutorial \u2014 check tutorial slot when the timetable publishes."
+            },
+            {
               "id": "ENGR391-F",
               "section": "F",
               "teacher": "Ahmad Hemami",
@@ -4314,19 +4215,7 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Taught section F in 2026-27; day/time not verified for 2027-28."
-            },
-            {
-              "id": "ENGR391-WUTHRICH",
-              "section": "WUTHRICH",
-              "teacher": "Rolf Wuthrich",
-              "rmp": null,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "barrierOverlap": false,
-              "note": "Wuthrich is a confirmed ENGR 391 teacher (eConcordia outline Fall 2026); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR391-KARIMFAZLI",
@@ -4336,7 +4225,6 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Karimfazli is a confirmed ENGR 391 teacher (outline Fall 2018; faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
@@ -4363,33 +4251,30 @@
               "id": "ENGR392-GRAHAM",
               "section": "GRAHAM",
               "teacher": "Peter Graham",
-              "rmp": null,
+              "rmp": 4.1,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Graham is a confirmed ENGR 392 teacher (Concordia faculty page: Winter 2021\u2013Winter 2023; CV 2022\u20132025); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR392-HORNER",
               "section": "HORNER",
               "teacher": "Herve Robert Horner",
-              "rmp": null,
+              "rmp": 5.0,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Horner is a confirmed ENGR 392 teacher (outline Winter 2024, Section RR); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR392-ARAMAKI",
               "section": "ARAMAKI",
               "teacher": "Michiko Aramaki",
-              "rmp": null,
+              "rmp": 2.5,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Aramaki is a confirmed ENGR 392 teacher (outline Fall 2021); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
@@ -4410,7 +4295,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Estimated slot \u2014 teacher not published yet; verify when the timetable publishes."
             }
           ],
@@ -4452,7 +4336,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Azami's RMP page carries INDU 424 ratings (2024-2025, both 5.0); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -4473,7 +4356,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Azami's RMP page carries INDU 424 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -4500,7 +4382,7 @@
               "id": "INDU466-A",
               "section": "A",
               "teacher": "Onur Kuzgunkaya",
-              "rmp": null,
+              "rmp": 2.7,
               "online": false,
               "meetings": [
                 {
@@ -4514,7 +4396,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Kuzgunkaya's Concordia teaching list includes INDU 466 / INDU 6151 Decision Models in Service Sector; section assignment estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -4535,7 +4416,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Kandakoglu taught INDU 466 in Winter 2023 (course slides); section assignment estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -4575,7 +4455,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             },
             {
@@ -4596,7 +4475,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -4623,7 +4501,7 @@
               "id": "BSTA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
-              "rmp": null,
+              "rmp": 2.0,
               "online": false,
               "meetings": [
                 {
@@ -4637,7 +4515,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -4677,7 +4554,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             },
             {
@@ -4697,7 +4573,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
@@ -4738,7 +4613,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 research under a faculty supervisor (example: Susan Liscou\u00ebt-Hanke). Needs 75 credits, CGPA 3.00+ and department permission."
             },
             {
@@ -4759,7 +4633,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 research under a faculty supervisor. Needs 75 credits, CGPA 3.00+ and department permission."
             }
           ],
@@ -4832,7 +4705,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Lecture ends 5:30 PM; the lab (6:45-8:35 PM) and tutorial (5:45-6:35 PM) are evenings. Times from the Fall 2022 pattern \u2014 verify."
             }
           ],
@@ -4859,7 +4731,7 @@
               "id": "INDU330-A",
               "section": "A",
               "teacher": "Fran\u00e7ois Tardy",
-              "rmp": null,
+              "rmp": 2.6,
               "online": false,
               "meetings": [
                 {
@@ -4873,14 +4745,13 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Tardy's Concordia teaching list includes INDU 330 Engineering Management; section times are estimated \u2014 verify when the timetable publishes."
             },
             {
               "id": "INDU330-B",
               "section": "B",
               "teacher": "Fran\u00e7ois Tardy",
-              "rmp": null,
+              "rmp": 2.6,
               "online": false,
               "meetings": [
                 {
@@ -4894,7 +4765,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Tardy's Concordia teaching list includes INDU 330; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -4918,15 +4788,44 @@
           },
           "sections": [
             {
+              "id": "INDU421-KANDAKOGLU",
+              "section": "KANDAKOGLU",
+              "teacher": "Makbule Kandakoglu",
+              "rmp": 4.0,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Wed",
+                    "Fri"
+                  ],
+                  "start": "08:45",
+                  "end": "10:00"
+                }
+              ],
+              "estimated": true,
+              "note": "Kandakoglu's lecture slides are the INDU 421 course slides; Concordia AITS pattern is Wed/Fri 8:45-10:00 AM with labs (some Mon/Tue evenings 5:45-7:45 PM) \u2014 estimated, verify when the timetable publishes."
+            },
+            {
               "id": "INDU421-SCHIFFAUEROVA",
               "section": "SCHIFFAUEROVA",
               "teacher": "Andrea Schiffauerova",
-              "rmp": null,
+              "rmp": 3.5,
               "online": false,
-              "meetings": [],
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Wed",
+                    "Fri"
+                  ],
+                  "start": "08:45",
+                  "end": "10:00"
+                }
+              ],
               "estimated": true,
-              "barrierOverlap": false,
-              "note": "Schiffauerova is a confirmed INDU 421 teacher (Fall 2013 outline, Wed/Fri 8:45-10:00 AM); section letter and day/time not verified \u2014 check when the timetable publishes."
+              "note": "Schiffauerova is a confirmed INDU 421 teacher (Fall 2013 outline, Wed/Fri 8:45-10:00 AM); section letter and future times are estimated \u2014 verify when the timetable publishes."
             },
             {
               "id": "INDU421-AKGUNDUZ",
@@ -4934,21 +4833,19 @@
               "teacher": "Ali Akgunduz",
               "rmp": 2.9,
               "online": false,
-              "meetings": [],
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Wed",
+                    "Fri"
+                  ],
+                  "start": "08:45",
+                  "end": "10:00"
+                }
+              ],
               "estimated": true,
-              "barrierOverlap": false,
-              "note": "Akgunduz is a confirmed INDU 421 teacher (his ENCS 'Courses Taught Before' list); section letter and day/time not verified \u2014 check when the timetable publishes."
-            },
-            {
-              "id": "INDU421-KANDAKOGLU",
-              "section": "KANDAKOGLU",
-              "teacher": "Makbule Kandakoglu",
-              "rmp": 4.0,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "barrierOverlap": false,
-              "note": "Kandakoglu's lecture slides are the INDU 421 course slides; AITS pattern is a single Wed-Fri 8:45-10:00 AM section with labs, some Mon/Tue evenings 5:45-7:45 PM \u2014 section letter and day/time not verified \u2014 check when the timetable publishes."
+              "note": "Akgunduz is a confirmed INDU 421 teacher (his ENCS 'Courses Taught Before' list cites Wed/Fri 8:45-10:00 AM); section letter and future times are estimated \u2014 verify when the timetable publishes."
             }
           ],
           "coreq": "INDU 311"
@@ -4974,7 +4871,7 @@
               "id": "INDU423-A",
               "section": "A",
               "teacher": "Onur Kuzgunkaya",
-              "rmp": null,
+              "rmp": 2.7,
               "online": false,
               "meetings": [
                 {
@@ -4988,14 +4885,13 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Kuzgunkaya's Concordia teaching list includes INDU 423 Inventory Control (Fall 2021 outline, Wed-Fri 10:15-11:30 AM); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
               "id": "INDU423-B",
               "section": "B",
               "teacher": "Onur Kuzgunkaya",
-              "rmp": null,
+              "rmp": 2.7,
               "online": false,
               "meetings": [
                 {
@@ -5009,7 +4905,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Kuzgunkaya's Concordia teaching list includes INDU 423; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -5040,19 +4935,7 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 students work under individual faculty supervisors (Kaushal is Chair of the Capstone Design Committee, listed as coordinator contact; confirm supervisor when enrolling). No fixed lecture time \u2014 project work. Fall enrolment; continuation through Winter 2030; final report + presentation at end of Winter 2030."
-            },
-            {
-              "id": "INDU490-A-W",
-              "section": "A-W",
-              "teacher": "No fixed teacher",
-              "rmp": null,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "barrierOverlap": false,
-              "note": "Winter continuation of the Fall enrolment \u2014 no new registration; project/lab time continues; final report + presentation at end of Winter 2030. Capstone coordinator: Kaushal (Chair, Capstone Design Committee)."
             }
           ],
           "coreq": "INDU 421"
@@ -5078,7 +4961,7 @@
               "id": "INDU410-A",
               "section": "A",
               "teacher": "Sorin Voiculescu",
-              "rmp": null,
+              "rmp": 3.0,
               "online": false,
               "meetings": [
                 {
@@ -5092,14 +4975,13 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Voiculescu named as professor on a Fall 2024 INDU 410 assignment; section times are estimated \u2014 verify when the timetable publishes."
             },
             {
               "id": "INDU410-B",
               "section": "B",
               "teacher": "Sorin Voiculescu",
-              "rmp": null,
+              "rmp": 3.0,
               "online": false,
               "meetings": [
                 {
@@ -5113,7 +4995,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Voiculescu named as professor on a Fall 2024 INDU 410 assignment; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -5153,7 +5034,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Evening section per the AITS Fall 2021-22 and Fall 2022-23 pattern (Tue 5:45-8:15 PM). No named instructor found publicly; the listed coordinator, Akif Asil Bulgak, is retired \u2014 verify when the timetable publishes."
             }
           ],
@@ -5194,7 +5074,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Demirli's faculty page lists INDU 321 Lean Manufacturing; section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -5215,7 +5094,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Demirli's faculty page lists INDU 321; section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -5224,10 +5102,19 @@
               "teacher": "Ali Akgunduz",
               "rmp": 2.9,
               "online": false,
-              "meetings": [],
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Tue",
+                    "Thu"
+                  ],
+                  "start": "08:45",
+                  "end": "10:00"
+                }
+              ],
               "estimated": true,
-              "barrierOverlap": false,
-              "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list); section letter and day/time not verified \u2014 check when the timetable publishes."
+              "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list cites Tue/Thu 8:45-10:00 AM); section letter and future times are estimated \u2014 verify when the timetable publishes."
             }
           ],
           "coreq": null
@@ -5267,7 +5154,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record) (his CV, updated Sep 2026); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -5288,7 +5174,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record); section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -5315,33 +5200,30 @@
               "id": "ENGR392-GRAHAM",
               "section": "GRAHAM",
               "teacher": "Peter Graham",
-              "rmp": null,
+              "rmp": 4.1,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Graham is a confirmed ENGR 392 teacher (Concordia faculty page: Winter 2021\u2013Winter 2023; CV 2022\u20132025); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR392-HORNER",
               "section": "HORNER",
               "teacher": "Herve Robert Horner",
-              "rmp": null,
+              "rmp": 5.0,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Horner is a confirmed ENGR 392 teacher (outline Winter 2024, Section RR); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR392-ARAMAKI",
               "section": "ARAMAKI",
               "teacher": "Michiko Aramaki",
-              "rmp": null,
+              "rmp": 2.5,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Aramaki is a confirmed ENGR 392 teacher (outline Fall 2021); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
@@ -5362,7 +5244,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Estimated slot \u2014 teacher not published yet; verify when the timetable publishes."
             }
           ],
@@ -5403,7 +5284,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             },
             {
@@ -5424,7 +5304,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -5451,7 +5330,7 @@
               "id": "BSTA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
-              "rmp": null,
+              "rmp": 2.0,
               "online": false,
               "meetings": [
                 {
@@ -5465,7 +5344,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -5505,7 +5383,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             },
             {
@@ -5525,7 +5402,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
@@ -5566,7 +5442,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 research under a faculty supervisor (example: Susan Liscou\u00ebt-Hanke). Needs 75 credits, CGPA 3.00+ and department permission."
             },
             {
@@ -5587,7 +5462,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 research under a faculty supervisor. Needs 75 credits, CGPA 3.00+ and department permission."
             }
           ],
@@ -5627,17 +5501,6 @@
           },
           "sections": [
             {
-              "id": "INDU490-A",
-              "section": "A",
-              "teacher": "No fixed teacher",
-              "rmp": null,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "barrierOverlap": false,
-              "note": "No fixed teacher \u2014 students work under individual faculty supervisors (Kaushal is Chair of the Capstone Design Committee, listed as coordinator contact; confirm supervisor when enrolling). No fixed lecture time \u2014 project work. Fall enrolment; continuation through Winter 2030; final report + presentation at end of Winter 2030."
-            },
-            {
               "id": "INDU490-A-W",
               "section": "A-W",
               "teacher": "No fixed teacher",
@@ -5645,7 +5508,6 @@
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Winter continuation of the Fall enrolment \u2014 no new registration; project/lab time continues; final report + presentation at end of Winter 2030. Capstone coordinator: Kaushal (Chair, Capstone Design Committee)."
             }
           ],
@@ -5686,7 +5548,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Contardo's INDU 342 lecture slides (Logistics Network Models); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -5707,7 +5568,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Contardo's INDU 342 lecture slides; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -5748,7 +5608,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Azami's RMP page carries INDU 424 ratings (2024-2025, both 5.0); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -5769,7 +5628,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Azami's RMP page carries INDU 424 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -5810,7 +5668,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Kazemi Zanjani's teaching page lists INDU 441 Introduction to Six Sigma (Winter); Winter 2024 outline confirms; section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -5831,7 +5688,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Kazemi Zanjani's teaching page lists INDU 441; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -5858,7 +5714,7 @@
               "id": "INDU466-A",
               "section": "A",
               "teacher": "Onur Kuzgunkaya",
-              "rmp": null,
+              "rmp": 2.7,
               "online": false,
               "meetings": [
                 {
@@ -5872,7 +5728,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Kuzgunkaya's Concordia teaching list includes INDU 466 / INDU 6151 Decision Models in Service Sector; section assignment estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -5893,7 +5748,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Kandakoglu taught INDU 466 in Winter 2023 (course slides); section assignment estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -5934,7 +5788,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Terekhov developed INDU 480 and regularly teaches it; her Concordia page notes she is currently on leave \u2014 verify she is teaching it when the timetable publishes. Section times are estimated."
             },
             {
@@ -5955,7 +5808,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Terekhov developed INDU 480 and regularly teaches it; her Concordia page notes she is currently on leave \u2014 verify she is teaching it when the timetable publishes. Section times are estimated."
             }
           ],
@@ -5995,7 +5847,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Doulabi is the Winter 2027 pattern teacher (Wed 2:45-5:30 PM) and the only teacher found publicly, but no public page, outline, or schedule names him as the INDU 431 instructor \u2014 plausible, not directly confirmed. RMP 2.7 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             }
           ],
@@ -6036,7 +5887,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record) (his CV, updated Sep 2026); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -6057,7 +5907,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record); section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -6084,33 +5933,30 @@
               "id": "ENGR392-GRAHAM",
               "section": "GRAHAM",
               "teacher": "Peter Graham",
-              "rmp": null,
+              "rmp": 4.1,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Graham is a confirmed ENGR 392 teacher (Concordia faculty page: Winter 2021\u2013Winter 2023; CV 2022\u20132025); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR392-HORNER",
               "section": "HORNER",
               "teacher": "Herve Robert Horner",
-              "rmp": null,
+              "rmp": 5.0,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Horner is a confirmed ENGR 392 teacher (outline Winter 2024, Section RR); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
               "id": "ENGR392-ARAMAKI",
               "section": "ARAMAKI",
               "teacher": "Michiko Aramaki",
-              "rmp": null,
+              "rmp": 2.5,
               "online": false,
               "meetings": [],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Aramaki is a confirmed ENGR 392 teacher (outline Fall 2021); section letter and day/time not verified \u2014 check when the timetable publishes."
             },
             {
@@ -6131,7 +5977,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Estimated slot \u2014 teacher not published yet; verify when the timetable publishes."
             }
           ],
@@ -6172,7 +6017,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             },
             {
@@ -6193,7 +6037,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -6220,7 +6063,7 @@
               "id": "BSTA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
-              "rmp": null,
+              "rmp": 2.0,
               "online": false,
               "meetings": [
                 {
@@ -6234,7 +6077,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -6274,7 +6116,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             },
             {
@@ -6294,7 +6135,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
@@ -6335,7 +6175,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 research under a faculty supervisor (example: Susan Liscou\u00ebt-Hanke). Needs 75 credits, CGPA 3.00+ and department permission."
             },
             {
@@ -6356,7 +6195,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 research under a faculty supervisor. Needs 75 credits, CGPA 3.00+ and department permission."
             }
           ],
@@ -6397,7 +6235,7 @@
               "id": "INDU410-A",
               "section": "A",
               "teacher": "Sorin Voiculescu",
-              "rmp": null,
+              "rmp": 3.0,
               "online": false,
               "meetings": [
                 {
@@ -6411,14 +6249,13 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Voiculescu named as professor on a Fall 2024 INDU 410 assignment; section times are estimated \u2014 verify when the timetable publishes."
             },
             {
               "id": "INDU410-B",
               "section": "B",
               "teacher": "Sorin Voiculescu",
-              "rmp": null,
+              "rmp": 3.0,
               "online": false,
               "meetings": [
                 {
@@ -6432,7 +6269,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Voiculescu named as professor on a Fall 2024 INDU 410 assignment; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -6472,7 +6308,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Evening section per the AITS Fall 2021-22 and Fall 2022-23 pattern (Tue 5:45-8:15 PM). No named instructor found publicly; the listed coordinator, Akif Asil Bulgak, is retired \u2014 verify when the timetable publishes."
             }
           ],
@@ -6513,7 +6348,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Demirli's faculty page lists INDU 321 Lean Manufacturing; section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -6534,7 +6368,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Demirli's faculty page lists INDU 321; section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -6543,10 +6376,19 @@
               "teacher": "Ali Akgunduz",
               "rmp": 2.9,
               "online": false,
-              "meetings": [],
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Tue",
+                    "Thu"
+                  ],
+                  "start": "08:45",
+                  "end": "10:00"
+                }
+              ],
               "estimated": true,
-              "barrierOverlap": false,
-              "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list); section letter and day/time not verified \u2014 check when the timetable publishes."
+              "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list cites Tue/Thu 8:45-10:00 AM); section letter and future times are estimated \u2014 verify when the timetable publishes."
             }
           ],
           "coreq": null
@@ -6585,7 +6427,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             },
             {
@@ -6606,7 +6447,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -6633,7 +6473,7 @@
               "id": "BSTA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
-              "rmp": null,
+              "rmp": 2.0,
               "online": false,
               "meetings": [
                 {
@@ -6647,7 +6487,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -6687,7 +6526,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             },
             {
@@ -6707,7 +6545,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
@@ -6748,7 +6585,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 research under a faculty supervisor (example: Susan Liscou\u00ebt-Hanke). Needs 75 credits, CGPA 3.00+ and department permission."
             },
             {
@@ -6769,7 +6605,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 research under a faculty supervisor. Needs 75 credits, CGPA 3.00+ and department permission."
             }
           ],
@@ -6824,7 +6659,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Azami's RMP page carries INDU 424 ratings (2024-2025, both 5.0); section times are estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -6845,7 +6679,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Azami's RMP page carries INDU 424 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -6872,7 +6705,7 @@
               "id": "INDU466-A",
               "section": "A",
               "teacher": "Onur Kuzgunkaya",
-              "rmp": null,
+              "rmp": 2.7,
               "online": false,
               "meetings": [
                 {
@@ -6886,7 +6719,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Kuzgunkaya's Concordia teaching list includes INDU 466 / INDU 6151 Decision Models in Service Sector; section assignment estimated \u2014 verify when the timetable publishes."
             },
             {
@@ -6907,7 +6739,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Kandakoglu taught INDU 466 in Winter 2023 (course slides); section assignment estimated \u2014 verify when the timetable publishes."
             }
           ],
@@ -6948,7 +6779,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Terekhov developed INDU 480 and regularly teaches it; her Concordia page notes she is currently on leave \u2014 verify she is teaching it when the timetable publishes. Section times are estimated."
             },
             {
@@ -6969,7 +6799,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "Only teacher for this course \u2014 Terekhov developed INDU 480 and regularly teaches it; her Concordia page notes she is currently on leave \u2014 verify she is teaching it when the timetable publishes. Section times are estimated."
             }
           ],
@@ -7009,7 +6838,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Doulabi is the Winter 2027 pattern teacher (Wed 2:45-5:30 PM) and the only teacher found publicly, but no public page, outline, or schedule names him as the INDU 431 instructor \u2014 plausible, not directly confirmed. RMP 2.7 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             }
           ],
@@ -7049,7 +6877,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             },
             {
@@ -7070,7 +6897,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -7097,7 +6923,7 @@
               "id": "BSTA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
-              "rmp": null,
+              "rmp": 2.0,
               "online": false,
               "meetings": [
                 {
@@ -7111,7 +6937,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": true,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
@@ -7151,7 +6976,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             },
             {
@@ -7171,7 +6995,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
@@ -7212,7 +7035,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 research under a faculty supervisor (example: Susan Liscou\u00ebt-Hanke). Needs 75 credits, CGPA 3.00+ and department permission."
             },
             {
@@ -7233,7 +7055,6 @@
                 }
               ],
               "estimated": true,
-              "barrierOverlap": false,
               "note": "No fixed teacher \u2014 research under a faculty supervisor. Needs 75 credits, CGPA 3.00+ and department permission."
             }
           ],

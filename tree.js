@@ -1,39 +1,37 @@
 /* Progress / prerequisite tree (progress.html).
    Data: data/catalog.js — window.PLAN_CATALOG.graph (nodes + edges + seed),
-   built from the PREREQ table in data/build_catalog.py (the source of truth).
+   built from the PREREQ table in data/build_catalog.py (source of truth).
    Teachers: data/teachers.js — window.PLAN_TEACHERS.
-   State: the same localStorage key as the builder (app.js):
-   course-sequence-progress-v1 — {completed, taking, waitlisted}.
-   Derived states (never stored): available next (all prereqs completed)
-   and not taken yet (prereqs not done). */
+   State: shared browser-local store via planner-store.js (no account needed). */
 (function () {
   'use strict';
 
   var CAT = (typeof window.PLAN_CATALOG !== 'undefined') ? window.PLAN_CATALOG : null;
   var TEACHERS = (typeof window.PLAN_TEACHERS !== 'undefined') ? window.PLAN_TEACHERS : null;
-  var LS_PROGRESS = 'course-sequence-progress-v1';
+  var store = window.PlannerStore;
+  var schedules = {};
 
-  /* Colours (his confirmed scheme, Nov 30): green = completed,
-     orange = pending (currently taking / in progress), blue = available
-     next semester (prereqs done), grey = not taken yet (prereqs not done). */
   var STATES = {
     completed: { label: 'Completed', cls: 'st-completed' },
-    taking: { label: 'Pending — currently taking / in progress', cls: 'st-taking' },
-    available: { label: 'Available next semester — prereqs done', cls: 'st-available' },
-    locked: { label: 'Not taken yet — prereqs not done', cls: 'st-locked' },
+    taking: { label: 'In progress', cls: 'st-taking' },
+    planned: { label: 'Going to take', cls: 'st-planned' },
+    waitlisted: { label: 'Waitlisted', cls: 'st-waitlisted' },
+    available: { label: 'Available next — prereqs done', cls: 'st-available' },
+    locked: { label: 'Not taken yet — prereqs not done', cls: 'st-locked' }
   };
 
-  var NODE_W = 168, NODE_H = 54, COL_GAP = 44, ROW_GAP = 12;
+  var NODE_W = 172, NODE_H = 56, COL_GAP = 44, ROW_GAP = 12;
 
-  var nodes = {};     // code -> graph node
-  var children = {};  // code -> [codes it unlocks]
-  var parents = {};   // code -> [prereq codes]
+  var nodes = {};
+  var children = {};
+  var parents = {};
   var depth = {};
-  var pos = {};       // code -> {col, row, x, y}
-  var nodeState = {}; // code -> 'completed' | 'taking' | 'available' | 'locked'
+  var pos = {};
+  var nodeState = {};
   var selected = null;
   var filter = 'all';
-  var progress = { completed: [], taking: [], waitlisted: [] };
+  var searchQuery = '';
+  var progress = { completed: [], taking: [], planned: [], waitlisted: [] };
   var didPan = false;
   var view = { k: 1, tx: 0, ty: 0 };
   var contentW = 0, contentH = 0;
@@ -58,56 +56,31 @@
     var rec = teacherRecord(name);
     return (rec && typeof rec.rmp === 'number') ? rec.rmp : null;
   }
-
-  /* ---------- progress state (same key as app.js) ---------- */
-  function loadProgress() {
-    try {
-      var raw = window.localStorage.getItem(LS_PROGRESS);
-      if (raw) {
-        progress = JSON.parse(raw) || {};
-      } else if (CAT && CAT.graph && CAT.graph.seed) {
-        var seed = CAT.graph.seed;
-        progress = { completed: (seed.completed || []).slice(),
-                     taking: (seed.taking || []).slice(),
-                     waitlisted: (seed.waitlisted || []).slice() };
-        saveProgress();
-      }
-    } catch (e) { progress = { completed: [], taking: [], waitlisted: [] }; }
-    progress.completed = progress.completed || [];
-    progress.taking = progress.taking || [];
-    progress.waitlisted = progress.waitlisted || [];
-  }
-  function saveProgress() {
-    try { window.localStorage.setItem(LS_PROGRESS, JSON.stringify(progress)); } catch (e) { /* private mode */ }
-  }
-  function progressStatus(code) {
-    if (progress.completed.indexOf(code) !== -1) return 'completed';
-    if (progress.taking.indexOf(code) !== -1) return 'taking';
-    if (progress.waitlisted.indexOf(code) !== -1) return 'waitlisted';
-    return null;
-  }
-  function setProgress(code, status) {
-    ['completed', 'taking', 'waitlisted'].forEach(function (k) {
-      progress[k] = progress[k].filter(function (c) { return c !== code; });
-    });
-    if (status) progress[status].push(code);
-    saveProgress();
+  function rmpUrlFor(name) {
+    var rec = teacherRecord(name);
+    if (rec && rec.rmpUrl) return rec.rmpUrl;
+    return 'https://www.ratemyprofessors.com/search/professors?q=' + encodeURIComponent(name + ' Concordia');
   }
 
-  /* ---------- derived states ---------- */
+  /* ---------- progress state (shared via PlannerStore) ---------- */
+  function refreshLocal() {
+    progress = store.progress();
+    schedules = store.schedules();
+    render();
+    if (selected && nodes[selected]) renderDetail(selected);
+    var notice = $('.storage-notice');
+    if (notice) notice.hidden = store.storageAvailable();
+  }
+
   function deriveStates() {
-    var completed = {};
-    progress.completed.forEach(function (c) { completed[c] = true; });
-    var inFlight = {};
-    progress.taking.concat(progress.waitlisted).forEach(function (c) { inFlight[c] = true; });
+    var completed = new Set(progress.completed);
     Object.keys(nodes).forEach(function (code) {
       var n = nodes[code];
-      if (completed[code]) { nodeState[code] = 'completed'; return; }
-      if (inFlight[code]) { nodeState[code] = 'taking'; return; }
-      /* Not offered in 2026-27: never "available", whatever its prereqs say. */
+      var explicit = store.statusOf(code, progress, schedules);
+      if (explicit) { nodeState[code] = explicit; return; }
       if (n.status === 'not offered') { nodeState[code] = 'locked'; return; }
       var prereqs = (n.prereqs || []).filter(function (p) { return nodes[p]; });
-      nodeState[code] = prereqs.every(function (p) { return completed[p]; }) ? 'available' : 'locked';
+      nodeState[code] = prereqs.every(function (p) { return completed.has(p); }) ? 'available' : 'locked';
     });
   }
 
@@ -115,7 +88,7 @@
   function computeDepths() {
     function d(code, seen) {
       if (depth[code] !== undefined) return depth[code];
-      if (seen[code]) return 0; /* cycle guard — the graph is a DAG, so this never fires */
+      if (seen[code]) return 0;
       seen[code] = true;
       var ps = (parents[code] || []).filter(function (p) { return nodes[p]; });
       var v = ps.length ? 1 + Math.max.apply(null, ps.map(function (p) { return d(p, seen); })) : 0;
@@ -192,37 +165,52 @@
     Object.keys(nodes).forEach(function (code) {
       var n = nodes[code];
       var p = pos[code];
-      var d = document.createElement('div');
-      d.className = 'tree-node ' + STATES[nodeState[code]].cls + (selected === code ? ' selected' : '');
+      var st = nodeState[code];
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'tree-node ' + STATES[st].cls + (selected === code ? ' selected' : '');
       d.style.left = p.x + 'px';
       d.style.top = p.y + 'px';
       d.dataset.code = code;
       d.appendChild(el('span', 'tn-code', code));
       d.appendChild(el('span', 'tn-title', n.title));
-      d.appendChild(el('span', 'tn-meta', n.credits + ' cr · ' + (n.terms || []).join(', ')));
-      d.title = code + ' — ' + n.title;
-      d.addEventListener('click', function () { if (didPan) return; select(code); });
+      var termsTxt = store.scheduledTermsOf(code, schedules).map(function (t) { return t.label; }).join(', ') || (n.terms || []).slice(0, 2).join(', ');
+      d.appendChild(el('span', 'tn-meta', n.credits + ' cr · ' + termsTxt));
+      d.title = code + ' — ' + n.title + ' · ' + STATES[st].label;
+      d.setAttribute('aria-label', d.title);
+      d.addEventListener('click', function () { if (didPan) return; select(code, false); });
       d.addEventListener('mouseenter', function () { highlightChain(code); });
       d.addEventListener('mouseleave', clearHighlight);
+      d.addEventListener('focus', function () { highlightChain(code); });
+      d.addEventListener('blur', clearHighlight);
       host.appendChild(d);
     });
     applyFilter();
     renderSummary();
   }
   function renderSummary() {
-    var counts = { completed: 0, taking: 0, available: 0, locked: 0 };
-    var doneCredits = 0;
-    Object.keys(nodes).forEach(function (code) {
+    var counts = { completed: 0, taking: 0, planned: 0, waitlisted: 0, available: 0, locked: 0 };
+    var doneCredits = 0, totalCredits = 0;
+    var allCodes = Object.keys(nodes);
+    allCodes.forEach(function (code) {
       counts[nodeState[code]]++;
+      totalCredits += nodes[code].credits || 0;
       if (nodeState[code] === 'completed') doneCredits += nodes[code].credits || 0;
     });
     var s = $('#progress-summary');
-    if (s) s.textContent = counts.completed + ' of ' + Object.keys(nodes).length + ' courses completed (' + doneCredits + ' cr) · ' +
-      counts.taking + ' in progress · ' + counts.available + ' available next · ' +
-      counts.locked + ' not taken yet. Click a course to see its details and mark it completed as you go.';
+    if (s) {
+      s.textContent = counts.completed + ' of ' + allCodes.length + ' courses completed (' + doneCredits + ' cr) · ' +
+        counts.taking + ' in progress · ' + counts.planned + ' going to take · ' +
+        counts.waitlisted + ' waitlisted · ' + counts.available + ' available next · ' +
+        counts.locked + ' not taken yet.';
+    }
+    var fill = $('#tree-progress-fill');
+    if (fill && allCodes.length) {
+      fill.style.width = Math.round((counts.completed / allCodes.length) * 100) + '%';
+    }
   }
 
-  /* ---------- hover: highlight the full prerequisite chain ---------- */
+  /* ---------- hover / focus: highlight the full prerequisite chain ---------- */
   function chainSets(code) {
     var chain = {}, unlocks = {};
     (function walkUp(c) {
@@ -261,24 +249,36 @@
     });
   }
 
-  /* ---------- filter ---------- */
+  /* ---------- filter + search ---------- */
+  function nodeMatchesSearch(code) {
+    if (!searchQuery) return true;
+    var n = nodes[code];
+    var blob = (code + ' ' + n.title + ' ' + teacherNamesFor(code).join(' ')).toLowerCase();
+    return blob.indexOf(searchQuery) !== -1;
+  }
   function applyFilter() {
+    var firstMatch = null;
     document.querySelectorAll('.tree-node').forEach(function (n) {
-      var show = filter === 'all' || nodeState[n.dataset.code] === filter;
+      var code = n.dataset.code;
+      var showState = filter === 'all' || nodeState[code] === filter;
+      var showSearch = nodeMatchesSearch(code);
+      var show = showState && showSearch;
       n.classList.toggle('filtered-out', !show);
+      if (show && searchQuery && !firstMatch) firstMatch = code;
     });
     document.querySelectorAll('.tree-edge').forEach(function (e) {
-      var show = filter === 'all' ||
-        nodeState[e.getAttribute('data-from')] === filter ||
-        nodeState[e.getAttribute('data-to')] === filter;
-      e.classList.toggle('filtered-out', !show);
+      var f = e.getAttribute('data-from'), t = e.getAttribute('data-to');
+      var showState = filter === 'all' || nodeState[f] === filter || nodeState[t] === filter;
+      var showSearch = !searchQuery || nodeMatchesSearch(f) || nodeMatchesSearch(t);
+      e.classList.toggle('filtered-out', !(showState && showSearch));
     });
+    return firstMatch;
   }
 
   /* ---------- details ---------- */
   function teacherNamesFor(code) {
     var n = nodes[code];
-    if (n.teachers && n.teachers.length) return n.teachers;
+    if (n && n.teachers && n.teachers.length) return n.teachers.slice();
     var out = [];
     if (TEACHERS && TEACHERS.teachers) {
       TEACHERS.teachers.forEach(function (t) {
@@ -289,71 +289,119 @@
   }
   function chip(code) {
     var b = el('button', 'chip-link ' + STATES[nodeState[code]].cls, code);
-    b.title = code + ' — ' + nodes[code].title;
-    b.addEventListener('click', function () { select(code); });
+    b.type = 'button';
+    b.title = code + ' — ' + nodes[code].title + ' (' + STATES[nodeState[code]].label + ')';
+    b.addEventListener('click', function () { select(code, true); });
     return b;
   }
-  function select(code) {
+  function centerOn(code) {
+    var wrap = $('#tree-wrap');
+    var p = pos[code];
+    if (!wrap || !p || !wrap.clientWidth || !wrap.clientHeight) return;
+    view.k = Math.max(view.k, 0.9);
+    view.tx = wrap.clientWidth / 2 - (p.x + NODE_W / 2) * view.k;
+    view.ty = wrap.clientHeight / 2 - (p.y + NODE_H / 2) * view.k;
+    applyView();
+  }
+  function select(code, shouldCenter) {
     selected = code;
     document.querySelectorAll('.tree-node').forEach(function (n) {
       n.classList.toggle('selected', n.dataset.code === code);
     });
     renderDetail(code);
+    if (shouldCenter) centerOn(code);
   }
   function renderDetail(code) {
     var n = nodes[code];
     var host = $('#tree-detail');
+    if (!n || !host) return;
     host.innerHTML = '';
     var st = nodeState[code];
     host.appendChild(el('h3', '', code + ' — ' + n.title));
     host.appendChild(el('p', 'muted small', n.credits + ' cr · ' + STATES[st].label));
-    if (progressStatus(code) === 'waitlisted') {
-      host.appendChild(el('p', 'muted small', 'Waitlisted for Winter 2027 (position 50).'));
+    host.appendChild(store.statusControl(code, progress, schedules, refreshLocal));
+
+    var terms = store.scheduledTermsOf(code, schedules);
+    if (terms.length) {
+      var termBox = el('div', 'detail-terms');
+      termBox.appendChild(el('span', 'muted small', 'Scheduled in: '));
+      terms.forEach(function (t) {
+        var a = el('a', 'chip-link st-planned', t.label + ' →');
+        a.href = 'builder.html?sem=' + encodeURIComponent(t.id);
+        termBox.appendChild(a);
+      });
+      host.appendChild(termBox);
     }
+
     if (n.status === 'not offered') {
-      host.appendChild(el('p', 'muted small', 'Not offered in 2026-27 — check before planning.'));
+      host.appendChild(el('p', 'muted small', 'Not offered in 2026-27 — confirm before planning.'));
     }
+
+    var prereqCodes = (n.prereqs || []).filter(function (p) { return nodes[p]; });
+    if (prereqCodes.length) {
+      var doneP = prereqCodes.filter(function (p) { return nodeState[p] === 'completed'; });
+      var takingP = prereqCodes.filter(function (p) { return nodeState[p] === 'taking' || nodeState[p] === 'waitlisted'; });
+      var plannedP = prereqCodes.filter(function (p) { return nodeState[p] === 'planned'; });
+      var missingP = prereqCodes.filter(function (p) {
+        return ['completed', 'taking', 'waitlisted', 'planned'].indexOf(nodeState[p]) === -1;
+      });
+      var bits = [];
+      if (doneP.length) bits.push(doneP.length + ' completed');
+      if (takingP.length) bits.push(takingP.length + ' in progress');
+      if (plannedP.length) bits.push(plannedP.length + ' going to take');
+      if (missingP.length) bits.push(missingP.length + ' remaining');
+      host.appendChild(el('p', 'muted small', 'Prereq readiness: ' + bits.join(' · ') + '.'));
+    }
+
     if (n.difficulty) {
       var d = n.difficulty;
       host.appendChild(el('p', '', 'Difficulty: ' + d.level + ' (' + d.score + '/5)' +
         (d.source === 'reddit' ? ' · Reddit r/Concordia' : ' · first-pass estimate')));
       if (d.why) host.appendChild(el('p', 'muted small', d.why));
+      if (d.source === 'reddit' && d.sourceUrl) {
+        var rl = document.createElement('a');
+        rl.href = d.sourceUrl; rl.target = '_blank'; rl.rel = 'noopener';
+        rl.className = 'reddit-link';
+        rl.textContent = 'Read student thread on Reddit →';
+        host.appendChild(rl);
+      }
     } else {
-      host.appendChild(el('p', 'muted small', 'Difficulty: not in the builder data.'));
+      host.appendChild(el('p', 'muted small', 'Difficulty: prior / foundation course.'));
     }
+
     host.appendChild(el('p', '', 'Offered: ' + (n.terms || []).join(', ')));
     host.appendChild(el('p', '', 'Prereq: ' + (n.prereqText || 'None')));
-    var teachers = teacherNamesFor(code);
+
+    var teachers = teacherNamesFor(code).sort(function (a, b) {
+      var ra = rmpFor(a), rb = rmpFor(b);
+      return (typeof rb === 'number' ? rb : -1) - (typeof ra === 'number' ? ra : -1) || a.localeCompare(b);
+    });
     if (teachers.length) {
-      var t = el('div', '', '');
+      var t = el('div', 'detail-teachers', '');
       t.appendChild(el('strong', '', 'Teachers: '));
       teachers.forEach(function (tn, i) {
         var r = rmpFor(tn);
-        t.appendChild(el('span', '', tn + (typeof r === 'number' ? ' (RMP ' + r.toFixed(1) + ')' : ' (no RMP page)')));
+        var a = document.createElement('a');
+        a.href = rmpUrlFor(tn); a.target = '_blank'; a.rel = 'noopener';
+        a.className = 'rmp-inline';
+        a.textContent = tn + (typeof r === 'number' ? ' (' + r.toFixed(1) + ')' : ' (unrated)');
+        t.appendChild(a);
         if (i < teachers.length - 1) t.appendChild(document.createTextNode(' · '));
       });
       host.appendChild(t);
     } else {
-      host.appendChild(el('p', 'muted small', 'Teachers: not in the builder data.'));
+      host.appendChild(el('p', 'muted small', 'Teachers: not listed in the builder data.'));
     }
-    host.appendChild(el('p', '', 'Needs: ' + (((n.prereqs || []).length) ? '' : 'nothing — start here.')));
-    (n.prereqs || []).forEach(function (p) { host.appendChild(chip(p)); });
-    host.appendChild(el('p', '', 'Unlocks: ' + (((children[code] || []).length) ? '' : 'nothing yet — a leaf course.')));
+
+    var needsP = el('p', '', 'Needs: ' + (prereqCodes.length ? '' : 'nothing — start here.'));
+    host.appendChild(needsP);
+    prereqCodes.forEach(function (p) { host.appendChild(chip(p)); });
+
+    var unlocksP = el('p', '', 'Unlocks: ' + (((children[code] || []).length) ? '' : 'nothing yet — a final-level course.'));
+    host.appendChild(unlocksP);
     (children[code] || []).forEach(function (c) { host.appendChild(chip(c)); });
-    var btns = el('div', 'detail-actions');
-    [['completed', '✓ Mark completed'], ['taking', 'Mark in progress'],
-     ['waitlisted', 'Mark waitlisted'], [null, 'Clear status']].forEach(function (pair) {
-      var b = el('button', 'btn sm ghost', pair[1]);
-      if (progressStatus(code) === pair[0] || (pair[0] === null && !progressStatus(code))) b.classList.add('active-status');
-      b.addEventListener('click', function () {
-        setProgress(code, pair[0]);
-        render();
-        renderDetail(code);
-      });
-      btns.appendChild(b);
-    });
-    host.appendChild(btns);
-    host.appendChild(el('p', 'muted small', 'Marking a course completed removes it from the builder. The same state is shared with the builder page.'));
+
+    host.appendChild(el('p', 'muted small', 'Updates save locally in your browser and stay in sync with the Schedule Builder.'));
   }
 
   /* ---------- zoom / pan ---------- */
@@ -380,7 +428,7 @@
   }
   function fitView() {
     var wrap = $('#tree-wrap');
-    if (!wrap.clientWidth || !wrap.clientHeight) return;
+    if (!wrap || !wrap.clientWidth || !wrap.clientHeight) return;
     var k = Math.min(wrap.clientWidth / contentW, wrap.clientHeight / contentH, 1);
     view.k = k;
     view.tx = (wrap.clientWidth - contentW * k) / 2;
@@ -389,6 +437,49 @@
   }
   function resetView() { view = { k: 1, tx: 0, ty: 0 }; applyView(); }
 
+  /* ---------- local data export / import / reset ---------- */
+  function bindLocalDataControls() {
+    var feedback = $('#data-feedback');
+    function say(msg) { if (feedback) feedback.textContent = msg; }
+    var exp = $('#export-data');
+    if (exp) exp.addEventListener('click', function () {
+      var blob = new Blob([store.exportSnapshot()], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'course-sequence-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      say('Backup downloaded to your device.');
+    });
+    var imp = $('#import-data');
+    if (imp) imp.addEventListener('change', function () {
+      var file = imp.files && imp.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var res = store.importSnapshot(String(reader.result || ''));
+        if (res.ok) {
+          refreshLocal();
+          say('Backup restored locally.');
+        } else {
+          say(res.error || 'Could not import backup.');
+        }
+        imp.value = '';
+      };
+      reader.readAsText(file);
+    });
+    var rst = $('#reset-data');
+    if (rst) rst.addEventListener('click', function () {
+      if (!window.confirm('Reset your saved schedules and restore the default course progress in this browser?')) return;
+      store.resetToSeed();
+      refreshLocal();
+      say('Saved schedules cleared and default progress restored.');
+    });
+  }
+
   /* ---------- init ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     if (!CAT || !CAT.graph) {
@@ -396,7 +487,7 @@
       if (host) host.innerHTML = '<p class="muted">Course data failed to load. Check that data/catalog.js exists next to progress.html.</p>';
       return;
     }
-    loadProgress();
+
     CAT.graph.nodes.forEach(function (n) { nodes[n.code] = n; });
     (CAT.graph.edges || []).forEach(function (e) {
       (children[e[0]] = children[e[0]] || []).push(e[1]);
@@ -408,7 +499,9 @@
     });
     computeDepths();
     layout();
-    render();
+    refreshLocal();
+    window.addEventListener('storage', function (e) { if (store.changed(e.key)) refreshLocal(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) refreshLocal(); });
     fitView();
 
     document.querySelectorAll('.filter button').forEach(function (b) {
@@ -418,23 +511,41 @@
         applyFilter();
       });
     });
+    var tSearch = $('#tree-search');
+    if (tSearch) {
+      tSearch.addEventListener('input', function () {
+        searchQuery = tSearch.value.trim().toLowerCase();
+        var match = applyFilter();
+        if (match && searchQuery.length >= 3) centerOn(match);
+      });
+      tSearch.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          var match = applyFilter();
+          if (match) select(match, true);
+        }
+      });
+    }
+
     var zi = $('#zoom-in'), zo = $('#zoom-out'), zf = $('#zoom-fit'), zr = $('#zoom-reset');
     if (zi) zi.addEventListener('click', function () { zoomCenter(1.25); });
     if (zo) zo.addEventListener('click', function () { zoomCenter(1 / 1.25); });
     if (zf) zf.addEventListener('click', fitView);
     if (zr) zr.addEventListener('click', resetView);
 
+    bindLocalDataControls();
+
     var wrap = $('#tree-wrap');
     var dragging = false, startX = 0, startY = 0, startTx = 0, startTy = 0, moved = 0;
     wrap.addEventListener('pointerdown', function (e) {
       dragging = true; moved = 0;
       startX = e.clientX; startY = e.clientY; startTx = view.tx; startTy = view.ty;
-      try { wrap.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
     });
     wrap.addEventListener('pointermove', function (e) {
       if (!dragging) return;
       var dx = e.clientX - startX, dy = e.clientY - startY;
       moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
+      if (moved <= 4) return;
+      try { wrap.setPointerCapture(e.pointerId); } catch (err) { /* pointer ended */ }
       view.tx = startTx + dx; view.ty = startTy + dy;
       applyView();
     });

@@ -12,6 +12,9 @@ __pycache__/
 # Node (only used for the optional jsdom verification, not by the site)
 node_modules/
 
+# Local Graphify reports, indexes and intermediate data
+graphify-out/
+
 # Vercel CLI local state (created by `vercel` / `vercel link`)
 .vercel/
 

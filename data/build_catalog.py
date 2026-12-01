@@ -31,10 +31,32 @@ Concordia Industrial Engineering schedule-builder catalog, Fall 2027 - Winter 20
 """
 import json
 import os
+import re
+from pathlib import Path
 
-OUT = "/home/hatch/workspace/lecture-timetable/graduation-plan/data/catalog.json"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = Path(__file__).resolve().parent / "catalog.json"
+TEACHERS_PATH = Path(__file__).resolve().parent / "teachers.json"
 
 DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri")
+
+
+def _norm_name(name):
+    return re.sub(r"[^a-z]", "", (name or "").lower())
+
+
+def _load_teacher_rmp():
+    if not TEACHERS_PATH.is_file():
+        return {}
+    data = json.loads(TEACHERS_PATH.read_text(encoding="utf-8"))
+    out = {}
+    for t in data.get("teachers", []):
+        if isinstance(t.get("rmp"), (int, float)):
+            out[_norm_name(t.get("name"))] = t["rmp"]
+    return out
+
+
+TEACHER_RMP = _load_teacher_rmp()
 
 
 def M(kind, days, s, e):
@@ -42,16 +64,11 @@ def M(kind, days, s, e):
 
 
 def SEC(code, letter, teacher, rmp, meetings, note="", online=False):
-    # Personal unavailable block: Mon-Thu 5:00-8:00 PM. A section overlaps
-    # the block if any of its meetings ends after 5:00 PM on those days.
-    # Online sections never overlap (no scheduled times).
-    barrier = (not online) and any(
-        d in ("Mon", "Tue", "Wed", "Thu") and m["end"] > "17:00"
-        for m in meetings for d in m["days"])
+    # Sync RMP from teachers.json (single source of truth) when omitted here.
+    resolved_rmp = rmp if isinstance(rmp, (int, float)) else TEACHER_RMP.get(_norm_name(teacher))
     return {"id": f"{code.replace(' ', '')}-{letter}", "section": letter,
-            "teacher": teacher, "rmp": rmp, "online": online,
-            "meetings": meetings, "estimated": True,
-            "barrierOverlap": barrier, "note": note}
+            "teacher": teacher, "rmp": resolved_rmp, "online": online,
+            "meetings": meetings, "estimated": True, "note": note}
 
 
 # Difficulty scores (1=easiest, 5=hardest). First-pass estimates from RMP
@@ -209,8 +226,10 @@ CAT = {
      SEC("ENGR 371", "ESKANDARIAN", "Sam Eskandarian", None, [], "Eskandarian is a confirmed ENGR 371 teacher (outline Fall 2024, Section S); section letter and day/time not verified — check when the timetable publishes.")]),
  "ENGR 391": C("ENGR 391", "Numerical Methods in Engineering", 3, "core",
    "ENGR 213 + ENGR 233 + (COMP 248 or COEN 243 or MECH 215 or MIAE 215 or BCEE 231)", "medium", "Programming assignments + problem sets", [
+     SEC("ENGR 391", "EC", "Rolf Wuthrich", None, [],
+         "Online (eConcordia) lectures confirmed from Fall 2026 outline (Rolf Wuthrich) + mandatory 1-hour weekly tutorial — check tutorial slot when the timetable publishes.",
+         online=True),
      SEC("ENGR 391", "F", "Ahmad Hemami", 1.1, [], "Taught section F in 2026-27; day/time not verified for 2027-28."),
-     SEC("ENGR 391", "WUTHRICH", "Rolf Wuthrich", None, [], "Wuthrich is a confirmed ENGR 391 teacher (eConcordia outline Fall 2026); section letter and day/time not verified — check when the timetable publishes."),
      SEC("ENGR 391", "KARIMFAZLI", "Ida Karimfazli", 2.1, [], "Karimfazli is a confirmed ENGR 391 teacher (outline Fall 2018; faculty page); section letter and day/time not verified — check when the timetable publishes.")]),
  "ENGR 392": C("ENGR 392", "Impact of Technology on Society", 3, "core",
    "ENCS 282 + ENGR 201 + ENGR 202", "medium", "Readings and essays on technology and society", [
@@ -293,7 +312,8 @@ CAT = {
          "Demirli's faculty page lists INDU 321 Lean Manufacturing; section times are estimated — verify when the timetable publishes."),
      SEC("INDU 321", "B", "Kudret Demirli", 2.2, [M("LEC", ["Tue", "Thu"], "10:15", "11:30")],
          "Demirli's faculty page lists INDU 321; section times are estimated — verify when the timetable publishes."),
-     SEC("INDU 321", "AKGUNDUZ", "Ali Akgunduz", 2.9, [], "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list); section letter and day/time not verified — check when the timetable publishes.")]),
+     SEC("INDU 321", "AKGUNDUZ", "Ali Akgunduz", 2.9, [M("LEC", ["Tue", "Thu"], "08:45", "10:00")],
+         "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list cites Tue/Thu 8:45-10:00 AM); section letter and future times are estimated — verify when the timetable publishes.")]),
  "INDU 323": C("INDU 323", "Operations Research I", 3.5, "core",
    "ENGR 213 + ENGR 233 + INDU 211 + MIAE 215", "medium", "Math-heavy Operations Research I; weekly problem sets", [
      SEC("INDU 323", "T", "Claudio Contardo", 2.0, [M("LEC", ["Tue", "Thu"], "11:45", "13:00")],
@@ -346,9 +366,12 @@ CAT = {
          "Only teacher for this course — Gouw's teaching page: INDU 412 Fall 2025-26, Tue-Thu 2:45-4:00 PM; section times are estimated — verify when the timetable publishes.")]),
  "INDU 421": C("INDU 421", "Facilities Design and Material Handling Systems", 3.5, "core",
    "INDU 320", "medium", "Facilities design project with CAD", [
-     SEC("INDU 421", "SCHIFFAUEROVA", "Andrea Schiffauerova", None, [], "Schiffauerova is a confirmed INDU 421 teacher (Fall 2013 outline, Wed/Fri 8:45-10:00 AM); section letter and day/time not verified — check when the timetable publishes."),
-     SEC("INDU 421", "AKGUNDUZ", "Ali Akgunduz", 2.9, [], "Akgunduz is a confirmed INDU 421 teacher (his ENCS 'Courses Taught Before' list); section letter and day/time not verified — check when the timetable publishes."),
-     SEC("INDU 421", "KANDAKOGLU", "Makbule Kandakoglu", 4.0, [], "Kandakoglu's lecture slides are the INDU 421 course slides; AITS pattern is a single Wed-Fri 8:45-10:00 AM section with labs, some Mon/Tue evenings 5:45-7:45 PM — section letter and day/time not verified — check when the timetable publishes.")],
+     SEC("INDU 421", "KANDAKOGLU", "Makbule Kandakoglu", 4.0, [M("LEC", ["Wed", "Fri"], "08:45", "10:00")],
+         "Kandakoglu's lecture slides are the INDU 421 course slides; Concordia AITS pattern is Wed/Fri 8:45-10:00 AM with labs (some Mon/Tue evenings 5:45-7:45 PM) — estimated, verify when the timetable publishes."),
+     SEC("INDU 421", "SCHIFFAUEROVA", "Andrea Schiffauerova", None, [M("LEC", ["Wed", "Fri"], "08:45", "10:00")],
+         "Schiffauerova is a confirmed INDU 421 teacher (Fall 2013 outline, Wed/Fri 8:45-10:00 AM); section letter and future times are estimated — verify when the timetable publishes."),
+     SEC("INDU 421", "AKGUNDUZ", "Ali Akgunduz", 2.9, [M("LEC", ["Wed", "Fri"], "08:45", "10:00")],
+         "Akgunduz is a confirmed INDU 421 teacher (his ENCS 'Courses Taught Before' list cites Wed/Fri 8:45-10:00 AM); section letter and future times are estimated — verify when the timetable publishes.")],
    coreq="INDU 311"),
  "INDU 423": C("INDU 423", "Inventory Control", 3.5, "core",
    "INDU 320", "medium", "Inventory control; Excel/Access models", [
@@ -609,6 +632,11 @@ def build():
         courses = []
         for code in course_codes:
             c = dict(CAT[code])
+            if code == "INDU 490":
+                c["sections"] = [
+                    s for s in c["sections"]
+                    if (s["id"].endswith("-W") if sem_id.startswith("winter") else not s["id"].endswith("-W"))
+                ]
             courses.append(c)
         if sem_id == "winter-2031":
             courses.append(dict(PM_NULL))
@@ -711,12 +739,6 @@ def verify(d):
                         errs.append(f"{sid}: {c['code']} {s['id']} in-person section with no meetings and no explanation")
                 if s["online"] and s["meetings"]:
                     errs.append(f"{sid}: {c['code']} {s['id']} online but has meetings")
-                # barrierOverlap consistency (Mon-Thu, ends after 5:00 PM)
-                expect = (not s["online"]) and any(
-                    day in ("Mon", "Tue", "Wed", "Thu") and mt["end"] > "17:00"
-                    for mt in s["meetings"] for day in mt["days"])
-                if s.get("barrierOverlap") != expect:
-                    errs.append(f"{sid}: {c['code']} {s['id']} barrierOverlap {s.get('barrierOverlap')} != computed {expect}")
         # prereq check for recommended (before-or-same uses this semester's rec)
         for code in rec:
             before, same = PREREQ.get(code, ([], []))
@@ -778,8 +800,8 @@ def verify(d):
 if __name__ == "__main__":
     data = build()
     errs, warns = verify(data)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w") as f:
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
         f.write("\n")
     print("wrote", OUT)

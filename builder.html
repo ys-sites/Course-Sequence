@@ -6,6 +6,7 @@
 <title>Schedule builder — Course Sequence</title>
 <meta name="description" content="Build your Concordia Industrial Engineering schedule, semester by semester, on the weekly grid.">
 <meta name="theme-color" content="#fafafa">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c5f04a'/%3E%3Crect x='6' y='8.5' width='11' height='3.5' rx='1.75' fill='%2309090b'/%3E%3Crect x='6' y='14.25' width='20' height='3.5' rx='1.75' fill='%2309090b'/%3E%3Crect x='6' y='20' width='8' height='3.5' rx='1.75' fill='%2309090b'/%3E%3Crect x='19.5' y='5.5' width='2.5' height='21' rx='1.25' fill='%2309090b'/%3E%3Crect x='17.25' y='5.5' width='7' height='2.5' rx='1.25' fill='%2309090b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,13 +21,14 @@
   <!-- ============ BUILDER ============ -->
   <section class="panel" id="builder">
     <h2>Schedule builder</h2>
-    <p class="muted">Pick a semester, then a class, then a section — it lands on the weekly grid. Click a section again to swap it. The semester lives in the page address, so a refresh keeps it.</p>
+    <p class="muted">Load a suggested plan or build your own timetable — evening and night sections are included so you always see the highest-rated teachers. Everything saves locally in this browser with no account required.</p>
     <div class="semester-picker" id="semester-picker" role="tablist" aria-label="Semester"></div>
 
     <div class="toolbar">
       <span class="counter" id="class-counter">0/5 classes</span>
+      <span class="credit-pill" id="credit-counter">0 cr</span>
       <span class="load-dots" id="load-dots" title="Workload balance of placed classes"></span>
-      <button class="btn sm ghost" id="clear-semester">Clear</button>
+      <button type="button" class="btn sm ghost" id="clear-semester">Clear term</button>
     </div>
     <p class="muted small" id="completed-line"></p>
     <div class="suggested" id="suggested-plans" aria-label="Suggested schedules"></div>
@@ -37,30 +39,49 @@
       <!-- left: classes + sections -->
       <div class="panel-col">
         <h3>Classes you can take</h3>
-        <p class="muted small">Click a class to see its sections. Workload: <span class="dot green"></span> lighter <span class="dot yellow"></span> medium <span class="dot red"></span> heavy.</p>
-        <div class="search"><input data-filter=".bubble" placeholder="Search classes by code or title…" aria-label="Search classes"></div>
+        <p class="muted small">Click any class to inspect its teachers, status, and sections. Workload: <span class="dot green"></span> lighter <span class="dot yellow"></span> medium <span class="dot red"></span> heavy.</p>
+        <div class="search-stack">
+          <div class="search"><input id="course-search" data-filter=".bubble" placeholder="Search code, title, or professor…" aria-label="Search classes or professors"></div>
+          <div class="section-controls compact">
+            <label for="bubble-rating-filter" class="sr-only">Filter classes by top professor rating</label>
+            <select id="bubble-rating-filter" aria-label="Filter classes by professor rating"></select>
+          </div>
+        </div>
         <div class="bubble-wall" id="bubble-wall"></div>
+        <div id="completed-in-term"></div>
         <div id="sections-panel"></div>
       </div>
 
       <!-- center: timetable -->
       <div class="grid-col">
-        <h3 id="grid-title">Weekly timetable</h3>
-        <div class="timetable" id="timetable"></div>
-        <div id="online-bar"></div>
-        <p class="muted small">Click a block on the grid to select it. Click it again (or Remove) to take it off. Overlaps are allowed — both classes stay visible. Mon–Thu 5:00–8:00 PM is marked Unavailable (your personal time).</p>
+        <h3 id="grid-title" tabindex="-1">Weekly timetable</h3>
+        <p id="schedule-count" class="muted small" aria-live="polite"></p>
+        <div id="schedule-roster" aria-label="Selected courses"></div>
+        <div class="timetable" id="timetable" tabindex="0" role="region" aria-label="Weekly timetable, scroll horizontally on small screens"></div>
+        <p class="muted small" style="margin-top:10px">* Meeting times and instructors are estimates for future terms. Check the <a href="https://www.concordia.ca/students/registration.html" target="_blank" rel="noopener">Concordia class schedule</a> for published sections, labs and tutorials.</p>
       </div>
 
       <!-- right: alternatives -->
       <div class="panel-col">
         <h3>Alternatives</h3>
-        <p class="muted small">Other sections of the selected class that do <strong>not</strong> overlap anything on your grid. Click one to swap it in.</p>
+        <p class="muted small">Other sections of the selected class that do not overlap your timetable. Click one to swap it in.</p>
         <div id="alternatives-panel"><p class="muted">Select a class to see its non-overlapping sections here.</p></div>
         <div id="placement-detail"></div>
       </div>
     </div>
+
+    <div class="local-data-bar" aria-label="Browser-local data controls">
+      <span class="muted small">Saved locally in this browser (no account needed).</span>
+      <div class="local-data-actions">
+        <button type="button" class="btn sm ghost" id="export-data">Export backup</button>
+        <label class="btn sm ghost file-btn">Import backup<input type="file" id="import-data" accept="application/json,.json" hidden></label>
+        <button type="button" class="btn sm ghost" id="reset-data">Reset saved data</button>
+      </div>
+    </div>
+    <p class="muted small" id="data-feedback" aria-live="polite"></p>
     <p class="muted small" style="margin-top:16px"><a href="index.html">← Back to the overview</a> · <a href="progress.html">See your progress tree →</a></p>
   </section>
+  <p class="wrap muted small storage-notice" hidden>Your browser blocked local storage — changes will stay active until you leave this page.</p>
 </main>
 
 <footer class="foot"><div class="wrap">
@@ -75,6 +96,7 @@
 
 <script src="data/catalog.js"></script>
 <script src="data/teachers.js"></script>
+<script src="planner-store.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

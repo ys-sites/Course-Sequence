@@ -6,6 +6,7 @@
 <title>Course Sequence — Mohamed's Concordia IE Plan</title>
 <meta name="description" content="Build your own Industrial Engineering schedule, semester by semester, to graduation.">
 <meta name="theme-color" content="#fafafa">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c5f04a'/%3E%3Crect x='6' y='8.5' width='11' height='3.5' rx='1.75' fill='%2309090b'/%3E%3Crect x='6' y='14.25' width='20' height='3.5' rx='1.75' fill='%2309090b'/%3E%3Crect x='6' y='20' width='8' height='3.5' rx='1.75' fill='%2309090b'/%3E%3Crect x='19.5' y='5.5' width='2.5' height='21' rx='1.25' fill='%2309090b'/%3E%3Crect x='17.25' y='5.5' width='7' height='2.5' rx='1.25' fill='%2309090b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -25,7 +26,7 @@
       Pick classes, compare teachers, place sections on the grid — and play with it until the plan feels right.</p>
     <div class="paths">
       <div class="path">
-        <div class="mini" aria-hidden="true"><div class="tr" style="top:12px"><b style="left:0%;width:22%;background:#2e6fb7"></b><b style="left:30%;width:18%;background:#148f77"></b><b style="left:60%;width:26%;background:#7d3c98"></b></div><div class="tr" style="top:32px"><b style="left:0%;width:14%;background:#b9770e"></b><b style="left:20%;width:30%;background:#2e6fb7"></b><b style="left:56%;width:20%;background:#c0392b"></b></div><div class="tr" style="top:52px"><b style="left:0%;width:34%;background:#148f77"></b><b style="left:40%;width:22%;background:#7d3c98"></b></div><div class="tr" style="top:72px"><b style="left:0%;width:100%;background:#e4e4e7"></b></div></div>
+        <div class="mini" aria-hidden="true"><div class="tr" style="top:12px"><b style="left:0%;width:22%;background:#2e6fb7"></b><b style="left:30%;width:18%;background:#148f77"></b><b style="left:60%;width:26%;background:#7d3c98"></b></div><div class="tr" style="top:32px"><b style="left:0%;width:14%;background:#b9770e"></b><b style="left:20%;width:30%;background:#2e6fb7"></b><b style="left:56%;width:20%;background:#c0392b"></b></div><div class="tr" style="top:52px"><b style="left:0%;width:34%;background:#148f77"></b><b style="left:40%;width:22%;background:#7d3c98"></b></div><div class="tr" style="top:72px"><b style="left:12%;width:28%;background:#1a5276"></b><b style="left:62%;width:24%;background:#b9770e"></b></div></div>
         <span class="kicker">Build your own schedule</span>
         <h2>Pick classes, place sections, play with it</h2>
         <a class="btn brand" href="builder.html">Open the builder</a>
@@ -39,7 +40,7 @@
     </div>
     <div class="numbers" id="hero-stats"></div>
     <p class="muted" style="margin-top:20px">Already started? <a href="progress.html">See your progress tree →</a></p>
-    <p class="proof">Built from the IE sequence &middot; 73 teachers in the guide &middot; planning only</p>
+    <p class="proof">Built from the IE sequence &middot; 73 teachers in the guide &middot; saved locally with no account</p>
   </section>
 
   <section class="center" id="how">
@@ -47,16 +48,17 @@
     <h2 class="big" style="margin-top:12px">Three steps. That's it.</h2>
     <ol class="three">
       <li><span>1</span><h3>Pick a semester</h3><p>Fall 2027 through Winter 2031. The last two are overflow, in case the 4-year path does not fit everything.</p></li>
-      <li><span>2</span><h3>Click a class bubble</h3><p>Every class you are eligible for, with its workload colour. The panel shows all its sections — teacher face, rating, days and times.</p></li>
-      <li><span>3</span><h3>Place sections on the grid</h3><p>The builder is its own page — overlaps stay visible side by side, and the right panel shows the same class's sections that do not clash, so you can swap.</p></li>
+      <li><span>2</span><h3>Click a class bubble</h3><p>Every class you are eligible for, with its workload colour, top professor rating, and local status. Filter by rating or search by professor name.</p></li>
+      <li><span>3</span><h3>Place sections on the grid</h3><p>Load a conflict-free suggested plan or swap individual sections. Evening and online classes stay fully visible, and everything saves locally in your browser.</p></li>
     </ol>
   </section>
 
   <section class="panel" id="path">
     <h2>Your path to graduation</h2>
-    <p class="muted">Goal: finish in <strong>four years</strong> (through Winter 2030). Fall 2030 and Winter 2031 are overflow semesters in the picker, in case the 4-year path does not fit everything.</p>
+    <p class="muted">Goal: finish in <strong>four years</strong> (through Winter 2030). Fall 2030 and Winter 2031 are overflow semesters in the picker. Click any future term below to jump directly into its schedule builder.</p>
     <ol class="timeline" id="timeline"></ol>
-    <p class="muted" id="progress-line"></p>
+    <div class="progress-track" aria-hidden="true" style="margin-top:16px"><div class="progress-fill" id="progress-bar-fill"></div></div>
+    <p class="muted" id="progress-line" style="margin-top:8px"></p>
   </section>
 
   <!-- ============ TEACHERS ============ -->
@@ -64,6 +66,26 @@
     <h2>Teachers in this plan</h2>
     <p class="muted">Click a photo to open that teacher's Rate My Professors page. Badge colours: <span class="badge rmp-good">3.5+</span> good,
       <span class="badge rmp-mid">2.5–3.5</span> mid, <span class="badge rmp-bad">&lt;2.5</span> low. Photos come from public Concordia pages — where no public photo could be found, the circle shows initials instead, never a wrong person's photo.</p>
+    <div class="directory-controls" role="region" aria-label="Filter and sort professors">
+      <div class="dir-field">
+        <label for="directory-rating">Rating (RMP)</label>
+        <select id="directory-rating"></select>
+      </div>
+      <div class="dir-field">
+        <label for="directory-sort">Sort by</label>
+        <select id="directory-sort"></select>
+      </div>
+      <div class="dir-field">
+        <label for="directory-course">Course</label>
+        <select id="directory-course"></select>
+      </div>
+      <div class="dir-field dir-search">
+        <label for="directory-search">Search</label>
+        <input id="directory-search" type="search" placeholder="Name, course, or note…">
+      </div>
+      <button type="button" class="btn sm ghost" id="directory-reset" hidden>Reset</button>
+    </div>
+    <p id="teacher-count" class="muted small" aria-live="polite"></p>
     <div class="teacher-grid" id="teacher-grid"></div>
   </section>
 
@@ -71,12 +93,11 @@
   <section class="panel" id="rules">
     <h2>Rules this plan follows</h2>
     <ul class="rules">
-      <li><strong>Online first</strong> — online sections are picked wherever they exist. Only PHYS 205 (eConcordia) is a confirmed online lecture; every IE core course was in person in 2026–27.</li>
-      <li><strong>Best teacher</strong> — the highest-rated teacher's section is the recommended pick for a course.</li>
-      <li><strong>5:00–8:00 PM is your personal unavailable time</strong> (Mon–Thu) — shown as an Unavailable band on the grid. Evening sections are still offered and flagged.</li>
-      <li><strong>Mark courses completed as you finish them</strong> — on the Progress page or in the builder. Completed courses leave the builder and count toward your progress.</li>
+      <li><strong>Online first</strong> — online sections are picked wherever they exist (PHYS 205 and ENGR 391 have confirmed eConcordia online lectures).</li>
+      <li><strong>Best teacher — day or evening</strong> — the highest-rated schedulable teacher is prioritized, including evening/night sections with no unavailable block.</li>
+      <li><strong>Account-free local progress</strong> — mark courses Completed, In progress, Going to take, or Waitlisted in the Builder or Progress tree. Everything stays in your browser with JSON backup/restore.</li>
       <li><strong>One teacher only?</strong> The guide says so plainly — it is not flagged as a problem and the course is not avoided.</li>
-      <li><strong>Max 5 classes per semester</strong>, with a balanced load — never all heavy classes in one term.</li>
+      <li><strong>Max 5 classes per semester</strong>, with a balanced load and a 12-credit full-time indicator.</li>
       <li><strong>ENCS 282 needs the Engineering Writing Test passed</strong> (or ENCS 272 with C−). Confirm EWT status before counting on it.</li>
       <li><strong>Prerequisites are tracked</strong> — a class only appears in a semester once its prereqs are done on the recommended path.</li>
     </ul>
@@ -85,8 +106,8 @@
   <section class="center" id="faq">
     <h2 class="big">Got questions?</h2>
     <div class="faq">
-      <details><summary>Are the times and teachers real?</summary><p>No — Fall 2027 and later timetables and teachers are not published yet. Every time and teacher here is an estimate from the 2026–27 pattern, marked with *. Where a teacher is not published yet, the site says “not yet known” instead of guessing. Re-check everything when each term's timetable opens.</p></details>
-      <details><summary>Is anything enrolled or saved anywhere?</summary><p>No. This is planning only. Your placements live in your own browser's localStorage, and nothing is sent to Concordia, VSB, or the Student Centre.</p></details>
+      <details><summary>Are the times and teachers real?</summary><p>No — Fall 2027 and later timetables and teachers are not published yet. Every time and teacher here is an estimate from the 2026–27 pattern, marked with *. Where a teacher is not published yet, the site says “Not yet known” instead of guessing. Re-check everything when each term's timetable opens.</p></details>
+      <details><summary>Where is my plan saved?</summary><p>Your schedule and course progress are saved locally on this browser and device with no account required. Use Export backup in the Builder or Progress page if you want a portable JSON copy. Registration is handled separately in the Concordia Student Centre.</p></details>
       <details><summary>Where does the difficulty (easy / medium / hard) come from?</summary><p>12 courses now carry Reddit-sourced difficulty from the Nov 30, 2026 r/Concordia research — each of those class panels links to the Reddit thread it came from. The rest are first-pass estimates (Rate My Professors difficulty plus course reputation) and say so on the class panel. "No Reddit data found" in the research meant the thread could not be read (Reddit rate-limited the researchers), not that no threads exist.</p></details>
     </div>
   </section>
@@ -95,9 +116,10 @@
     <div class="final">
       <h2 class="big">Ready to plan your degree?</h2>
       <a class="btn brand" href="builder.html">Open the builder</a>
-      <p>Planning only — nothing is enrolled or saved anywhere. <a href="progress.html">See your progress tree →</a></p>
+      <p>Your schedule and progress stay in this browser. <a href="progress.html">See your progress tree →</a></p>
     </div>
   </section>
+  <p class="wrap muted small storage-notice" hidden>Your browser blocked local storage — changes will stay active until you leave this page.</p>
 </main>
 
 <footer class="foot"><div class="wrap">
@@ -112,6 +134,7 @@
 
 <script src="data/catalog.js"></script>
 <script src="data/teachers.js"></script>
+<script src="planner-store.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

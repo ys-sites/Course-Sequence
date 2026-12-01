@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Progress — Course Sequence</title>
-<meta name="description" content="Your Concordia Industrial Engineering degree at a glance — a prerequisite tree showing what is done, what is next, and what each course unlocks.">
+<meta name="description" content="Your Concordia Industrial Engineering degree at a glance — a prerequisite tree showing what is done, in progress, going to be taken, and what each course unlocks.">
 <meta name="theme-color" content="#fafafa">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c5f04a'/%3E%3Crect x='6' y='8.5' width='11' height='3.5' rx='1.75' fill='%2309090b'/%3E%3Crect x='6' y='14.25' width='20' height='3.5' rx='1.75' fill='%2309090b'/%3E%3Crect x='6' y='20' width='8' height='3.5' rx='1.75' fill='%2309090b'/%3E%3Crect x='19.5' y='5.5' width='2.5' height='21' rx='1.25' fill='%2309090b'/%3E%3Crect x='17.25' y='5.5' width='7' height='2.5' rx='1.25' fill='%2309090b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,26 +22,34 @@
   <section class="panel" id="progress">
     <h2>Your degree, at a glance</h2>
     <p class="muted" id="progress-summary"></p>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="tree-progress-fill"></div></div>
     <div class="legend" aria-label="Legend">
       <span><i class="sw st-completed"></i>Completed</span>
-      <span><i class="sw st-taking"></i>Pending — currently taking / in progress</span>
-      <span><i class="sw st-available"></i>Available next semester — prereqs done</span>
+      <span><i class="sw st-taking"></i>In progress</span>
+      <span><i class="sw st-planned"></i>Going to take</span>
+      <span><i class="sw st-waitlisted"></i>Waitlisted</span>
+      <span><i class="sw st-available"></i>Available next — prereqs done</span>
       <span><i class="sw st-locked"></i>Not taken yet — prereqs not done</span>
     </div>
     <div class="tree-controls">
       <div class="filter" role="group" aria-label="Filter by state">
-        <button data-filter="all" class="active">All</button>
-        <button data-filter="completed">Completed</button>
-        <button data-filter="taking">In progress</button>
-        <button data-filter="available">Available next</button>
-        <button data-filter="locked">Not taken yet</button>
+        <button type="button" data-filter="all" class="active">All</button>
+        <button type="button" data-filter="completed">Completed</button>
+        <button type="button" data-filter="taking">In progress</button>
+        <button type="button" data-filter="planned">Going to take</button>
+        <button type="button" data-filter="waitlisted">Waitlisted</button>
+        <button type="button" data-filter="available">Available next</button>
+        <button type="button" data-filter="locked">Not taken yet</button>
       </div>
-      <div class="zoom" role="group" aria-label="Zoom">
-        <button id="zoom-out" title="Zoom out">−</button>
-        <span id="zoom-label">100%</span>
-        <button id="zoom-in" title="Zoom in">+</button>
-        <button id="zoom-fit">Fit</button>
-        <button id="zoom-reset">Reset</button>
+      <div class="tree-tools">
+        <div class="search tree-search"><input id="tree-search" type="search" placeholder="Find course or prof…" aria-label="Find a course in the tree"></div>
+        <div class="zoom" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-out" title="Zoom out">−</button>
+          <span id="zoom-label">100%</span>
+          <button type="button" id="zoom-in" title="Zoom in">+</button>
+          <button type="button" id="zoom-fit">Fit</button>
+          <button type="button" id="zoom-reset">Reset</button>
+        </div>
       </div>
     </div>
     <div class="tree-layout">
@@ -52,12 +61,23 @@
       </div>
       <aside class="tree-detail" id="tree-detail" aria-live="polite">
         <h3>Course details</h3>
-        <p class="muted">Click a course in the tree to see its teachers, difficulty, when it is offered, and what it unlocks. Hover a course to highlight its full prerequisite chain.</p>
+        <p class="muted">Click any course in the tree to see whether it is completed, in progress, going to be taken, or unlocked next — and update its status in one click. Hover or focus a course to highlight its full prerequisite chain.</p>
       </aside>
     </div>
-    <p class="muted small">Drag to pan · scroll to zoom · click a course for details · hover to highlight its prerequisite chain. Mark courses completed here (or in the builder) — completed courses leave the builder and count here. PHYS 205 is waitlisted for Winter 2027 (position 50), shown as pending.</p>
-    <p class="muted small" style="margin-top:8px"><a href="builder.html">← Back to the builder</a> · <a href="index.html">Overview</a></p>
+    <p class="muted small" style="margin-top:10px">Drag to pan · scroll to zoom · click a course for details and one-click status updates · hover to highlight its prerequisite chain. Courses added to any schedule in the Builder automatically show up as Going to take.</p>
+
+    <div class="local-data-bar" aria-label="Browser-local data controls">
+      <span class="muted small">Progress and schedules save locally in this browser (no account needed).</span>
+      <div class="local-data-actions">
+        <button type="button" class="btn sm ghost" id="export-data">Export backup</button>
+        <label class="btn sm ghost file-btn">Import backup<input type="file" id="import-data" accept="application/json,.json" hidden></label>
+        <button type="button" class="btn sm ghost" id="reset-data">Reset saved data</button>
+      </div>
+    </div>
+    <p class="muted small" id="data-feedback" aria-live="polite"></p>
+    <p class="muted small" style="margin-top:12px"><a href="builder.html">← Back to the builder</a> · <a href="index.html">Overview</a></p>
   </section>
+  <p class="wrap muted small storage-notice" hidden>Your browser blocked local storage — changes will stay active until you leave this page.</p>
 </main>
 
 <footer class="foot"><div class="wrap">
@@ -72,6 +92,7 @@
 
 <script src="data/catalog.js"></script>
 <script src="data/teachers.js"></script>
+<script src="planner-store.js"></script>
 <script src="tree.js"></script>
 </body>
 </html>

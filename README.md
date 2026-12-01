@@ -33,34 +33,14 @@ saved, or sent anywhere — planning only.
   or remove it. Clicking a teacher's face in a section card selects the
   section — it does NOT open Rate My Professors. RMP opens only from the
   small "RMP ↗" link on the card.
-- **Sort and filter sections** in the sections panel: best rating first /
-  lowest rating first, and all / 3.5+ / 2.5+. Teachers with no RMP page
-  sort last.
-- **Overlaps are allowed** — if two classes land on the same time, both stay visible
-  side by side so you can see the clash.
-- **Alternatives panel** (right side) shows the selected class's other sections that do
-  NOT overlap anything on your grid — click one to swap it in.
-- **Three suggested schedules** per semester (Balanced, Best teachers,
-  Lightest load) — each shows its courses, teachers, and total credits.
-  Pick one with "Use this plan".
-- **Counter** shows `n/5 classes` — a 6th class is refused with a warning.
-- **Best teacher**: the highest-rated teacher's section is the recommended pick.
-  Ties prefer a section that does not overlap the 5–8 PM unavailable block.
-- **5:00–8:00 PM, Mon–Thu, is his personal unavailable time** — a neutral
-  "Unavailable" band on the grid. Evening sections are still offered, but
-  flagged with an "evening — overlaps your 5–8 PM block" badge.
-- **Completed-course tracking**: mark a course completed in the builder
-  ("✓ Mark as completed" on a class) or on the Progress page. Completed
-  courses leave the builder and count toward "X of 54 courses completed".
-  Progress is stored in localStorage (`course-sequence-progress-v1`) and
-  shared between the builder and the progress tree.
-- **Progress tree** (`progress.html`): the whole degree as a
-  left-to-right prerequisite tree — no-prereq courses on the left, each
-  branching right to what it unlocks. Green = completed, orange =
-  pending (currently taking), blue = available next semester (prereqs
-  done), grey = not taken yet (prereqs not done). Click a node for its
-  details, hover to highlight its full prerequisite chain, drag to pan,
-  scroll to zoom, filter by state.
+- **Sort and filter by professor rating** in both the Builder (by class and by section) and the Overview Teachers directory (rating threshold, sort order, course filter, and live search). Teachers with no RMP page sort last.
+- **Overlaps are allowed** — if two classes land on the same time, both stay visible side by side so you can see the clash, and the roster flags the overlap.
+- **Alternatives panel** (right side) shows the selected class's other sections that do NOT overlap anything on your grid — click one to swap it in.
+- **Three suggested schedules** per semester (Balanced, Best teachers, Lightest load) — conflict-minimizing and always prioritizing schedulable sections (online or timed, including evening/night sections with no unavailable block). Online/project courses appear in a dedicated Flexible/Online dock inside the timetable so every selected class is always visible.
+- **Counter** shows `n/5 classes` plus a credit pill (`12+ cr` full-time floor indicator) — a 6th class is refused with a warning.
+- **Account-free browser-local progress (`planner-store.js`)**: click any course in the Builder or Progress tree to mark it **Completed**, **In progress**, **Going to take**, or **Waitlisted** in one click. Saved schedules automatically show as **Going to take** on the Progress tree. Schema-versioned local storage with automatic upgrade backups, multi-tab sync, and portable JSON export/import.
+- **Progress tree** (`progress.html`): the whole degree as a left-to-right prerequisite tree — no-prereq courses on the left, each branching right to what it unlocks. Green = completed, orange = in progress, purple = going to take, amber = waitlisted, blue = available next semester (prereqs done), grey = not taken yet (prereqs not done). Click a node for its details and prereq readiness, search by course/professor, hover or focus to highlight its full prerequisite chain, drag to pan, scroll to zoom, filter by state.
+- **Graphify knowledge graph**: run `python scripts/build_graph.py` (with `graphifyy` installed) to regenerate `graphify-out/graph.json`, `graphify-out/graph.html`, and `graphify-out/GRAPH_REPORT.md` (gitignored and excluded from Vercel deploys).
 - **Workload colours**: green = lighter, yellow = medium, red = heavy. Each class has a
   `difficulty` field (`level` easy/medium/hard + score 1–5 + why + source). 12 courses
   now carry Reddit-sourced difficulty (Nov 30, 2026 research — each links to its

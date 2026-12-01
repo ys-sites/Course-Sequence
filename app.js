@@ -1,7 +1,7 @@
-/* Course Sequence — interactive schedule builder.
+/* Course Sequence — interactive schedule builder & overview directory.
    Data: data/catalog.js (window.PLAN_CATALOG), data/teachers.js (window.PLAN_TEACHERS).
-   Open index.html directly (file://) — no server needed. Placements are saved
-   in this browser's localStorage only, per semester. Nothing is enrolled anywhere. */
+   Persistence: planner-store.js (window.PlannerStore — account-free localStorage).
+   Open index.html directly (file://) — no server or account needed. */
 (function () {
   'use strict';
 
@@ -10,19 +10,17 @@
 
   var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
   var DAY_NAMES = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday' };
-  var DAY_START = 8 * 60, DAY_END = 20 * 60, GRID_H = 600; // 8:00–20:00
-  /* Personal unavailable block, Mon–Thu 5:00–8:00 PM (his own time — the
-     grid shows it as a neutral "Unavailable" band, nothing else). */
-  var UNAVAIL_START = 17 * 60, UNAVAIL_END = 20 * 60;
   var PALETTE = ['#2e6fb7', '#7d3c98', '#148f77', '#b9770e', '#c0392b', '#1a5276', '#6c3483', '#117a65', '#935116', '#2c3e50'];
-  var LS_KEY = 'course-sequence-placements-v1';
-  /* Shared progress state with the tree page (progress.html): the same key,
-     the same shape. completed = done; taking = in progress this term;
-     waitlisted = planned (e.g. PHYS 205, Winter 2027 waitlist). */
-  var LS_PROGRESS = 'course-sequence-progress-v1';
-
-  var state = { semesterId: null, selectedCourse: null, selectedPlacement: null,
-                sectionSort: 'best', sectionFilter: 'all' };
+  var store = window.PlannerStore;
+  var state = {
+    semesterId: null,
+    selectedCourse: null,
+    selectedPlacement: null,
+    sectionSort: 'best',
+    sectionFilter: 'all',
+    bubbleRatingFilter: 'all',
+    showCompletedInTerm: false
+  };
 
   function $(s) { return document.querySelector(s); }
   function el(tag, cls, text) {
@@ -39,6 +37,9 @@
     var ap = h >= 12 ? 'PM' : 'AM', h12 = h % 12; if (h12 === 0) h12 = 12;
     return h12 + ':' + m + ' ' + ap;
   }
+  function fmtCredits(cr) {
+    return Number.isInteger(cr) ? String(cr) : cr.toFixed(1);
+  }
   function colorFor(code) {
     var h = 0; for (var i = 0; i < code.length; i++) h = (h * 31 + code.charCodeAt(i)) >>> 0;
     return PALETTE[h % PALETTE.length];
@@ -52,15 +53,10 @@
     for (var i = 0; i < TEACHERS.teachers.length; i++) {
       if (normName(TEACHERS.teachers[i].name) === n) return TEACHERS.teachers[i];
     }
-    var last = String(name || '').trim().split(/\s+/).pop();
-    for (var j = 0; j < TEACHERS.teachers.length; j++) {
-      if (normName(TEACHERS.teachers[j].name).indexOf(normName(last)) !== -1) return TEACHERS.teachers[j];
-    }
     return null;
   }
   function sectionRmp(sec) {
-    /* A section's own rating wins; otherwise fall back to the teacher's
-       record in teachers.json (the single source of truth for RMP). */
+    if (!sec) return null;
     if (typeof sec.rmp === 'number') return sec.rmp;
     var rec = teacherRecord(sec.teacher || '');
     return (rec && typeof rec.rmp === 'number') ? rec.rmp : null;
@@ -76,6 +72,25 @@
     if (rec && rec.rmpUrl) return rec.rmpUrl;
     return 'https://www.ratemyprofessors.com/search/professors?q=' + encodeURIComponent(name + ' Concordia');
   }
+  function isSchedulable(sec) {
+    return Boolean(sec && (sec.online || (sec.meetings && sec.meetings.length > 0)));
+  }
+  function isEveningSection(sec) {
+    if (!sec || sec.online || !sec.meetings || !sec.meetings.length) return false;
+    return sec.meetings.some(function (m) { return toMin(m.start) >= 17 * 60 || toMin(m.end) >= 18 * 60; });
+  }
+  function makeInteractiveCard(card, onActivate) {
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
+    card.addEventListener('click', onActivate);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onActivate();
+      }
+    });
+  }
+
   /* ---------- difficulty (new schema, legacy workload fallback) ---------- */
   function difficultyLevel(course) {
     if (course.difficulty && course.difficulty.level) return course.difficulty.level;
@@ -103,86 +118,47 @@
     return 'workload: ' + (course.workload || 'medium') + (course.workloadNote ? ' — ' + course.workloadNote : '');
   }
 
-  /* ---------- placements (localStorage) ---------- */
+  /* ---------- placements & progress (shared via PlannerStore) ---------- */
   var placements = {};
-  function loadPlacements() {
-    try {
-      var raw = window.localStorage.getItem(LS_KEY);
-      if (raw) placements = JSON.parse(raw) || {};
-    } catch (e) { placements = {}; }
-  }
-  function savePlacements() {
-    try { window.localStorage.setItem(LS_KEY, JSON.stringify(placements)); } catch (e) { /* private mode */ }
-  }
-  function placedFor(semId) { return placements[semId] || []; }
-  function placedCourses(semId) { return placedFor(semId).map(function (p) { return p.course; }); }
+  var progress = { completed: [], taking: [], planned: [], waitlisted: [] };
 
-  /* ---------- progress / completed tracking (shared with tree.js) ---------- */
-  var progress = { completed: [], taking: [], waitlisted: [] };
-  function loadProgress() {
-    try {
-      var raw = window.localStorage.getItem(LS_PROGRESS);
-      if (raw) {
-        progress = JSON.parse(raw) || {};
-      } else if (CAT && CAT.graph && CAT.graph.seed) {
-        /* First run: seed from his verified record. After that the stored
-           state wins — he updates it himself as he progresses. */
-        var seed = CAT.graph.seed;
-        progress = { completed: (seed.completed || []).slice(),
-                     taking: (seed.taking || []).slice(),
-                     waitlisted: (seed.waitlisted || []).slice() };
-        saveProgress();
-      }
-    } catch (e) { progress = { completed: [], taking: [], waitlisted: [] }; }
-    progress.completed = progress.completed || [];
-    progress.taking = progress.taking || [];
-    progress.waitlisted = progress.waitlisted || [];
+  function placedFor(semId) {
+    return (placements[semId] || []).filter(function (p) { return !isCompleted(p.course); });
   }
-  function saveProgress() {
-    try { window.localStorage.setItem(LS_PROGRESS, JSON.stringify(progress)); } catch (e) { /* private mode */ }
+  function saveSemester(items) {
+    store.setSemester(currentSemester().id, items);
+    placements = store.schedules();
+  }
+  function placedCourses(semId) { return placedFor(semId).map(function (p) { return p.course; }); }
+  function refreshLocal() {
+    progress = store.progress();
+    placements = store.schedules();
+    if (state.selectedCourse && isCompleted(state.selectedCourse) && !state.showCompletedInTerm) {
+      state.selectedCourse = null;
+      state.selectedPlacement = null;
+    }
+    renderAll();
   }
   function isCompleted(code) { return progress.completed.indexOf(code) !== -1; }
-  function progressStatus(code) {
-    if (progress.completed.indexOf(code) !== -1) return 'completed';
-    if (progress.taking.indexOf(code) !== -1) return 'taking';
-    if (progress.waitlisted.indexOf(code) !== -1) return 'waitlisted';
-    return null;
-  }
-  function setProgress(code, status) {
-    /* status: 'completed' | 'taking' | 'waitlisted' | null (clear). */
-    ['completed', 'taking', 'waitlisted'].forEach(function (k) {
-      progress[k] = progress[k].filter(function (c) { return c !== code; });
-    });
-    if (status) progress[status].push(code);
-    saveProgress();
-  }
+  function progressStatus(code) { return store.statusOf(code, progress, placements); }
   function allTrackedCodes() {
     if (CAT && CAT.graph && CAT.graph.nodes) return CAT.graph.nodes.map(function (n) { return n.code; });
     var seen = {};
     CAT.semesters.forEach(function (s) { (s.courses || []).forEach(function (c) { if (c.code) seen[c.code] = true; }); });
     return Object.keys(seen);
   }
-  function removePlacementsEverywhere(code) {
-    Object.keys(placements).forEach(function (semId) {
-      placements[semId] = placedFor(semId).filter(function (p) { return p.course !== code; });
-    });
-    savePlacements();
-  }
-  /* A course's key: its code, or a synthetic key for "not confirmed" entries
-     (e.g. project management) that have no Concordia code. */
   function courseKey(course) { return course.code || ('nc:' + course.title); }
   function findCourse(sem, code) {
     return (sem.courses || []).filter(function (c) { return courseKey(c) === code || c.code === code; })[0] || null;
   }
   function findSection(course, sectionId) {
+    if (!course) return null;
     return (course.sections || []).filter(function (s) { return s.id === sectionId; })[0] || null;
   }
   function currentSemester() {
     if (!CAT) return null;
     return CAT.semesters.filter(function (s) { return s.id === state.semesterId; })[0] || CAT.semesters[0];
   }
-  /* Semester in the URL (?sem=winter-2028) so the builder page is linkable
-     and a refresh keeps the semester. */
   function semesterFromUrl() {
     try {
       var q = new URLSearchParams(window.location.search);
@@ -206,12 +182,22 @@
   }
   function sectionMeetings(section) {
     var out = [];
+    if (!section) return out;
     (section.meetings || []).forEach(function (m) {
       (m.days || []).forEach(function (d) {
         out.push({ day: d, start: m.start, end: m.end, kind: m.kind || 'LEC' });
       });
     });
     return out;
+  }
+  function sectionsClash(secA, secB) {
+    var ma = sectionMeetings(secA), mb = sectionMeetings(secB);
+    for (var i = 0; i < ma.length; i++) {
+      for (var j = 0; j < mb.length; j++) {
+        if (meetingsOverlap(ma[i], mb[j])) return true;
+      }
+    }
+    return false;
   }
   function gridMeetings(semId) {
     var sem = currentSemester(), out = [];
@@ -225,6 +211,26 @@
       });
     });
     return out;
+  }
+  function clashingCoursesIn(semId) {
+    var sem = currentSemester();
+    var list = placedFor(semId);
+    var map = {};
+    var pairCount = 0;
+    for (var i = 0; i < list.length; i++) {
+      var ca = findCourse(sem, list[i].course);
+      var sa = findSection(ca, list[i].sectionId);
+      for (var j = i + 1; j < list.length; j++) {
+        var cb = findCourse(sem, list[j].course);
+        var sb = findSection(cb, list[j].sectionId);
+        if (sa && sb && sectionsClash(sa, sb)) {
+          pairCount++;
+          (map[list[i].course] = map[list[i].course] || []).push(list[j].course);
+          (map[list[j].course] = map[list[j].course] || []).push(list[i].course);
+        }
+      }
+    }
+    return { byCourse: map, pairCount: pairCount };
   }
   function sectionOverlapsGrid(section, semId, ignoreCourse) {
     var mine = sectionMeetings(section);
@@ -240,42 +246,63 @@
   /* ---------- actions ---------- */
   function placeSection(courseCode, sectionId) {
     var sem = currentSemester(), semId = sem.id;
-    var list = placedFor(semId);
+    var list = placedFor(semId).map(function (p) { return { course: p.course, sectionId: p.sectionId }; });
     var existing = list.filter(function (p) { return p.course === courseCode; })[0];
     if (!existing && placedCourses(semId).length >= 5) {
-      var w = $('#max-warning'); w.hidden = false;
-      setTimeout(function () { w.hidden = true; }, 6000);
+      var w = $('#max-warning');
+      if (w) {
+        w.hidden = false;
+        setTimeout(function () { w.hidden = true; }, 6000);
+      }
       return false;
     }
     if (existing) existing.sectionId = sectionId;
     else list.push({ course: courseCode, sectionId: sectionId });
-    placements[semId] = list;
+    saveSemester(list);
     state.selectedCourse = courseCode;
     state.selectedPlacement = courseCode + '|' + sectionId;
-    savePlacements();
     renderAll();
     return true;
   }
   function removePlacement(courseCode) {
     var semId = currentSemester().id;
-    placements[semId] = placedFor(semId).filter(function (p) { return p.course !== courseCode; });
+    saveSemester(placedFor(semId).filter(function (p) { return p.course !== courseCode; }));
     if (state.selectedPlacement && state.selectedPlacement.indexOf(courseCode + '|') === 0) state.selectedPlacement = null;
-    savePlacements();
     renderAll();
   }
-  function bestSection(course) {
-    // Highest RMP wins; tie-break: no overlap with the 5–8 PM block.
-    var secs = (course.sections || []).slice();
-    secs.sort(function (a, b) {
-      var ra = (typeof a.rmp === 'number') ? a.rmp : -1;
-      var rb = (typeof b.rmp === 'number') ? b.rmp : -1;
-      if (rb !== ra) return rb - ra;
-      return (a.barrierOverlap ? 1 : 0) - (b.barrierOverlap ? 1 : 0);
+
+  /* ---------- smart section ranking & conflict-aware suggested plans ---------- */
+  function sortCandidateSections(secs) {
+    /* Online first, then highest RMP (including evening/night classes without
+       penalty), then sections with verified/estimated meeting times before TBA. */
+    return (secs || []).slice().sort(function (a, b) {
+      if (Boolean(a.online) !== Boolean(b.online)) return a.online ? -1 : 1;
+      var ra = sectionRmp(a), rb = sectionRmp(b);
+      var aRated = typeof ra === 'number', bRated = typeof rb === 'number';
+      if (aRated !== bRated) return aRated ? -1 : 1;
+      if (aRated && rb !== ra) return rb - ra;
+      var ma = (a.meetings && a.meetings.length) ? 1 : 0;
+      var mb = (b.meetings && b.meetings.length) ? 1 : 0;
+      return mb - ma;
     });
-    return secs[0] || null;
   }
-  /* ---------- suggested schedules: 3 options per semester ---------- */
-  function bestRmp(course) {
+  function schedulableCandidates(course) {
+    /* When building a timetable plan, always prefer sections that can actually
+       be scheduled (have weekly meeting times or are online) so every class
+       appears cleanly on the schedule instead of disappearing into TBA. */
+    var all = course.sections || [];
+    var sched = all.filter(isSchedulable);
+    return sortCandidateSections(sched.length ? sched : all);
+  }
+  function bestSchedulableRmp(course) {
+    var best = -1;
+    schedulableCandidates(course).forEach(function (sec) {
+      var r = sectionRmp(sec);
+      if (typeof r === 'number' && r > best) best = r;
+    });
+    return best;
+  }
+  function bestOverallRmp(course) {
     var best = -1;
     (course.sections || []).forEach(function (sec) {
       var r = sectionRmp(sec);
@@ -290,47 +317,88 @@
     return 3;
   }
   function planItems(sem, codes) {
-    var items = [];
+    /* Exact clash-minimizing section assignment across up to 5 courses.
+       Minimizes time overlaps first; among equally clash-free schedules,
+       maximizes total professor RMP (with a slight tie-break bonus for online). */
+    var entries = [];
     codes.forEach(function (code) {
       var course = findCourse(sem, code);
-      if (!course) return;
-      var sec = bestSection(course);
-      if (sec) items.push({ course: code, sectionId: sec.id });
+      if (!course || !(course.sections || []).length) return;
+      var cands = schedulableCandidates(course);
+      if (cands.length) entries.push({ code: code, cands: cands.slice(0, 6) });
     });
-    return items;
+    if (!entries.length) return [];
+
+    var bestChoice = null;
+    var bestClashes = Infinity;
+    var bestScore = -Infinity;
+    var chosen = new Array(entries.length);
+
+    function secScore(sec) {
+      var r = sectionRmp(sec);
+      var base = (typeof r === 'number') ? r : 2.0;
+      return base + (sec.online ? 0.5 : 0);
+    }
+
+    function search(idx, clashesSoFar, scoreSoFar) {
+      if (clashesSoFar > bestClashes) return;
+      if (idx === entries.length) {
+        if (clashesSoFar < bestClashes || (clashesSoFar === bestClashes && scoreSoFar > bestScore)) {
+          bestClashes = clashesSoFar;
+          bestScore = scoreSoFar;
+          bestChoice = chosen.slice();
+        }
+        return;
+      }
+      var cands = entries[idx].cands;
+      for (var i = 0; i < cands.length; i++) {
+        var sec = cands[i];
+        var addedClashes = 0;
+        for (var j = 0; j < idx; j++) {
+          if (sectionsClash(sec, chosen[j])) addedClashes++;
+        }
+        chosen[idx] = sec;
+        search(idx + 1, clashesSoFar + addedClashes, scoreSoFar + secScore(sec));
+      }
+    }
+
+    search(0, 0, 0);
+    return entries.map(function (e, idx) {
+      var picked = (bestChoice && bestChoice[idx]) || e.cands[0];
+      return { course: e.code, sectionId: picked.id };
+    });
   }
   function suggestedPlans(sem) {
-    /* Three ways to fill the semester — same eligible pool, different
-       priorities. Completed courses are never suggested. */
     var avail = (sem.courses || []).filter(function (c) {
       return c.code && (c.sections || []).length && !isCompleted(c.code) &&
         c.status !== 'not offered' && c.status !== 'not confirmed';
     });
     var balancedCodes = (sem.recommended || []).filter(function (code) { return !isCompleted(code); }).slice(0, 5);
-    var byTeacher = avail.slice().sort(function (a, b) { return bestRmp(b) - bestRmp(a); })
-      .slice(0, 5).map(function (c) { return c.code; });
+    var byTeacher = avail.slice().sort(function (a, b) {
+      return (bestSchedulableRmp(b) - bestSchedulableRmp(a)) || (bestOverallRmp(b) - bestOverallRmp(a));
+    }).slice(0, 5).map(function (c) { return c.code; });
     var byLoad = avail.slice().sort(function (a, b) {
       var s = difficultyScore(a) - difficultyScore(b);
       if (s !== 0) return s;
-      return bestRmp(b) - bestRmp(a);
+      return bestSchedulableRmp(b) - bestSchedulableRmp(a);
     }).slice(0, 5).map(function (c) { return c.code; });
     return [
-      { id: 'balanced', label: 'Balanced', blurb: 'The recommended path — difficulty spread out.',
+      { id: 'balanced', label: 'Balanced', blurb: 'The recommended degree path — workload spread out.',
         items: planItems(sem, balancedCodes) },
-      { id: 'teachers', label: 'Best teachers', blurb: 'The 5 classes with the highest-rated teachers.',
+      { id: 'teachers', label: 'Best teachers', blurb: 'Top-rated schedulable professors (day, evening & online).',
         items: planItems(sem, byTeacher) },
-      { id: 'lightest', label: 'Lightest load', blurb: 'The 5 easiest classes on offer this term.',
-        items: planItems(sem, byLoad) },
+      { id: 'lightest', label: 'Lightest load', blurb: 'Easiest eligible courses this term with best available profs.',
+        items: planItems(sem, byLoad) }
     ];
   }
   function loadPlan(plan) {
-    var sem = currentSemester();
-    placements[sem.id] = plan.items.slice();
+    saveSemester(plan.items.slice());
+    state.selectedCourse = null;
+    state.selectedPlacement = null;
     if (plan.items.length) {
       state.selectedCourse = plan.items[0].course;
       state.selectedPlacement = plan.items[0].course + '|' + plan.items[0].sectionId;
     }
-    savePlacements();
     renderAll();
   }
   function renderSuggested() {
@@ -343,64 +411,114 @@
       var card = el('div', 'plan-card');
       card.appendChild(el('h4', '', plan.label));
       card.appendChild(el('p', 'muted small', plan.blurb));
-      var credits = 0;
-      var lines = plan.items.map(function (it) {
+      var credits = 0, timedCount = 0, flexCount = 0;
+      var ul = el('ul', 'plan-list');
+      plan.items.forEach(function (it) {
         var course = findCourse(sem, it.course);
         var sec = course ? findSection(course, it.sectionId) : null;
         credits += course ? (course.credits || 0) : 0;
-        return (course ? course.code : it.course) + ' · ' + (sec ? sec.teacher : '');
+        var hasMeetings = sec && sec.meetings && sec.meetings.length > 0;
+        if (hasMeetings) timedCount++;
+        else flexCount++;
+        var li = el('li', '');
+        li.appendChild(el('strong', '', course ? course.code : it.course));
+        var r = sectionRmp(sec);
+        var label = ' · ' + (sec ? sec.teacher : 'TBD');
+        if (typeof r === 'number') label += ' (' + r.toFixed(1) + ')';
+        if (sec && sec.online) label += ' · Online';
+        else if (!hasMeetings) label += ' · Flexible';
+        li.appendChild(document.createTextNode(label));
+        ul.appendChild(li);
       });
-      card.appendChild(el('p', 'plan-courses', lines.join(' — ')));
-      card.appendChild(el('p', 'plan-meta', plan.items.length + ' classes · ' + credits + ' cr' +
-        (credits < 12 ? ' — below the 12-credit full-time floor' : '')));
+      card.appendChild(ul);
+      var metaParts = [plan.items.length + ' classes', fmtCredits(credits) + ' cr'];
+      if (flexCount) metaParts.push(timedCount + ' on grid + ' + flexCount + ' flexible/online');
+      else metaParts.push('all ' + timedCount + ' on grid');
+      card.appendChild(el('p', 'plan-meta', metaParts.join(' · ')));
+      if (credits > 0 && credits < 12) {
+        card.appendChild(el('p', 'plan-warn', 'Below the 12-credit full-time floor — add another class to stay full-time.'));
+      }
       var use = el('button', 'btn sm brand use-plan', 'Use this plan');
+      use.type = 'button';
       use.setAttribute('data-plan', plan.id);
-      use.addEventListener('click', function () { loadPlan(plan); });
+      use.addEventListener('click', function () {
+        loadPlan(plan);
+        var gt = $('#grid-title');
+        if (gt) {
+          gt.focus({ preventScroll: true });
+          gt.scrollIntoView({ block: 'start' });
+        }
+      });
       card.appendChild(use);
       host.appendChild(card);
     });
   }
 
-  /* ---------- landing ---------- */
+  /* ---------- landing (index.html) ---------- */
   function renderLanding() {
-    if (!$('#hero-stats')) return; /* index.html only — the builder and tree pages skip this */
+    if (!$('#hero-stats')) return;
     var stats = $('#hero-stats'); stats.innerHTML = '';
     var seen = {};
     CAT.semesters.forEach(function (s) { (s.courses || []).forEach(function (c) { if (c.code) seen[c.code] = true; }); });
     var totalCourses = Object.keys(seen).length;
-    var teacherCount = TEACHERS && TEACHERS.teachers ? TEACHERS.teachers.length : 0;
-    [['8', 'semesters to graduation'], [String(CAT.semesters.length ? totalCourses : 0), 'classes to choose from'],
+    var teacherCount = TEACHERS ? TEACHERS.teachers.filter(function (t) { return typeof t.rmp === 'number'; }).length : 0;
+    [['8', 'semesters to plan'], [String(CAT.semesters.length ? totalCourses : 0), 'classes to choose from'],
      [String(teacherCount), 'teachers with ratings'], ['4 yrs', 'goal to graduation']].forEach(function (pair) {
       var d = el('div', '');
       d.appendChild(el('b', '', pair[0]));
       d.appendChild(el('span', '', pair[1]));
       stats.appendChild(d);
     });
+
     var tl = $('#timeline'); tl.innerHTML = '';
     tl.appendChild(el('li', 'done', 'Fall 2026 ✓ done'));
     tl.appendChild(el('li', 'done', 'Winter 2027 · in progress'));
     CAT.semesters.forEach(function (s) {
-      tl.appendChild(el('li', s.overflow ? 'overflow' : '', s.label + (s.overflow ? ' (overflow)' : '')));
+      var li = el('li', s.overflow ? 'overflow' : '');
+      var a = el('a', 'tl-link', s.label + (s.overflow ? ' (overflow)' : ''));
+      a.href = 'builder.html?sem=' + encodeURIComponent(s.id);
+      var placedN = placedCourses(s.id).length;
+      if (placedN) {
+        a.appendChild(el('span', 'tl-badge', placedN + ' placed'));
+      }
+      li.appendChild(a);
+      tl.appendChild(li);
     });
     (CAT.milestones || []).forEach(function (m) {
       var li = el('li', 'work', m.label + ' · ' + m.when);
       if (m.detail) li.title = m.detail;
       tl.appendChild(li);
     });
-    $('#progress-line').textContent = 'Done + in progress: Fall 2026 and Winter 2027 (including the PHYS 205 waitlist, position 50), plus earlier MATH / CHEM / PHYS credits. ' +
-      'The semesters below carry the rest of the degree — pick a semester in the builder and start placing classes. ' +
-      progress.completed.length + ' of ' + allTrackedCodes().length + ' courses completed so far.';
+
+    var tracked = allTrackedCodes();
+    var counts = { completed: 0, taking: 0, planned: 0, waitlisted: 0 };
+    tracked.forEach(function (code) {
+      var st = progressStatus(code);
+      if (counts[st] !== undefined) counts[st]++;
+    });
+    var pl = $('#progress-line');
+    if (pl) {
+      pl.textContent = counts.completed + ' of ' + tracked.length + ' courses completed · ' +
+        counts.taking + ' in progress · ' + counts.planned + ' going to take · ' +
+        counts.waitlisted + ' waitlisted.';
+    }
+    var bar = $('#progress-bar-fill');
+    if (bar && tracked.length) {
+      bar.style.width = Math.round((counts.completed / tracked.length) * 100) + '%';
+    }
   }
 
-  /* ---------- builder: pickers ---------- */
+  /* ---------- builder: pickers & toolbar ---------- */
   function renderSemesterPicker() {
     var p = $('#semester-picker');
     if (!p) return;
     p.innerHTML = '';
-    var buttons = [];
     CAT.semesters.forEach(function (s, i) {
       var b = el('button', '', s.label);
+      b.type = 'button';
       if (s.overflow) b.appendChild(el('span', 'ov', ' overflow'));
+      var cnt = placedCourses(s.id).length;
+      if (cnt) b.appendChild(el('span', 'sem-count', String(cnt)));
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', s.id === state.semesterId ? 'true' : 'false');
       b.tabIndex = (s.id === state.semesterId) ? 0 : -1;
@@ -411,7 +529,6 @@
         syncUrlSemester();
         renderAll();
       });
-      /* Arrow-key tab navigation, like the video repo's tablist pattern. */
       b.addEventListener('keydown', function (e) {
         var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
         if (!d) return;
@@ -425,7 +542,6 @@
         var fresh = p.querySelectorAll('button');
         if (fresh[n]) fresh[n].focus();
       });
-      buttons.push(b);
       p.appendChild(b);
     });
   }
@@ -433,31 +549,51 @@
     var sem = currentSemester();
     var c = $('#class-counter');
     if (!c) return;
-    var n = placedCourses(sem.id).length;
+    var placed = placedFor(sem.id);
+    var n = placed.length;
     c.textContent = n + '/5 classes';
     c.classList.toggle('over', n >= 5);
+
+    var placedCr = placed.reduce(function (sum, p) {
+      var course = findCourse(sem, p.course);
+      return sum + (course ? (course.credits || 0) : 0);
+    }, 0);
+    var crEl = $('#credit-counter');
+    if (crEl) {
+      crEl.textContent = fmtCredits(placedCr) + ' cr' +
+        (placedCr > 0 && placedCr < 12 ? ' · below 12 cr floor' : (placedCr >= 12 ? ' · full-time ✓' : ''));
+      crEl.className = 'credit-pill' + (placedCr >= 12 ? ' ok' : (placedCr > 0 ? ' low' : ''));
+    }
+
     var dots = $('#load-dots'); dots.innerHTML = '';
-    placedFor(sem.id).forEach(function (p) {
+    placed.forEach(function (p) {
       var course = findCourse(sem, p.course);
       if (course) dots.appendChild(el('span', 'dot ' + difficultyDotClass(course), ''));
     });
+
     var note = $('#semester-note');
     var recCodes = sem.recommended || [];
     var recCredits = recCodes.reduce(function (sum, code) {
-      var c = findCourse(sem, code);
-      return sum + (c ? (c.credits || 0) : 0);
+      var course = findCourse(sem, code);
+      return sum + (course ? (course.credits || 0) : 0);
     }, 0);
     var rec = recCodes.join(', ');
     var text = sem.label + ' — ' + (sem.courses || []).length + ' classes available. Recommended path: ' + (rec || 'none yet') +
-      (recCodes.length ? ' (' + recCredits + ' cr)' : '') + '.';
-    if (recCodes.length && recCredits < 12) text += ' Below the 12-credit full-time floor — an overflow term finishing remaining electives.';
+      (recCodes.length ? ' (' + fmtCredits(recCredits) + ' cr)' : '') + '.';
+    if (recCodes.length && recCredits < 12) text += ' Below the 12-credit full-time floor — add an eligible course if you need full-time status.';
     note.textContent = text;
+
     var doneLine = $('#completed-line');
     if (doneLine) {
       doneLine.innerHTML = '';
-      doneLine.appendChild(document.createTextNode(progress.completed.length + ' of ' + allTrackedCodes().length + ' courses completed — '));
+      var tracked = allTrackedCodes();
+      var plannedN = tracked.filter(function (code) { return progressStatus(code) === 'planned'; }).length;
+      doneLine.appendChild(document.createTextNode(
+        progress.completed.length + ' of ' + tracked.length + ' completed · ' +
+        progress.taking.length + ' in progress · ' + plannedN + ' going to take — '
+      ));
       var pa = document.createElement('a');
-      pa.href = 'progress.html'; pa.textContent = 'see your progress';
+      pa.href = 'progress.html'; pa.textContent = 'open progress tree →';
       doneLine.appendChild(pa);
     }
   }
@@ -469,55 +605,100 @@
     if (!wall) return;
     wall.innerHTML = '';
     var placed = placedCourses(sem.id);
-    (sem.courses || []).filter(function (course) {
-      /* Completed courses leave the builder — done is done. */
+    var activeCourses = (sem.courses || []).filter(function (course) {
       return !(course.code && isCompleted(course.code));
-    }).forEach(function (course) {
+    });
+    var completedCourses = (sem.courses || []).filter(function (course) {
+      return Boolean(course.code && isCompleted(course.code));
+    });
+
+    var shownCount = 0;
+    activeCourses.forEach(function (course) {
+      var topRmp = bestOverallRmp(course);
+      var rmpVal = topRmp >= 0 ? topRmp : null;
+      if (!matchesRating(rmpVal, state.bubbleRatingFilter)) return;
+      shownCount++;
       var key = courseKey(course);
+      var teacherNames = (course.sections || []).map(function (s) { return s.teacher || ''; }).join(' ');
       var b = el('button', 'bubble' + (placed.indexOf(course.code) !== -1 ? ' placed' : '') + (!course.code ? ' not-confirmed' : '') + (course.status === 'not offered' ? ' not-confirmed' : ''));
+      b.type = 'button';
       b.setAttribute('aria-pressed', state.selectedCourse === key ? 'true' : 'false');
-      b.setAttribute('data-search', ((course.code || '') + ' ' + (course.title || '') + ' ' + (course.status || '')).toLowerCase());
+      b.setAttribute('data-search', ((course.code || '') + ' ' + (course.title || '') + ' ' + (course.status || '') + ' ' + teacherNames).toLowerCase());
       b.appendChild(el('span', 'dot ' + difficultyDotClass(course), ''));
-      b.appendChild(document.createTextNode(course.code ? (course.code + ' · ' + course.credits + ' cr') : course.title));
-      b.title = course.title + ' — ' + difficultyText(course) + (course.status === 'not confirmed' ? ' — not confirmed, see the lead' : '') + (course.status === 'not offered' ? ' — not offered in 2026-27' : '');
+      b.appendChild(document.createTextNode(course.code ? (course.code + ' · ' + fmtCredits(course.credits) + ' cr') : course.title));
+      if (typeof rmpVal === 'number') {
+        b.appendChild(el('span', 'bubble-rmp ' + rmpClass(rmpVal), rmpVal.toFixed(1)));
+      }
+      var status = progressStatus(course.code);
+      if (status) b.appendChild(el('span', 'bubble-status st-' + status, store.labels[status]));
+      b.title = course.title + ' — ' + difficultyText(course) +
+        (typeof rmpVal === 'number' ? ' · Top prof RMP ' + rmpVal.toFixed(1) : '') +
+        (course.status === 'not confirmed' ? ' — not confirmed, see the lead' : '') +
+        (course.status === 'not offered' ? ' — not offered in 2026-27' : '');
       b.addEventListener('click', function () {
         state.selectedCourse = (state.selectedCourse === key) ? null : key;
         renderAll();
       });
       wall.appendChild(b);
     });
+
+    if (!shownCount) {
+      wall.appendChild(el('p', 'muted small', 'No classes in this term match the selected professor rating filter.'));
+    }
+
+    var compHost = $('#completed-in-term');
+    if (compHost) {
+      compHost.innerHTML = '';
+      if (completedCourses.length) {
+        var toggle = el('button', 'link-subtle', (state.showCompletedInTerm ? 'Hide ' : 'Show ') + completedCourses.length + ' completed in this term');
+        toggle.type = 'button';
+        toggle.addEventListener('click', function () {
+          state.showCompletedInTerm = !state.showCompletedInTerm;
+          renderBubbles();
+        });
+        compHost.appendChild(toggle);
+        if (state.showCompletedInTerm) {
+          var cw = el('div', 'bubble-wall completed-wall');
+          completedCourses.forEach(function (course) {
+            var key = courseKey(course);
+            var b = el('button', 'bubble bubble-done');
+            b.type = 'button';
+            b.setAttribute('aria-pressed', state.selectedCourse === key ? 'true' : 'false');
+            b.appendChild(document.createTextNode('✓ ' + course.code));
+            b.title = course.title + ' — Marked completed. Click to change status.';
+            b.addEventListener('click', function () {
+              state.selectedCourse = (state.selectedCourse === key) ? null : key;
+              renderAll();
+            });
+            cw.appendChild(b);
+          });
+          compHost.appendChild(cw);
+        }
+      }
+    }
     renderSectionsPanel();
   }
+
   function rmpLinkEl(name) {
-    /* Small explicit RMP link for a section card. stopPropagation so the
-       click never reaches the card's select handler — RMP opens only from
-       this link, never from clicking the card or the photo to select. */
     var a = document.createElement('a');
     a.href = rmpUrlFor(name); a.target = '_blank'; a.rel = 'noopener';
     a.className = 'rmp-link';
     a.textContent = 'RMP ↗';
     a.title = name + ' — open Rate My Professors (new tab)';
     a.addEventListener('click', function (e) { e.stopPropagation(); });
+    a.addEventListener('keydown', function (e) { e.stopPropagation(); });
     return a;
   }
   function teacherFaceHtml(name, allowLink) {
-    /* allowLink === false: the face is NOT a link. Used inside selectable
-       section cards — clicking the face must select the section, never open
-       a tab. That was the pop-up glitch: the RMP link wrapped the photo
-       inside the card, so a click meant to select the section also opened
-       a new tab (and every switch to another teacher opened another one).
-       The Teachers directory still links the face (no selection there). */
     var rec = teacherRecord(name);
     var wrap = el('div', 'teacher-face');
     var badgeCls = 'none', badgeTxt = '–';
     var rmp = rec ? rec.rmp : null;
     if (typeof rmp === 'number') { badgeCls = rmpClass(rmp); badgeTxt = rmp.toFixed(1); }
-    var badge = el('span', 'rmp-badge ' + badgeCls, badgeTxt);
-    wrap.appendChild(badge);
+    wrap.appendChild(el('span', 'rmp-badge ' + badgeCls, badgeTxt));
     var url = rmpUrlFor(name);
     var linkable = allowLink !== false && (name !== 'Not yet known' && name !== 'No fixed teacher');
     if (!linkable) {
-      /* Placeholder faces are not people — no RMP link. */
       if (rec && rec.photo) {
         var img = document.createElement('img');
         img.src = rec.photo; img.alt = name;
@@ -528,46 +709,52 @@
       }
       return wrap;
     }
+    var a = el('a', '');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    a.title = name + ' — open Rate My Professors (new tab)';
     if (rec && rec.photo) {
-      var a = el('a', '');
-      a.href = url; a.target = '_blank'; a.rel = 'noopener';
-      a.title = name + ' — open Rate My Professors (new tab)';
-      var img = document.createElement('img');
-      img.src = rec.photo; img.alt = name;
-      img.onerror = function () { img.replaceWith(el('div', 'face-initials', initials(name))); };
-      a.appendChild(img);
-      wrap.appendChild(a);
+      var img2 = document.createElement('img');
+      img2.src = rec.photo; img2.alt = name;
+      img2.onerror = function () { img2.replaceWith(el('div', 'face-initials', initials(name))); };
+      a.appendChild(img2);
     } else {
-      var a2 = el('a', '');
-      a2.href = url; a2.target = '_blank'; a2.rel = 'noopener';
-      a2.title = name + ' — open Rate My Professors (new tab)';
-      a2.appendChild(el('div', 'face-initials', initials(name)));
-      wrap.appendChild(a2);
+      a.appendChild(el('div', 'face-initials', initials(name)));
     }
+    wrap.appendChild(a);
     return wrap;
   }
   function sectionTimeText(section) {
-    if (section.online) return 'Online · no scheduled times';
+    if (!section) return '';
     var ms = section.meetings || [];
-    if (!ms.length) return 'Day/time not verified *';
+    if (section.online && !ms.length) return 'Online (eConcordia) · flexible lecture hours';
+    if (section.teacher === 'No fixed teacher' && !ms.length && section.id.indexOf('INDU490-') === 0) {
+      return 'Capstone project · supervised team work (no fixed lecture)';
+    }
+    if (!ms.length) return 'Day/time not yet published *';
     return ms.map(function (m) {
       return m.kind + ' ' + (m.days || []).join('/') + ' ' + fmtTime(m.start) + '–' + fmtTime(m.end);
     }).join(' · ');
   }
   function renderSectionsPanel() {
-    var panel = $('#sections-panel'); panel.innerHTML = '';
+    var panel = $('#sections-panel');
+    if (!panel) return;
+    panel.innerHTML = '';
     var sem = currentSemester();
     if (!state.selectedCourse) {
-      panel.appendChild(el('p', 'muted small', 'Pick a class above to see all its sections.'));
+      panel.appendChild(el('p', 'muted small', 'Pick a class above to see its status, teachers, and sections.'));
       return;
     }
     var course = findCourse(sem, state.selectedCourse);
     if (!course) { panel.appendChild(el('p', 'muted small', 'Class not found.')); return; }
+
     var h = el('h3', '', course.code ? (course.code + ' — ' + (course.title || '')) : course.title);
     panel.appendChild(h);
-    var subTxt = course.credits + ' cr · ' + difficultyText(course) + ' · Prereq: ' + (course.prereq || 'none');
+    if (course.code) panel.appendChild(store.statusControl(course.code, progress, placements, refreshLocal));
+
+    var subTxt = fmtCredits(course.credits) + ' cr · ' + difficultyText(course) + ' · Prereq: ' + (course.prereq || 'none');
     if (course.coreq) subTxt += ' · Co-req: ' + course.coreq;
     panel.appendChild(el('p', 'muted small', subTxt));
+
     if (course.difficulty && course.difficulty.source === 'reddit' && course.difficulty.sourceUrl) {
       var rl = document.createElement('a');
       rl.href = course.difficulty.sourceUrl; rl.target = '_blank'; rl.rel = 'noopener';
@@ -582,79 +769,67 @@
     }
     if (course.status === 'not confirmed') {
       panel.appendChild(el('p', 'muted small', 'Status: not confirmed — no usable Concordia course. ' + (course.lead || '')));
-      panel.appendChild(el('p', 'muted small', 'Closest in-program options are listed in the panel: check INDU 330 and ENGR 301. Nothing to place here.'));
+      panel.appendChild(el('p', 'muted small', 'Closest in-program options are INDU 330 and ENGR 301. Nothing to place here.'));
       return;
     }
     if (!(course.sections || []).length) {
       panel.appendChild(el('p', 'muted small', 'No sections listed for this class yet.'));
       return;
     }
-    /* Sort + filter by RMP rating. No-RMP sections sort last in both
-       directions; a rating filter hides them (they meet no threshold). */
+
     var controls = el('div', 'section-controls');
     var sortSel = document.createElement('select');
     sortSel.setAttribute('aria-label', 'Sort sections by teacher rating');
     [['best', 'Best rating first'], ['worst', 'Lowest rating first']].forEach(function (opt) {
-      var o = document.createElement('option');
-      o.value = opt[0]; o.textContent = opt[1];
-      sortSel.appendChild(o);
+      sortSel.add(new Option(opt[1], opt[0]));
     });
     sortSel.value = state.sectionSort;
     sortSel.addEventListener('change', function () { state.sectionSort = sortSel.value; renderSectionsPanel(); });
+
     var filterSel = document.createElement('select');
     filterSel.setAttribute('aria-label', 'Filter sections by teacher rating');
-    [['all', 'All teachers'], ['3.5', 'Rated 3.5+'], ['2.5', 'Rated 2.5+']].forEach(function (opt) {
-      var o = document.createElement('option');
-      o.value = opt[0]; o.textContent = opt[1];
-      filterSel.appendChild(o);
-    });
+    addRatings(filterSel);
     filterSel.value = state.sectionFilter;
     filterSel.addEventListener('change', function () { state.sectionFilter = filterSel.value; renderSectionsPanel(); });
+
     controls.appendChild(sortSel);
     controls.appendChild(filterSel);
     panel.appendChild(controls);
-    /* Mark completed — removes the course from every semester's builder
-       and counts it in progress (shared with the tree page). */
-    var doneBtn = el('button', 'btn sm ghost mark-done', '✓ Mark as completed');
-    doneBtn.addEventListener('click', function () {
-      setProgress(course.code, 'completed');
-      removePlacementsEverywhere(course.code);
-      state.selectedCourse = null;
-      state.selectedPlacement = null;
-      renderAll();
-    });
-    panel.appendChild(doneBtn);
-    var secs = (course.sections || []).slice();
-    if (state.sectionFilter !== 'all') {
-      var minR = parseFloat(state.sectionFilter);
-      secs = secs.filter(function (sec) {
-        var r = sectionRmp(sec);
-        return (typeof r === 'number') && r >= minR;
-      });
+
+    var named = new Set(course.sections.map(function (s) { return s.teacher; }));
+    if (named.size === 1 && !named.has('Not yet known') && !named.has('No fixed teacher')) {
+      panel.appendChild(el('p', 'muted small', 'One professor is listed for this course.'));
     }
+
+    var secs = (course.sections || []).slice();
+    secs = secs.filter(function (sec) { return matchesRating(sectionRmp(sec), state.sectionFilter); });
     secs.sort(function (a, b) {
       var ra = sectionRmp(a), rb = sectionRmp(b);
       var aRated = typeof ra === 'number', bRated = typeof rb === 'number';
-      if (aRated !== bRated) return aRated ? -1 : 1; /* unrated always last, either direction */
-      if (!aRated) return 0;
-      return state.sectionSort === 'worst' ? ra - rb : rb - ra;
+      if (Boolean(a.online) !== Boolean(b.online)) return a.online ? -1 : 1;
+      if (aRated !== bRated) return aRated ? -1 : 1;
+      if (aRated && ra !== rb) return state.sectionSort === 'worst' ? ra - rb : rb - ra;
+      return Number(Boolean(b.meetings && b.meetings.length)) - Number(Boolean(a.meetings && a.meetings.length));
     });
+
     if (secs.length !== (course.sections || []).length) {
       panel.appendChild(el('p', 'muted small', 'Showing ' + secs.length + ' of ' + (course.sections || []).length + ' sections.'));
     }
     if (!secs.length) {
-      panel.appendChild(el('p', 'muted small', 'No sections match this filter — try "All teachers".'));
+      panel.appendChild(el('p', 'muted small', 'No sections match this filter — try "All ratings".'));
       return;
     }
+
     var placed = placedFor(sem.id).filter(function (p) { return p.course === course.code; })[0];
     secs.forEach(function (sec) {
-      var card = el('div', 'section-card' + ((placed && placed.sectionId === sec.id) ? ' selected' : ''));
+      var isSelected = Boolean(placed && placed.sectionId === sec.id);
+      var card = el('div', 'section-card' + (isSelected ? ' selected' : ''));
       var head = el('div', 'section-head');
       head.appendChild(teacherFaceHtml(sec.teacher || 'Not yet known', false));
       var nameBox = el('div', '');
       nameBox.appendChild(el('div', 'teacher-name', (sec.teacher || 'Not yet known') + (sec.estimated ? ' *' : '')));
       var r = sectionRmp(sec);
-      var rmpTxt = (typeof r === 'number') ? ('RMP ' + r.toFixed(1) + '/5') : 'No RMP page';
+      var rmpTxt = (typeof r === 'number') ? ('RMP ' + r.toFixed(1) + '/5') : 'Unrated';
       nameBox.appendChild(el('div', 'teacher-sub', 'Section ' + (sec.section || sec.id) + ' · ' + rmpTxt));
       if (sec.teacher && sec.teacher !== 'Not yet known' && sec.teacher !== 'No fixed teacher') {
         nameBox.appendChild(rmpLinkEl(sec.teacher));
@@ -662,27 +837,74 @@
       head.appendChild(nameBox);
       card.appendChild(head);
       card.appendChild(el('div', 'section-meta', sectionTimeText(sec)));
-      var tags = el('div', '');
+
+      var tags = el('div', 'tag-row');
       if (sec.online) tags.appendChild(el('span', 'badge badge-online', 'Online'));
+      if (isEveningSection(sec)) tags.appendChild(el('span', 'badge badge-evening', 'Evening'));
+      if (!sec.online && !(sec.meetings && sec.meetings.length)) {
+        var isCap = sec.id.indexOf('INDU490-') === 0;
+        tags.appendChild(el('span', 'badge badge-est', isCap ? 'Project · flexible' : 'Time TBA *'));
+      }
       if (sec.estimated) tags.appendChild(el('span', 'badge badge-est', 'estimated *'));
-      if (sec.barrierOverlap) tags.appendChild(el('span', 'badge badge-barrier', 'evening — overlaps your 5–8 PM block'));
-      if (placed && placed.sectionId === sec.id) tags.appendChild(el('span', 'badge rmp-good', 'on your grid ✓'));
+      if (isSelected) tags.appendChild(el('span', 'badge rmp-good', 'On schedule ✓'));
       card.appendChild(tags);
       if (sec.note) card.appendChild(el('div', 'section-note', sec.note));
-      card.addEventListener('click', function () {
-        if (placed && placed.sectionId === sec.id) removePlacement(course.code);
+
+      makeInteractiveCard(card, function () {
+        if (isSelected) removePlacement(course.code);
         else placeSection(course.code, sec.id);
       });
       panel.appendChild(card);
     });
   }
 
-  /* ---------- builder: grid ---------- */
+  /* ---------- builder: weekly timetable grid + flexible dock + roster ---------- */
   function renderGrid() {
     var sem = currentSemester();
-    if (!$('#timetable')) return; /* builder page only */
+    if (!$('#timetable')) return;
     $('#grid-title').textContent = 'Weekly timetable — ' + sem.label;
     var tt = $('#timetable'); tt.innerHTML = '';
+
+    var list = placedFor(sem.id);
+    var placed = gridMeetings(sem.id);
+    var clashes = clashingCoursesIn(sem.id);
+
+    /* Integrated Flexible / Online / Project / Time-TBA dock inside the timetable
+       frame so 100% of placed classes are visibly part of the schedule view. */
+    var flexibleItems = list.filter(function (p) {
+      var course = findCourse(sem, p.course);
+      var sec = findSection(course, p.sectionId);
+      return course && sec && !(sec.meetings && sec.meetings.length);
+    });
+
+    if (flexibleItems.length) {
+      var dock = el('div', 'tt-flexible');
+      dock.appendChild(el('div', 'tt-flex-label', 'Flexible / Online / No fixed weekly slot (' + flexibleItems.length + ')'));
+      var dockList = el('div', 'tt-flex-list');
+      flexibleItems.forEach(function (p) {
+        var course = findCourse(sem, p.course);
+        var sec = findSection(course, p.sectionId);
+        if (!course || !sec) return;
+        var isActive = state.selectedPlacement === p.course + '|' + sec.id;
+        var chip = el('button', 'tt-flex-card' + (isActive ? ' selected' : ''));
+        chip.type = 'button';
+        chip.dataset.course = p.course;
+        chip.style.background = colorFor(p.course);
+        var kindLabel = sec.online ? 'Online · eConcordia' : (sec.id.indexOf('INDU490-') === 0 ? 'Capstone · flexible' : 'Day/time TBA *');
+        chip.appendChild(el('span', 't', p.course + (sec.estimated ? ' *' : '') + ' · ' + kindLabel));
+        var r = sectionRmp(sec);
+        chip.appendChild(el('span', 'm', sec.teacher + (typeof r === 'number' ? ' (RMP ' + r.toFixed(1) + ')' : '')));
+        chip.addEventListener('click', function () {
+          state.selectedCourse = p.course;
+          state.selectedPlacement = p.course + '|' + sec.id;
+          renderAll();
+        });
+        dockList.appendChild(chip);
+      });
+      dock.appendChild(dockList);
+      tt.appendChild(dock);
+    }
+
     var head = el('div', 'tt-head');
     head.appendChild(el('div', '', ''));
     DAYS.forEach(function (d) { head.appendChild(el('div', '', DAY_NAMES[d])); });
@@ -690,114 +912,150 @@
 
     var body = el('div', 'tt-body');
     var times = el('div', 'tt-times');
-    [8, 10, 12, 14, 16, 18, 20].forEach(function (h) {
+    var starts = placed.map(function (g) { return Math.floor(toMin(g.meeting.start) / 60) * 60; });
+    var ends = placed.map(function (g) { return Math.ceil(toMin(g.meeting.end) / 60) * 60; });
+    var dayStart = starts.length ? Math.min.apply(null, [8 * 60].concat(starts)) : 8 * 60;
+    var dayEnd = ends.length ? Math.max.apply(null, [21 * 60].concat(ends)) : 21 * 60;
+
+    for (var h = dayStart / 60; h <= dayEnd / 60; h++) {
+      if (h % 2 && h * 60 !== dayEnd && h * 60 !== dayStart) continue;
       var s = el('span', '', (h % 12 === 0 ? 12 : h % 12) + (h < 12 ? ' AM' : ' PM'));
-      s.style.top = ((h * 60 - DAY_START) / (DAY_END - DAY_START) * 100) + '%';
+      s.style.top = ((h * 60 - dayStart) / (dayEnd - dayStart) * 100) + '%';
       times.appendChild(s);
-    });
+    }
     body.appendChild(times);
 
-    var placed = gridMeetings(sem.id);
     DAYS.forEach(function (day) {
       var col = el('div', 'tt-day');
-      for (var h = 8; h < 20; h++) {
+      for (var hr = dayStart / 60; hr < dayEnd / 60; hr++) {
         var line = el('div', 'hour-line');
-        line.style.top = ((h * 60 - DAY_START) / (DAY_END - DAY_START) * 100) + '%';
+        line.style.top = ((hr * 60 - dayStart) / (dayEnd - dayStart) * 100) + '%';
         col.appendChild(line);
       }
-      /* Personal unavailable block, Mon–Thu 5:00–8:00 PM. A neutral band,
-         labelled only "Unavailable" — no classes are put here, just the note. */
-      if (day !== 'Fri') {
-        var band = el('div', 'unavail-band', 'Unavailable');
-        band.style.top = ((UNAVAIL_START - DAY_START) / (DAY_END - DAY_START) * 100) + '%';
-        band.style.height = ((UNAVAIL_END - UNAVAIL_START) / (DAY_END - DAY_START) * 100) + '%';
-        col.appendChild(band);
-      }
-      // blocks for this day, with overlap lanes
       var blocks = placed.filter(function (g) { return g.meeting.day === day; });
-      blocks.sort(function (a, b) { return toMin(a.meeting.start) - toMin(b.meeting.start) || toMin(a.meeting.end) - toMin(b.meeting.end); });
-      var lanes = [], laneOf = new Map(), maxLane = 0;
-      blocks.forEach(function (g, i) {
-        var used = {};
-        blocks.forEach(function (o, j) {
-          if (j === i) return;
-          if (meetingsOverlap(g.meeting, o.meeting)) {
-            if (laneOf.has(j)) used[laneOf.get(j)] = true;
-          }
-        });
-        var lane = 0; while (used[lane]) lane++;
-        laneOf.set(i, lane);
-        if (lane > maxLane) maxLane = lane;
+      blocks.sort(function (a, b) {
+        return toMin(a.meeting.start) - toMin(b.meeting.start) || toMin(a.meeting.end) - toMin(b.meeting.end);
       });
-      var totalLanes = maxLane + 1;
-      blocks.forEach(function (g, i) {
-        var m = g.meeting;
-        var top = (toMin(m.start) - DAY_START) / (DAY_END - DAY_START) * 100;
-        var height = (toMin(m.end) - toMin(m.start)) / (DAY_END - DAY_START) * 100;
-        var lane = laneOf.get(i);
-        var b = el('div', 'tt-block' + (totalLanes > 1 ? ' overlap' : '') + ((state.selectedPlacement === g.course + '|' + g.sectionId) ? ' selected' : ''));
-        b.style.top = top + '%';
-        b.style.height = Math.max(height, 4) + '%';
-        b.style.left = 'calc(' + (lane * (100 / totalLanes)) + '% + 2px)';
-        b.style.width = 'calc(' + (100 / totalLanes) + '% - 4px)';
-        b.style.background = colorFor(g.course);
-        b.appendChild(el('span', 't', g.course + (m.kind !== 'LEC' ? ' ' + m.kind : '')));
-        b.appendChild(el('span', 'm', g.section.teacher + ' · ' + fmtTime(m.start) + '–' + fmtTime(m.end)));
-        b.title = g.course + ' — ' + g.section.teacher + ', ' + fmtTime(m.start) + '–' + fmtTime(m.end) + '. Click to select, click Remove to take it off.';
-        b.addEventListener('click', function () {
-          state.selectedCourse = g.course;
-          state.selectedPlacement = g.course + '|' + g.sectionId;
-          renderAll();
+      var groups = [], end = -1, group;
+      blocks.forEach(function (g) {
+        var start = toMin(g.meeting.start), stop = toMin(g.meeting.end);
+        if (start >= end) { group = { blocks: [], ends: [] }; groups.push(group); }
+        var lane = group.ends.findIndex(function (t) { return t <= start; });
+        if (lane < 0) lane = group.ends.length;
+        group.ends[lane] = stop;
+        group.blocks.push({ entry: g, lane: lane });
+        end = Math.max(end, stop);
+      });
+      groups.forEach(function (grp) {
+        var totalLanes = grp.ends.length;
+        grp.blocks.forEach(function (item) {
+          var g = item.entry;
+          var m = g.meeting;
+          var top = (toMin(m.start) - dayStart) / (dayEnd - dayStart) * 100;
+          var height = (toMin(m.end) - toMin(m.start)) / (dayEnd - dayStart) * 100;
+          var lane = item.lane;
+          var b = el('button', 'tt-block' + (totalLanes > 1 ? ' overlap' : '') + ((state.selectedPlacement === g.course + '|' + g.sectionId) ? ' selected' : ''));
+          b.type = 'button';
+          b.dataset.course = g.course;
+          b.style.top = top + '%';
+          b.style.height = height + '%';
+          b.style.left = 'calc(' + (lane * (100 / totalLanes)) + '% + 2px)';
+          b.style.width = 'calc(' + (100 / totalLanes) + '% - 4px)';
+          b.style.background = colorFor(g.course);
+          b.appendChild(el('span', 't', g.course + (g.section.estimated ? ' *' : '') + (m.kind !== 'LEC' ? ' ' + m.kind : '')));
+          b.appendChild(el('span', 'm', g.section.teacher + ' · ' + fmtTime(m.start) + '–' + fmtTime(m.end)));
+          b.title = g.course + ' — ' + g.section.teacher + ', ' + fmtTime(m.start) + '–' + fmtTime(m.end) + '. Click to inspect or swap.';
+          b.addEventListener('click', function () {
+            state.selectedCourse = g.course;
+            state.selectedPlacement = g.course + '|' + g.sectionId;
+            renderAll();
+          });
+          col.appendChild(b);
         });
-        col.appendChild(b);
       });
       body.appendChild(col);
     });
     tt.appendChild(body);
 
-    var online = placedFor(sem.id).map(function (p) {
-      var course = findCourse(sem, p.course);
-      if (!course) return null;
-      var sec = findSection(course, p.sectionId);
-      return (sec && sec.online) ? { course: course, section: sec } : null;
-    }).filter(Boolean);
-    var ob = $('#online-bar'); ob.innerHTML = '';
-    online.forEach(function (o) {
-      var bar = el('div', 'online-bar');
-      bar.appendChild(el('strong', '', o.course.code + ' · ' + o.section.teacher + ' '));
-      bar.appendChild(el('span', 'badge badge-online', 'Online'));
-      bar.appendChild(document.createTextNode(' — no scheduled times'));
-      ob.appendChild(bar);
-    });
-    /* Placed sections with no verified meeting times (incl. the capstone
-       Winter continuation) — listed under the grid, not hidden. */
-    var unscheduled = placedFor(sem.id).map(function (p) {
-      var course = findCourse(sem, p.course);
-      if (!course) return null;
-      var sec = findSection(course, p.sectionId);
-      if (!sec || sec.online || (sec.meetings || []).length) return null;
-      return { course: course, section: sec };
-    }).filter(Boolean);
-    unscheduled.forEach(function (o) {
-      var bar = el('div', 'online-bar');
-      bar.appendChild(el('strong', '', o.course.code + ' · ' + (o.section.section || o.section.id) + ' '));
-      bar.appendChild(el('span', 'badge badge-est', 'no scheduled times *'));
-      bar.appendChild(document.createTextNode(' — ' + (o.section.note || 'Day/time not verified — check when the timetable publishes.')));
-      ob.appendChild(bar);
-    });
-    if (!placed.length) {
-      var empty = el('p', 'grid-empty', 'Your grid is empty for ' + sem.label + '. Click a class on the left, then a section to place it here.');
-      tt.appendChild(empty);
+    /* Roster above timetable — shows every single selected class cleanly. */
+    var roster = $('#schedule-roster');
+    roster.replaceChildren();
+    var timedCount = new Set(placed.map(function (g) { return g.course; })).size;
+    var flexCount = list.length - timedCount;
+    var countEl = $('#schedule-count');
+    if (countEl) {
+      if (!list.length) {
+        countEl.textContent = 'Choose a section on the left or load one of the suggested plans above.';
+      } else {
+        var parts = [list.length + ' of ' + list.length + ' classes shown'];
+        if (timedCount) parts.push(timedCount + ' on weekly grid');
+        if (flexCount) parts.push(flexCount + ' online / flexible');
+        if (clashes.pairCount) parts.push('⚠ ' + clashes.pairCount + ' time overlap' + (clashes.pairCount > 1 ? 's' : '') + ' — click a class to swap');
+        else parts.push('no time overlaps');
+        countEl.textContent = parts.join(' · ');
+      }
     }
+
+    list.forEach(function (p) {
+      var course = findCourse(sem, p.course);
+      var sec = findSection(course, p.sectionId);
+      if (!course || !sec) return;
+      var row = el('div', 'roster-row' + (clashes.byCourse[p.course] ? ' has-clash' : ''));
+      row.style.borderLeftColor = colorFor(p.course);
+      var pick = el('button', 'roster-course');
+      pick.type = 'button';
+      pick.dataset.course = p.course;
+      var active = state.selectedPlacement === p.course + '|' + sec.id && state.selectedCourse === p.course;
+      pick.setAttribute('aria-expanded', String(active));
+
+      var topLine = el('span', 'roster-head');
+      topLine.appendChild(el('strong', '', p.course + ' · ' + course.title));
+      var st = progressStatus(p.course);
+      if (st && store.labels[st]) {
+        topLine.appendChild(el('span', 'status-pill sm st-' + st, store.labels[st]));
+      }
+      if (clashes.byCourse[p.course]) {
+        topLine.appendChild(el('span', 'badge rmp-bad', 'Overlaps ' + clashes.byCourse[p.course].join(', ')));
+      }
+      pick.appendChild(topLine);
+
+      var r = sectionRmp(sec);
+      pick.appendChild(el('span', 'roster-sub',
+        sec.teacher + (sec.estimated ? ' *' : '') +
+        (typeof r === 'number' ? ' · RMP ' + r.toFixed(1) : ' · Unrated') +
+        ' · ' + fmtCredits(course.credits) + ' cr'));
+      pick.appendChild(el('span', 'meeting-text', sectionTimeText(sec)));
+
+      pick.addEventListener('click', function () {
+        state.selectedCourse = p.course;
+        state.selectedPlacement = active ? null : p.course + '|' + sec.id;
+        renderAll();
+        var ref = $('#schedule-roster [data-course="' + p.course + '"]');
+        if (ref) ref.focus({ preventScroll: true });
+      });
+      row.appendChild(pick);
+
+      if (active) {
+        var actions = el('div', 'roster-actions');
+        actions.appendChild(store.statusControl(p.course, progress, placements, refreshLocal));
+        var remove = el('button', 'link-btn', 'Remove from plan');
+        remove.type = 'button';
+        remove.addEventListener('click', function () { removePlacement(p.course); });
+        actions.appendChild(remove);
+        row.appendChild(actions);
+      }
+      roster.appendChild(row);
+    });
   }
 
   /* ---------- builder: alternatives + detail ---------- */
   function renderAlternatives() {
     var panel = $('#alternatives-panel');
-    if (!panel) return; /* builder page only */
+    if (!panel) return;
     panel.innerHTML = '';
     var sem = currentSemester();
-    var detail = $('#placement-detail'); detail.innerHTML = '';
+    var detail = $('#placement-detail');
+    if (detail) detail.innerHTML = '';
     if (!state.selectedCourse) {
       panel.appendChild(el('p', 'muted', 'Select a class to see its non-overlapping sections here.'));
       return;
@@ -812,86 +1070,176 @@
       panel.appendChild(el('p', 'muted', 'No sections to swap — this class is not offered in 2026-27. ' + (course.note || '')));
       return;
     }
+
     var placed = placedFor(sem.id).filter(function (p) { return p.course === course.code; })[0];
     var alts = (course.sections || []).filter(function (sec) {
       if (placed && placed.sectionId === sec.id) return false;
       return !sectionOverlapsGrid(sec, sem.id, course.code);
     });
     if (!alts.length) {
-      panel.appendChild(el('p', 'muted', 'No non-overlapping sections for ' + course.code + ' right now — every other section clashes with something on your grid.'));
+      panel.appendChild(el('p', 'muted', (course.sections || []).length === 1 ? 'Only one section is listed for this course.' : 'Every other timed section overlaps your schedule.'));
     }
+    alts = sortCandidateSections(alts);
     alts.forEach(function (sec) {
       var card = el('div', 'alt-card');
       var head = el('div', 'section-head');
       head.appendChild(teacherFaceHtml(sec.teacher || 'Not yet known', false));
       var nb = el('div', '');
       nb.appendChild(el('div', 'teacher-name', (sec.teacher || 'Not yet known') + (sec.estimated ? ' *' : '')));
-      nb.appendChild(el('div', 'teacher-sub', 'Section ' + (sec.section || sec.id) + ' · ' +
-        ((function () { var r2 = sectionRmp(sec); return (typeof r2 === 'number') ? ('RMP ' + r2.toFixed(1) + '/5') : 'No RMP page'; })())));
+      var r2 = sectionRmp(sec);
+      nb.appendChild(el('div', 'teacher-sub', 'Section ' + (sec.section || sec.id) + ' · ' + (typeof r2 === 'number' ? ('RMP ' + r2.toFixed(1) + '/5') : 'Unrated')));
       if (sec.teacher && sec.teacher !== 'Not yet known' && sec.teacher !== 'No fixed teacher') {
         nb.appendChild(rmpLinkEl(sec.teacher));
       }
       head.appendChild(nb);
       card.appendChild(head);
       card.appendChild(el('div', 'section-meta', sectionTimeText(sec)));
-      if (sec.barrierOverlap) card.appendChild(el('span', 'badge badge-barrier', 'evening — overlaps your 5–8 PM block'));
-      card.addEventListener('click', function () { placeSection(course.code, sec.id); });
+      var tags = el('div', 'tag-row');
+      if (sec.online) tags.appendChild(el('span', 'badge badge-online', 'Online'));
+      if (isEveningSection(sec)) tags.appendChild(el('span', 'badge badge-evening', 'Evening'));
+      if (!sec.online && !(sec.meetings && sec.meetings.length)) tags.appendChild(el('span', 'badge badge-est', 'Time TBA *'));
+      if (tags.childNodes.length) card.appendChild(tags);
+      makeInteractiveCard(card, function () { placeSection(course.code, sec.id); });
       panel.appendChild(card);
     });
 
-    if (placed) {
+    if (placed && detail) {
       var sec = findSection(course, placed.sectionId);
-      var d = el('div', 'detail-card');
-      d.appendChild(el('h4', '', course.code + ' — on your grid'));
-      d.appendChild(el('div', '', 'Section ' + (sec.section || sec.id) + ' · ' + (sec.teacher || 'Not yet known')));
-      d.appendChild(el('div', 'muted small', sectionTimeText(sec)));
-      var rm = el('button', 'link-btn', 'Remove from grid');
-      rm.addEventListener('click', function () { removePlacement(course.code); });
-      d.appendChild(rm);
-      detail.appendChild(d);
+      if (sec) {
+        var d = el('div', 'detail-card');
+        d.appendChild(el('h4', '', course.code + ' — on your schedule'));
+        d.appendChild(el('div', '', 'Section ' + (sec.section || sec.id) + ' · ' + (sec.teacher || 'Not yet known')));
+        d.appendChild(el('div', 'muted small', sectionTimeText(sec)));
+        var rm = el('button', 'link-btn', 'Remove from schedule');
+        rm.type = 'button';
+        rm.addEventListener('click', function () { removePlacement(course.code); });
+        d.appendChild(rm);
+        detail.appendChild(d);
+      }
     }
   }
 
-  /* ---------- teachers ---------- */
+  /* ---------- rating filter helpers & teacher directory (index.html) ---------- */
+  function addRatings(select, allLabel) {
+    [
+      ['all', allLabel || 'All ratings'],
+      ['4.5', '4.5+ (top rated)'],
+      ['4', '4.0 and up'],
+      ['3.5', '3.5 and up'],
+      ['3', '3.0 and up'],
+      ['2.5', '2.5 and up'],
+      ['under2.5', 'Below 2.5'],
+      ['unrated', 'Unrated only']
+    ].forEach(function (pair) {
+      select.add(new Option(pair[1], pair[0]));
+    });
+  }
+  function matchesRating(rating, filter) {
+    if (!filter || filter === 'all') return true;
+    if (filter === 'unrated') return typeof rating !== 'number';
+    if (filter === 'under2.5') return typeof rating === 'number' && rating < 2.5;
+    return typeof rating === 'number' && rating >= Number(filter);
+  }
+  function populateDirectoryControls() {
+    var dirRating = $('#directory-rating');
+    if (dirRating && !dirRating.options.length) {
+      addRatings(dirRating, 'All ratings');
+      dirRating.addEventListener('change', renderTeachers);
+    }
+    var dirSort = $('#directory-sort');
+    if (dirSort && !dirSort.options.length) {
+      [['best', 'Highest rated first'], ['worst', 'Lowest rated first'], ['name', 'Name (A–Z)']].forEach(function (opt) {
+        dirSort.add(new Option(opt[1], opt[0]));
+      });
+      dirSort.addEventListener('change', renderTeachers);
+    }
+    var dirCourse = $('#directory-course');
+    if (dirCourse && !dirCourse.options.length && TEACHERS && TEACHERS.teachers) {
+      dirCourse.add(new Option('All courses', 'all'));
+      var courseSet = {};
+      TEACHERS.teachers.forEach(function (t) {
+        (t.courses || []).forEach(function (c) { courseSet[c] = true; });
+      });
+      Object.keys(courseSet).sort().forEach(function (code) {
+        dirCourse.add(new Option(code, code));
+      });
+      dirCourse.addEventListener('change', renderTeachers);
+    }
+    var dirSearch = $('#directory-search');
+    if (dirSearch && !dirSearch.dataset.bound) {
+      dirSearch.dataset.bound = '1';
+      dirSearch.addEventListener('input', renderTeachers);
+    }
+    var dirReset = $('#directory-reset');
+    if (dirReset && !dirReset.dataset.bound) {
+      dirReset.dataset.bound = '1';
+      dirReset.addEventListener('click', function () {
+        if (dirRating) dirRating.value = 'all';
+        if (dirSort) dirSort.value = 'best';
+        if (dirCourse) dirCourse.value = 'all';
+        if (dirSearch) dirSearch.value = '';
+        renderTeachers();
+      });
+    }
+  }
   function renderTeachers() {
     var g = $('#teacher-grid');
     if (!g) return;
     g.innerHTML = '';
     if (!TEACHERS || !TEACHERS.teachers) return;
-    TEACHERS.teachers.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (t) {
-      var card = el('div', 'teacher-card');
-      var face = el('div', 'teacher-face');
-      var rmp = t.rmp;
-      var badgeCls = 'none', badgeTxt = '–';
-      if (typeof rmp === 'number') { badgeCls = rmpClass(rmp); badgeTxt = rmp.toFixed(1); }
-      face.appendChild(el('span', 'rmp-badge ' + badgeCls, badgeTxt));
-      var url = t.rmpUrl || ('https://www.ratemyprofessors.com/search/professors?q=' + encodeURIComponent(t.name + ' Concordia'));
-      if (t.photo) {
-        var a = el('a', '');
-        a.href = url; a.target = '_blank'; a.rel = 'noopener';
-        a.title = t.name + ' — open Rate My Professors (new tab)';
-        var img = document.createElement('img');
-        img.src = t.photo; img.alt = t.name;
-        img.onerror = function () { img.replaceWith(el('div', 'face-initials', initials(t.name))); };
-        a.appendChild(img);
-        face.appendChild(a);
-      } else {
-        var a2 = el('a', '');
-        a2.href = url; a2.target = '_blank'; a2.rel = 'noopener';
-        a2.title = t.name + ' — open Rate My Professors (new tab)';
-        a2.appendChild(el('div', 'face-initials', initials(t.name)));
-        face.appendChild(a2);
+
+    var ratingEl = $('#directory-rating');
+    var sortEl = $('#directory-sort');
+    var courseEl = $('#directory-course');
+    var searchEl = $('#directory-search');
+    var resetBtn = $('#directory-reset');
+
+    var filter = ratingEl ? ratingEl.value : 'all';
+    var sortBy = sortEl ? sortEl.value : 'best';
+    var courseFilter = courseEl ? courseEl.value : 'all';
+    var query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+    var matches = TEACHERS.teachers.filter(function (t) {
+      if (!matchesRating(t.rmp, filter)) return false;
+      if (courseFilter !== 'all' && (t.courses || []).indexOf(courseFilter) === -1) return false;
+      if (query) {
+        var blob = (t.name + ' ' + (t.courses || []).join(' ') + ' ' + (t.rmpNote || '') + ' ' + (t.note || '')).toLowerCase();
+        if (blob.indexOf(query) === -1) return false;
       }
-      card.appendChild(face);
+      return true;
+    });
+
+    if (resetBtn) {
+      resetBtn.hidden = (filter === 'all' && courseFilter === 'all' && !query && sortBy === 'best');
+    }
+    var tc = $('#teacher-count');
+    if (tc) tc.textContent = 'Showing ' + matches.length + ' of ' + TEACHERS.teachers.length + ' professors';
+
+    matches.sort(function (a, b) {
+      if (sortBy === 'name') return a.name.localeCompare(b.name);
+      var aRated = typeof a.rmp === 'number', bRated = typeof b.rmp === 'number';
+      if (aRated !== bRated) return aRated ? -1 : 1;
+      if (aRated && a.rmp !== b.rmp) return sortBy === 'worst' ? a.rmp - b.rmp : b.rmp - a.rmp;
+      return a.name.localeCompare(b.name);
+    });
+
+    if (!matches.length) {
+      g.appendChild(el('p', 'muted', 'No professors match those filters. Try lowering the rating threshold or clearing the search.'));
+      return;
+    }
+
+    matches.forEach(function (t) {
+      var card = el('div', 'teacher-card');
+      card.appendChild(teacherFaceHtml(t.name, true));
       var body = el('div', '');
       body.appendChild(el('div', 'tname', t.name));
       body.appendChild(el('div', 'tcourses', (t.courses || []).join(' · ')));
       var r = el('div', 'trmp', '');
-      if (typeof rmp === 'number') {
-        r.textContent = 'RMP ' + rmp.toFixed(1) + '/5';
+      if (typeof t.rmp === 'number') {
+        r.textContent = 'RMP ' + t.rmp.toFixed(1) + '/5';
         if (t.rmpNote) r.textContent += ' — ' + t.rmpNote;
       } else {
-        r.textContent = 'No RMP page';
+        r.textContent = 'Unrated' + (t.rmpNote ? ' — ' + t.rmpNote : '');
       }
       body.appendChild(r);
       if (t.note) body.appendChild(el('div', 'tnote', t.note));
@@ -911,10 +1259,56 @@
     });
   }
 
+  /* ---------- local data export / import / reset ---------- */
+  function bindLocalDataControls() {
+    var feedback = $('#data-feedback');
+    function say(msg) { if (feedback) feedback.textContent = msg; }
+    var exp = $('#export-data');
+    if (exp) exp.addEventListener('click', function () {
+      var blob = new Blob([store.exportSnapshot()], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'course-sequence-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      say('Backup downloaded to your device.');
+    });
+    var imp = $('#import-data');
+    if (imp) imp.addEventListener('change', function () {
+      var file = imp.files && imp.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var res = store.importSnapshot(String(reader.result || ''));
+        if (res.ok) {
+          refreshLocal();
+          say('Backup restored locally.');
+        } else {
+          say(res.error || 'Could not import backup.');
+        }
+        imp.value = '';
+      };
+      reader.readAsText(file);
+    });
+    var rst = $('#reset-data');
+    if (rst) rst.addEventListener('click', function () {
+      if (!window.confirm('Reset your saved schedules and restore the default course progress in this browser?')) return;
+      store.resetToSeed();
+      state.selectedCourse = null;
+      state.selectedPlacement = null;
+      refreshLocal();
+      say('Saved schedules cleared and default progress restored.');
+    });
+  }
+
   /* ---------- main ---------- */
   function renderAll() {
     if (!CAT) {
-      $('#bubble-wall').innerHTML = '<p class="muted">Course data failed to load. Check that data/catalog.js exists next to index.html.</p>';
+      var target = $('#bubble-wall') || $('#progress-line');
+      if (target) target.innerHTML = '<p class="muted">Course data failed to load. Check that data/catalog.js exists next to index.html.</p>';
       return;
     }
     if (!state.semesterId) state.semesterId = CAT.semesters[0].id;
@@ -926,12 +1320,24 @@
     renderGrid();
     renderAlternatives();
     renderTeachers();
+    var notice = $('.storage-notice');
+    if (notice) notice.hidden = store.storageAvailable();
+    var search = $('[data-filter]');
+    if (search && search.value) search.dispatchEvent(new Event('input'));
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    loadPlacements();
-    loadProgress();
-    /* Semester from the URL (?sem=...) so builder links keep the term. */
+    if (!CAT) { renderAll(); return; }
+    populateDirectoryControls();
+    var bubbleFilter = $('#bubble-rating-filter');
+    if (bubbleFilter) {
+      addRatings(bubbleFilter, 'All professor ratings');
+      bubbleFilter.value = state.bubbleRatingFilter;
+      bubbleFilter.addEventListener('change', function () {
+        state.bubbleRatingFilter = bubbleFilter.value;
+        renderBubbles();
+      });
+    }
     var fromUrl = semesterFromUrl();
     if (fromUrl) state.semesterId = fromUrl;
     var reduceMotion = (typeof window.matchMedia === 'function') &&
@@ -940,24 +1346,24 @@
     if (sb) sb.addEventListener('click', function () {
       document.getElementById('builder').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
     });
-    /* Live search over the class bubbles (video repo data-filter pattern).
-       The bubbles re-render, so the item list is queried fresh on each keystroke. */
     document.querySelectorAll('[data-filter]').forEach(function (input) {
       input.addEventListener('input', function () {
         var q = input.value.trim().toLowerCase();
-        document.querySelectorAll(input.dataset.filter).forEach(function (el) {
-          var text = (el.getAttribute('data-search') || el.textContent).toLowerCase();
-          el.style.display = (!q || text.indexOf(q) !== -1) ? '' : 'none';
+        document.querySelectorAll(input.dataset.filter).forEach(function (item) {
+          var text = (item.getAttribute('data-search') || item.textContent).toLowerCase();
+          item.style.display = (!q || text.indexOf(q) !== -1) ? '' : 'none';
         });
       });
     });
     var clr = document.getElementById('clear-semester');
     if (clr) clr.addEventListener('click', function () {
-      placements[currentSemester().id] = [];
+      saveSemester([]);
       state.selectedPlacement = null;
-      savePlacements();
       renderAll();
     });
-    renderAll();
+    bindLocalDataControls();
+    refreshLocal();
+    window.addEventListener('storage', function (e) { if (store.changed(e.key)) refreshLocal(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) refreshLocal(); });
   });
 })();
