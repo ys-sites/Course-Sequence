@@ -18,7 +18,20 @@ Winter 2027.
 - ENGR 233 — lecture V, Tue/Thu 8:45–10:00 AM, H 110, Alireza Nazemi.
   **Keep Nazemi — do not swap sections.**
 - ENGR 245 — Tue/Thu 1:15–2:30 PM + tutorial Tue 11:45 AM–12:35 PM.
-- PHYS 205 — waitlisted, see `winter-2027-status.md`.
+- PHYS 205 — waitlisted for Winter 2027 (EC2 online, Georges Abi Nader,
+  position 50), see `winter-2027-status.md`. On the site it is seeded as
+  **waitlisted** (pending, orange on the progress tree), not completed.
+  It is out of Fall 2027 — he takes it in Winter 2027.
+
+## Progress tracking (site)
+
+The site seeds its progress state from this file: completed MATH 203,
+MATH 204, MATH 205, CHEM 205, PHYS 204; in progress Fall 2026 MIAE 215,
+MIAE 221, ENGR 213, INDU 211 + Winter 2027 ACCO 220, ENGR 201, ENGR 233,
+ENGR 245; waitlisted PHYS 205. He updates completions himself as he
+progresses, in the builder or on the Progress page — same state on both
+pages (localStorage `course-sequence-progress-v1`). Marking a course
+completed removes it from future semesters in the builder.
 
 ## What these unlock
 

@@ -24,11 +24,16 @@
 
 ## How the site shows teachers
 
-- Circular face photo; clicking it opens the teacher's Rate My Professors
-  page in a new tab. Placeholder faces ("Not yet known", "No fixed
-  teacher") have no link.
-- Rating badge on the top-left of the circle: **green** 3.5+, **yellow**
-  2.5–3.5, **red** below 2.5. No RMP page → "No RMP page" / a "–" badge.
+- Circular face photo with a rating badge on the top-left of the circle:
+  **green** 3.5+, **yellow** 2.5–3.5, **red** below 2.5. No RMP page →
+  "No RMP page" / a "–" badge.
+- **In the builder's section cards, clicking the face selects the
+  section — it does NOT open Rate My Professors.** (Before Nov 30 the
+  face was a link inside the clickable card, so picking a teacher also
+  opened a new RMP tab — the pop-up glitch.) RMP opens only from the
+  small "RMP ↗" link on the card. In the **Teachers directory** on the
+  overview page, the photo still opens the RMP page (no selection there).
+- Placeholder faces ("Not yet known", "No fixed teacher") have no link.
 - Every section's teacher is listed — all teachers per course, not just
   the best. If a course has only one teacher, the site says so plainly
   (sole-teacher rule, not a problem).

@@ -5,7 +5,7 @@ timetable, semester by semester, from Fall 2027 to Winter 2031, on a 4-year path
 graduation (with Fall 2030 / Winter 2031 as overflow).
 
 **Repo:** [ys-sites/Course-Sequence](https://github.com/ys-sites/Course-Sequence) (branch `main`).
-**Live site:** coming — the repo will be linked to Vercel after the first push (see "Deploy to Vercel" below).
+**Live site:** https://coursesequence.vercel.app
 
 ## Open it
 
@@ -23,19 +23,44 @@ saved, or sent anywhere — planning only.
 
 ## How it works
 
+- **The builder is its own page** (`builder.html`, semester in the URL as
+  `?sem=fall-2027`). `index.html` is the overview — course table, 4-year
+  path, teachers, rules — with a link into the builder.
 - **Pick a semester** (Fall 2027 → Winter 2031; the last two are overflow).
 - **Click a class bubble** to see all its sections — teacher face, Rate My Professors
   rating badge, days/times, online tag.
 - **Click a section** to place it on the weekly grid. Click a grid block to select it,
-  or remove it.
+  or remove it. Clicking a teacher's face in a section card selects the
+  section — it does NOT open Rate My Professors. RMP opens only from the
+  small "RMP ↗" link on the card.
+- **Sort and filter sections** in the sections panel: best rating first /
+  lowest rating first, and all / 3.5+ / 2.5+. Teachers with no RMP page
+  sort last.
 - **Overlaps are allowed** — if two classes land on the same time, both stay visible
   side by side so you can see the clash.
 - **Alternatives panel** (right side) shows the selected class's other sections that do
   NOT overlap anything on your grid — click one to swap it in.
-- **Load recommended** fills the semester with the system's balanced path (max 5 classes,
-  difficulty spread out). **Clear** empties the grid.
+- **Three suggested schedules** per semester (Balanced, Best teachers,
+  Lightest load) — each shows its courses, teachers, and total credits.
+  Pick one with "Use this plan".
 - **Counter** shows `n/5 classes` — a 6th class is refused with a warning.
 - **Best teacher**: the highest-rated teacher's section is the recommended pick.
+  Ties prefer a section that does not overlap the 5–8 PM unavailable block.
+- **5:00–8:00 PM, Mon–Thu, is his personal unavailable time** — a neutral
+  "Unavailable" band on the grid. Evening sections are still offered, but
+  flagged with an "evening — overlaps your 5–8 PM block" badge.
+- **Completed-course tracking**: mark a course completed in the builder
+  ("✓ Mark as completed" on a class) or on the Progress page. Completed
+  courses leave the builder and count toward "X of 54 courses completed".
+  Progress is stored in localStorage (`course-sequence-progress-v1`) and
+  shared between the builder and the progress tree.
+- **Progress tree** (`progress.html`): the whole degree as a
+  left-to-right prerequisite tree — no-prereq courses on the left, each
+  branching right to what it unlocks. Green = completed, orange =
+  pending (currently taking), blue = available next semester (prereqs
+  done), grey = not taken yet (prereqs not done). Click a node for its
+  details, hover to highlight its full prerequisite chain, drag to pan,
+  scroll to zoom, filter by state.
 - **Workload colours**: green = lighter, yellow = medium, red = heavy. Each class has a
   `difficulty` field (`level` easy/medium/hard + score 1–5 + why + source). 12 courses
   now carry Reddit-sourced difficulty (Nov 30, 2026 research — each links to its
@@ -69,7 +94,7 @@ Reddit scraping does **not** work from the environment this site was built in
 the Reddit research was done by another AI from the prompt in
 `reddit-research-prompt.md`, and its results (Nov 30, 2026,
 `Concordia-IE-Reddit-Difficulty-and-Teachers.pdf`) are integrated here:
-**12 of the 41 catalog courses carry Reddit-sourced difficulty**
+**12 of the 40 catalog courses carry Reddit-sourced difficulty**
 (`"source": "reddit"`, with the thread link in `sourceUrl` and Reddit's
 best/worst teacher in `bestTeacher` / `worstTeacher`). The other 29 courses
 are still **first-pass estimates** (`"source": "first-pass estimate"`, from
@@ -114,9 +139,12 @@ This folder is a plain static site — no framework, no build. It is the repo ro
 
 ```
 graduation-plan/
-├── index.html               # landing + builder + teachers + rules
+├── index.html               # landing: overview, 4-year path, teachers, rules
+├── builder.html             # the schedule builder (its own page)
+├── progress.html            # prerequisite / progress tree
 ├── styles.css               # light theme
 ├── app.js                   # builder logic (grid, overlaps, alternatives, storage)
+├── tree.js                  # progress-tree logic (layout, zoom/pan, filter, details)
 ├── vercel.json              # security headers for the Vercel deploy (no build settings)
 ├── .gitignore               # OS/editor/Python/Vercel noise — nothing the site needs
 ├── fonts/                   # self-hosted Geist font (woff2, OFL) — no CDN

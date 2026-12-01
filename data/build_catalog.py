@@ -42,10 +42,16 @@ def M(kind, days, s, e):
 
 
 def SEC(code, letter, teacher, rmp, meetings, note="", online=False):
+    # Personal unavailable block: Mon-Thu 5:00-8:00 PM. A section overlaps
+    # the block if any of its meetings ends after 5:00 PM on those days.
+    # Online sections never overlap (no scheduled times).
+    barrier = (not online) and any(
+        d in ("Mon", "Tue", "Wed", "Thu") and m["end"] > "17:00"
+        for m in meetings for d in m["days"])
     return {"id": f"{code.replace(' ', '')}-{letter}", "section": letter,
             "teacher": teacher, "rmp": rmp, "online": online,
             "meetings": meetings, "estimated": True,
-            "note": note}
+            "barrierOverlap": barrier, "note": note}
 
 
 # Difficulty scores (1=easiest, 5=hardest). First-pass estimates from RMP
@@ -393,7 +399,7 @@ CAT = {
    coreq="INDU 421"),
  "PHYS 205": C("PHYS 205", "Electricity and Magnetism", 3, "core",
    "MATH 203 + PHYS 204", "hard", "Heavy assignments; Abi-Nader RMP difficulty 4.7", [
-     SEC("PHYS 205", "EC2", "Georges Abi-Nader", 1.2, [], "Online (eConcordia) section — no scheduled times. Only here if the Winter 2027 waitlist (position 50) does not convert.", online=True),
+     SEC("PHYS 205", "EC2", "Georges Abi-Nader", 1.2, [], "Online (eConcordia) section — no scheduled times. Winter 2027 (waitlist, position 50); tracked as a prior course, not in the Fall 2027 plan.", online=True),
      SEC("PHYS 205", "02", NYK, None, [M("LEC", ["Mon", "Wed"], "13:15", "14:30")],
          "In person, Loyola campus; waitlist was full 30/30 in Winter 2027. Teacher not found publicly.")]),
  "MANA 300": C("MANA 300", "Entrepreneurship: Launching Your Business", 3, "elective",
@@ -433,9 +439,9 @@ PM_NULL = {"code": None, "title": "BTM 480 Project Management — needs JMSB per
 # Eligibility is verified by verify() below against PREREQ + OFFERING.
 SEMESTERS = [
     ("fall-2027", "Fall 2027", 2, False,
-     ["MIAE 211", "ENGR 202", "ENGR 311", "ENGR 371", "PHYS 205"],
+     ["MIAE 211", "ENGR 202", "ENGR 311", "ENGR 371"],
      ["MIAE 211", "ENGR 202", "ENGR 251", "ENGR 301", "ENGR 311", "ENGR 371",
-      "ENGR 391", "PHYS 205", "ENCS 282", "BSTA 478"]),
+      "ENGR 391", "ENCS 282", "BSTA 478"]),
     ("winter-2028", "Winter 2028", 2, False,
      ["INDU 323", "MIAE 313", "ENGR 251", "ENGR 301", "ENCS 282"],
      ["INDU 323", "MIAE 313", "ENGR 251", "ENGR 301", "ENGR 391", "ENCS 282",
@@ -469,6 +475,37 @@ SEMESTERS = [
      ["INDU 424", "INDU 466", "INDU 480", "INDU 431", "MANA 300", "BSTA 478",
       "ENGR 411", "ENGR 412", "INDU 411", "INDU 498"]),
 ]
+
+# Courses before Fall 2027, for the progress tree (progress.html) and the
+# completed-course tracker. Titles/credits from the official 2026-27
+# course table (data/course-table-2026-27.md); prereqs from the same table.
+# code -> (title, credits, term taken, prereq codes)
+PRIOR = {
+    "MATH 203": ("Differential and Integral Calculus I", 3, "Before Concordia", []),
+    "MATH 204": ("Vectors and Matrices", 3, "Before Concordia", []),
+    "MATH 205": ("Differential and Integral Calculus II", 3, "Before Concordia", []),
+    "CHEM 205": ("General Chemistry I", 3, "Before Concordia", []),
+    "PHYS 204": ("Mechanics", 3, "Before Concordia", []),
+    "MIAE 215": ("Programming for Mechanical, Industrial and Aerospace Engineers", 3.5, "Fall 2026", ["MATH 204"]),
+    "MIAE 221": ("Materials Science", 3, "Fall 2026", ["CHEM 205"]),
+    "ENGR 213": ("Applied Ordinary Differential Equations", 3, "Fall 2026", ["MATH 205"]),
+    "INDU 211": ("Introduction to Production and Manufacturing Systems", 3, "Fall 2026", []),
+    "ACCO 220": ("Financial and Managerial Accounting", 3, "Winter 2027", []),
+    "ENGR 201": ("Professional Practice and Responsibility", 1.5, "Winter 2027", []),
+    "ENGR 233": ("Applied Advanced Calculus", 3, "Winter 2027", ["MATH 204", "MATH 205"]),
+    "ENGR 245": ("Mechanical Analysis", 3, "Winter 2027", ["PHYS 204", "ENGR 213"]),
+    "PHYS 205": ("Electricity and Magnetism", 3, "Winter 2027", ["MATH 203", "PHYS 204"]),
+}
+
+# Starting progress state (his verified record, Nov 30, 2026). The site
+# seeds localStorage from this on first run; he updates it himself as he
+# progresses (tree page or builder). Same state drives both pages.
+PROGRESS_SEED = {
+    "completed": ["MATH 203", "MATH 204", "MATH 205", "CHEM 205", "PHYS 204"],
+    "taking": ["MIAE 215", "MIAE 221", "ENGR 213", "INDU 211",
+               "ACCO 220", "ENGR 201", "ENGR 233", "ENGR 245"],
+    "waitlisted": ["PHYS 205"],
+}
 
 # prereq: code -> ([must-be-done-before], [before-or-same-term])
 PREREQ = {
@@ -507,13 +544,13 @@ PREREQ = {
     "INDU 490": (["ENGR 301", "MIAE 380"], ["INDU 421"]),
     "PHYS 205": (["MATH 203", "PHYS 204"], []),
 }
-# courses done before Fall 2027. PHYS 205 is deliberately NOT in here:
-# it sits in the Fall 2027 recommended list (Winter 2027 waitlist, pos 50 -
-# if it converts, swap in ENGR 391 instead - see milestones).
+# courses done before Fall 2027. PHYS 205 is in here now: he takes it in
+# Winter 2027 (waitlist, position 50), so by Fall 2027 it is done — it no
+# longer sits in the Fall 2027 recommended list (removed Nov 30, 2026).
 DONE_BEFORE = {"MATH 203", "MATH 204", "MATH 205", "CHEM 205", "PHYS 204",
                "MIAE 215", "MIAE 221", "ENGR 213", "INDU 211", "ACCO 220",
-               "ENGR 201", "ENGR 233", "ENGR 245"}
-DONE_CREDITS = 38  # 15 (MATH/CHEM/PHYS) + 12.5 (Fall 2026) + 10.5 (Winter 2027 w/o PHYS 205)
+               "ENGR 201", "ENGR 233", "ENGR 245", "PHYS 205"}
+DONE_CREDITS = 41  # 15 (MATH/CHEM/PHYS) + 12.5 (Fall 2026) + 13.5 (Winter 2027 incl. PHYS 205)
 
 FALL_ONLY = {"MIAE 311", "MIAE 312", "INDU 311", "INDU 320", "INDU 321",
              "INDU 324", "INDU 330", "INDU 410", "INDU 412", "INDU 421",
@@ -522,6 +559,48 @@ WINTER_ONLY = {"INDU 342", "INDU 371", "INDU 372", "INDU 424",
                "INDU 431", "INDU 441", "INDU 466", "INDU 480", "INDU 323"}
 
 NOT_OFFERED = {"INDU 411", "INDU 498"}  # in the official table but n/a in every 2026-27 term
+
+
+def build_graph(semesters):
+    """Prerequisite graph for the progress tree page (progress.html).
+
+    Nodes: every course in CAT plus the prior courses (done / in progress /
+    Winter 2027). Edges: prereq -> course, from PREREQ (before +
+    before-or-same) and the PRIOR table. The tree page derives each node's
+    state (completed / pending / available next / not taken yet) from the
+    seed + the edges, so the data here stays dumb.
+    """
+    nodes = {}
+    for code, c in CAT.items():
+        terms = sorted({s["label"] for s in semesters
+                        for x in s["courses"] if x["code"] == code})
+        before, same = PREREQ.get(code, ([], []))
+        teachers = sorted({s["teacher"] for s in c["sections"]
+                           if s["teacher"] and s["teacher"] != NYK
+                           and s["teacher"] != "No fixed teacher"})
+        nodes[code] = {"code": code, "title": c["title"], "credits": c["credits"],
+                       "difficulty": c["difficulty"], "terms": terms,
+                       "prereqs": sorted(set(before + same)),
+                       "teachers": teachers, "prior": False,
+                       "status": c.get("status"),
+                       "prereqText": c.get("prereq") or "None"}
+    for code, (title, credits, term, prereqs) in PRIOR.items():
+        if code in nodes:
+            # PHYS 205: keep the CAT entry (sections + difficulty) and just
+            # mark where it was taken.
+            nodes[code]["terms"] = [term]
+            nodes[code]["prior"] = True
+            continue
+        nodes[code] = {"code": code, "title": title, "credits": credits,
+                       "difficulty": None, "terms": [term],
+                       "prereqs": sorted(prereqs), "teachers": [],
+                       "prior": True, "status": None,
+                       "prereqText": ", ".join(sorted(prereqs)) or "None"}
+    edges = sorted({(p, code) for code, n in nodes.items()
+                    for p in n["prereqs"] if p in nodes})
+    return {"nodes": [nodes[k] for k in sorted(nodes)],
+            "edges": [list(e) for e in edges],
+            "seed": PROGRESS_SEED}
 
 
 def build():
@@ -544,11 +623,12 @@ def build():
             "built": "2026-11-30",
             "note": ("All Fall 2027+ times and teachers are estimates from 2026-27 patterns, marked with *. "
                      "Nothing is enrolled or saved — planning only. "
-                     "PHYS 205 is in the Fall 2027 recommended list because the Winter 2027 waitlist (position 50) may not convert; "
-                     "if it does convert, swap in ENGR 391 instead. "
+                     "PHYS 205 is taken in Winter 2027 (waitlist, position 50), so it is "
+                     "not in the Fall 2027 plan; it is tracked as a prior course. "
                      "ACCO 220 (Winter 2027) is the General Education elective for IE students — no separate Gen Ed course is needed. "
                      "INDU 490 is a full-year course: enrol in Fall 2029, final report and presentation at the end of Winter 2030. "
                      "BTM 480 is listed once as a non-placeable entry (confirmed course, needs JMSB permission).")},
+        "graph": build_graph(semesters),
         "milestones": [
             {"label": "Work Term 1 (co-op)", "when": "Summer 2028",
              "detail": "Needs 30 program credits including ENCS 282 — reachable after Winter 2028 (about 68 credits by then). In the recommended sequence this work term sits in Fall of Year 2; in this re-sequenced plan the natural slot is Summer 2028. Confirm timing with the co-op office."},
@@ -560,8 +640,6 @@ def build():
              "detail": "All 200-level required courses (ENGR 202, MIAE 211, ENCS 282) complete by end of Winter 2028 on the recommended path, before any 400-level course."},
             {"label": "75-credit checkpoint for the capstone", "when": "Before Fall 2029",
              "detail": "INDU 490 needs 75 program credits plus ENGR 301, MIAE 380 and INDU 421 (previously or concurrently) — met before Fall 2029 on the recommended path (about 94 credits by end of Winter 2029; the 75-credit line is crossed during Fall 2028)."},
-            {"label": "PHYS 205 waitlist swap", "when": "Fall 2027",
-             "detail": "PHYS 205 is in the Fall 2027 recommended list only because the Winter 2027 waitlist (position 50) may not convert. If it does convert, swap in ENGR 391 (Paradis, 4.0) in Fall 2027 instead, and ENGR 391 leaves the Winter 2029 recommended list (swap in MIAE 383 there)."},
             {"label": "Capstone is a full-year course", "when": "Fall 2029 – Winter 2030",
              "detail": "INDU 490 (6 cr) is a full-year course: enrol in Fall 2029, final report and presentation at the end of Winter 2030. Fall 2029 is 19.5 cr — the heaviest term on this plan and the price of the 4-year finish. If it is too heavy, move the capstone to Fall 2030 and graduate Fall 2030 instead."},
             {"label": "Technical electives: 11 credits minimum", "when": "By graduation",
@@ -633,6 +711,12 @@ def verify(d):
                         errs.append(f"{sid}: {c['code']} {s['id']} in-person section with no meetings and no explanation")
                 if s["online"] and s["meetings"]:
                     errs.append(f"{sid}: {c['code']} {s['id']} online but has meetings")
+                # barrierOverlap consistency (Mon-Thu, ends after 5:00 PM)
+                expect = (not s["online"]) and any(
+                    day in ("Mon", "Tue", "Wed", "Thu") and mt["end"] > "17:00"
+                    for mt in s["meetings"] for day in mt["days"])
+                if s.get("barrierOverlap") != expect:
+                    errs.append(f"{sid}: {c['code']} {s['id']} barrierOverlap {s.get('barrierOverlap')} != computed {expect}")
         # prereq check for recommended (before-or-same uses this semester's rec)
         for code in rec:
             before, same = PREREQ.get(code, ([], []))
@@ -668,6 +752,8 @@ def verify(d):
         for code in CAT:
             if code in codes or code in seen_rec:
                 continue
+            if code in done:
+                continue  # already done (e.g. PHYS 205, taken Winter 2027)
             if code in NOT_OFFERED:
                 continue  # in the official table but n/a in every 2026-27 term
             if code in FALL_ONLY and not is_fall:

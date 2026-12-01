@@ -29,9 +29,27 @@ quoted. They override any convenience.
   unverified.
 - **Nothing is enrolled or saved anywhere** — planning only.
 - **Smooth load:** the recommended path balances difficulty (never stack
-  all the heavy classes in one term). Difficulty tags are first-pass
-  estimates (RMP difficulty + readable sources); Reddit research is
-  pending (see `reddit-research-prompt.md`).
+  all the heavy classes in one term). Difficulty tags: 12 courses carry
+  Reddit-sourced difficulty (Nov 30, 2026 research); the rest are
+  first-pass estimates (RMP difficulty + readable sources).
+- **5:00–8:00 PM, Mon–Thu, is his personal unavailable time** — a neutral
+  "Unavailable" band on the grid. Evening sections are still offered and
+  flagged. No other label on the site.
+- **Completed-course tracking:** he marks courses completed as he
+  progresses, in the builder or on the Progress page — same state on
+  both pages. Completed courses leave the builder and count toward
+  "X of 54 courses completed".
+- **Progress-tree colours (confirmed Nov 30):** green = completed,
+  orange = pending (currently taking), blue = available next semester
+  (prereqs done), grey = not taken yet (prereqs not done).
+- **Three suggested schedules per semester:** Balanced, Best teachers,
+  Lightest load — each shows courses, teachers, total credits.
+- **Section sort/filter:** best rating first / lowest first; all / 3.5+ /
+  2.5+. Teachers with no RMP page sort last.
+- **PHYS 205 is out of Fall 2027** — he takes it in Winter 2027. It stays
+  in the catalog data for completed tracking.
+- **Builder is its own page** (`builder.html`, semester in the URL).
+  `index.html` keeps the overview.
 - **Workload colours:** green = easier/lighter, yellow = medium,
   red = heavy.
 
