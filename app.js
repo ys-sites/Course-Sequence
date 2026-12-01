@@ -373,15 +373,36 @@
       return c.code && (c.sections || []).length && !isCompleted(c.code) &&
         c.status !== 'not offered' && c.status !== 'not confirmed';
     });
+    function ensureCreditFloor(rankedCourses) {
+      var pick = rankedCourses.slice(0, 5);
+      var rest = rankedCourses.slice(5);
+      function sumCr(list) {
+        return list.reduce(function (s, c) {
+          var cr = (c.code === 'INDU 490' && sem.id === 'winter-2030') ? 0 : (c.credits || 0);
+          return s + cr;
+        }, 0);
+      }
+      while (sumCr(pick) < 12 && rest.length) {
+        var lowIdx = -1;
+        for (var i = pick.length - 1; i >= 0; i--) {
+          if ((pick[i].credits || 0) < 3) { lowIdx = i; break; }
+        }
+        var nextIdx = rest.findIndex(function (c) { return (c.credits || 0) >= 3; });
+        if (lowIdx === -1 || nextIdx === -1) break;
+        pick.splice(lowIdx, 1, rest[nextIdx]);
+        rest.splice(nextIdx, 1);
+      }
+      return pick.map(function (c) { return c.code; });
+    }
     var balancedCodes = (sem.recommended || []).filter(function (code) { return !isCompleted(code); }).slice(0, 5);
-    var byTeacher = avail.slice().sort(function (a, b) {
+    var byTeacher = ensureCreditFloor(avail.slice().sort(function (a, b) {
       return (bestSchedulableRmp(b) - bestSchedulableRmp(a)) || (bestOverallRmp(b) - bestOverallRmp(a));
-    }).slice(0, 5).map(function (c) { return c.code; });
-    var byLoad = avail.slice().sort(function (a, b) {
+    }));
+    var byLoad = ensureCreditFloor(avail.slice().sort(function (a, b) {
       var s = difficultyScore(a) - difficultyScore(b);
       if (s !== 0) return s;
       return bestSchedulableRmp(b) - bestSchedulableRmp(a);
-    }).slice(0, 5).map(function (c) { return c.code; });
+    }));
     return [
       { id: 'balanced', label: 'Balanced', blurb: 'The recommended degree path — workload spread out.',
         items: planItems(sem, balancedCodes) },

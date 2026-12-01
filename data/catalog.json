@@ -211,8 +211,7 @@
           "worstTeacher": null
         },
         "terms": [
-          "Fall 2027",
-          "Winter 2028"
+          "Fall 2027"
         ],
         "prereqs": [
           "MATH 203"
@@ -367,9 +366,7 @@
         },
         "terms": [
           "Fall 2028",
-          "Fall 2029",
-          "Winter 2029",
-          "Winter 2030"
+          "Winter 2029"
         ],
         "prereqs": [
           "ENCS 282",
@@ -700,8 +697,7 @@
           "worstTeacher": null
         },
         "terms": [
-          "Winter 2028",
-          "Winter 2029"
+          "Winter 2028"
         ],
         "prereqs": [
           "ENGR 371"
@@ -924,7 +920,7 @@
           "worstTeacher": null
         },
         "terms": [
-          "Winter 2030"
+          "Winter 2029"
         ],
         "prereqs": [
           "INDU 372"
@@ -952,8 +948,7 @@
         },
         "terms": [
           "Winter 2029",
-          "Winter 2030",
-          "Winter 2031"
+          "Winter 2030"
         ],
         "prereqs": [
           "ENGR 371",
@@ -982,6 +977,7 @@
           "worstTeacher": null
         },
         "terms": [
+          "Fall 2028",
           "Fall 2029",
           "Fall 2030"
         ],
@@ -1008,8 +1004,7 @@
           "worstTeacher": null
         },
         "terms": [
-          "Winter 2030",
-          "Winter 2031"
+          "Winter 2030"
         ],
         "prereqs": [
           "INDU 311",
@@ -1092,8 +1087,7 @@
           "Fall 2029",
           "Fall 2030",
           "Winter 2029",
-          "Winter 2030",
-          "Winter 2031"
+          "Winter 2030"
         ],
         "prereqs": [],
         "teachers": [
@@ -1715,6 +1709,7 @@
       "recommended": [
         "MIAE 211",
         "ENGR 202",
+        "ENGR 251",
         "ENGR 311",
         "ENGR 371"
       ],
@@ -2383,9 +2378,9 @@
       "recommended": [
         "INDU 323",
         "MIAE 313",
-        "ENGR 251",
         "ENGR 301",
-        "ENCS 282"
+        "ENCS 282",
+        "INDU 372"
       ],
       "courses": [
         {
@@ -2512,76 +2507,6 @@
               "meetings": [],
               "estimated": true,
               "note": "Gomaa is a confirmed MIAE 313 teacher (Concordia faculty page; course notes name him instructor); section letter and day/time not verified \u2014 check when the timetable publishes."
-            }
-          ],
-          "coreq": null
-        },
-        {
-          "code": "ENGR 251",
-          "title": "Thermodynamics I",
-          "credits": 3,
-          "type": "core",
-          "prereq": "MATH 203",
-          "difficulty": {
-            "level": "medium",
-            "score": 3,
-            "hoursPerWeek": null,
-            "why": "Thermodynamics problem sets",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
-          },
-          "sections": [
-            {
-              "id": "ENGR251-V",
-              "section": "V",
-              "teacher": "Hoi Dick Ng",
-              "rmp": 4.8,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Tue",
-                    "Thu"
-                  ],
-                  "start": "10:15",
-                  "end": "11:30"
-                }
-              ],
-              "estimated": true,
-              "note": "Section V per the Winter 2027 pattern. The schedule named this section's teacher 'Nguyen' \u2014 almost certainly a confusion with Hoi Dick Ng; his own RMP page (4.8, 23 ratings, ENGR 251 reviews) was found Nov 30, 2026 \u2014 the old Nguyen profile (2.5) was NOT transferred."
-            },
-            {
-              "id": "ENGR251-W",
-              "section": "W",
-              "teacher": "Ida Karimfazli",
-              "rmp": 2.1,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "note": "Section exists in the 2026-27 pattern; day/time not verified \u2014 check when the timetable publishes."
-            },
-            {
-              "id": "ENGR251-XX",
-              "section": "XX",
-              "teacher": "Not yet known",
-              "rmp": null,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "note": "Section exists in the 2026-27 pattern; day/time not verified \u2014 check when the timetable publishes."
-            },
-            {
-              "id": "ENGR251-KADEM",
-              "section": "KADEM",
-              "teacher": "Lyes Kadem",
-              "rmp": 4.9,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "note": "Kadem is a confirmed ENGR 251 teacher (Concordia faculty page; Fall 2020 Module III); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
           "coreq": null
@@ -3786,6 +3711,45 @@
           "coreq": null
         },
         {
+          "code": "INDU 475",
+          "title": "Advanced Concepts in Quality Improvement",
+          "credits": 3,
+          "type": "elective",
+          "prereq": "INDU 372",
+          "difficulty": {
+            "level": "medium",
+            "score": 3,
+            "hoursPerWeek": null,
+            "why": "Advanced quality improvement; Minitab labs",
+            "source": "first-pass estimate",
+            "sourceUrl": null,
+            "bestTeacher": null,
+            "worstTeacher": null
+          },
+          "sections": [
+            {
+              "id": "INDU475-X",
+              "section": "X",
+              "teacher": "Not yet known",
+              "rmp": null,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Tue"
+                  ],
+                  "start": "17:45",
+                  "end": "20:15"
+                }
+              ],
+              "estimated": true,
+              "note": "Evening section per the AITS Fall 2021-22 and Fall 2022-23 pattern (Tue 5:45-8:15 PM). No named instructor found publicly; the listed coordinator, Akif Asil Bulgak, is retired \u2014 verify when the timetable publishes."
+            }
+          ],
+          "coreq": null
+        },
+        {
           "code": "MANA 300",
           "title": "Entrepreneurship: Launching Your Business",
           "credits": 3,
@@ -3951,9 +3915,10 @@
       "overflow": false,
       "recommended": [
         "INDU 371",
-        "INDU 372",
         "MIAE 380",
-        "ENGR 391"
+        "ENGR 391",
+        "ENGR 392",
+        "INDU 441"
       ],
       "courses": [
         {
@@ -4012,66 +3977,6 @@
               ],
               "estimated": true,
               "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 371 ratings; section times are estimated \u2014 verify when the timetable publishes."
-            }
-          ],
-          "coreq": null
-        },
-        {
-          "code": "INDU 372",
-          "title": "Quality Control and Reliability",
-          "credits": 3,
-          "type": "core",
-          "prereq": "ENGR 371",
-          "difficulty": {
-            "level": "medium",
-            "score": 3,
-            "hoursPerWeek": null,
-            "why": "Quality control + reliability; problem sets",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
-          },
-          "sections": [
-            {
-              "id": "INDU372-A",
-              "section": "A",
-              "teacher": "Mingyuan Chen",
-              "rmp": 3.1,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Tue",
-                    "Thu"
-                  ],
-                  "start": "10:15",
-                  "end": "11:30"
-                }
-              ],
-              "estimated": true,
-              "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 372 ratings (2022-2023); section times are estimated \u2014 verify when the timetable publishes."
-            },
-            {
-              "id": "INDU372-B",
-              "section": "B",
-              "teacher": "Mingyuan Chen",
-              "rmp": 3.1,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Mon",
-                    "Wed"
-                  ],
-                  "start": "10:15",
-                  "end": "11:30"
-                }
-              ],
-              "estimated": true,
-              "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 372 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
           "coreq": null
@@ -4373,6 +4278,66 @@
               ],
               "estimated": true,
               "note": "Only teacher for this course \u2014 Azami's RMP page carries INDU 424 ratings; section times are estimated \u2014 verify when the timetable publishes."
+            }
+          ],
+          "coreq": null
+        },
+        {
+          "code": "INDU 441",
+          "title": "Introduction to Six Sigma",
+          "credits": 3,
+          "type": "elective",
+          "prereq": "INDU 372",
+          "difficulty": {
+            "level": "medium",
+            "score": 3,
+            "hoursPerWeek": null,
+            "why": "Six Sigma: statistics + a Six Sigma project; preps for the ASQ Yellow Belt exam",
+            "source": "first-pass estimate",
+            "sourceUrl": null,
+            "bestTeacher": null,
+            "worstTeacher": null
+          },
+          "sections": [
+            {
+              "id": "INDU441-A",
+              "section": "A",
+              "teacher": "Masoumeh Kazemi Zanjani",
+              "rmp": 2.3,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Mon",
+                    "Wed"
+                  ],
+                  "start": "14:45",
+                  "end": "16:00"
+                }
+              ],
+              "estimated": true,
+              "note": "Only teacher for this course \u2014 Kazemi Zanjani's teaching page lists INDU 441 Introduction to Six Sigma (Winter); Winter 2024 outline confirms; section times are estimated \u2014 verify when the timetable publishes."
+            },
+            {
+              "id": "INDU441-B",
+              "section": "B",
+              "teacher": "Masoumeh Kazemi Zanjani",
+              "rmp": 2.3,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Tue",
+                    "Thu"
+                  ],
+                  "start": "14:45",
+                  "end": "16:00"
+                }
+              ],
+              "estimated": true,
+              "note": "Only teacher for this course \u2014 Kazemi Zanjani's teaching page lists INDU 441; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
           "coreq": null
@@ -5196,77 +5161,6 @@
           "coreq": null
         },
         {
-          "code": "ENGR 392",
-          "title": "Impact of Technology on Society",
-          "credits": 3,
-          "type": "core",
-          "prereq": "ENCS 282 + ENGR 201 + ENGR 202",
-          "difficulty": {
-            "level": "easy",
-            "score": 2,
-            "hoursPerWeek": null,
-            "why": "Mostly in-class discussion/group activities, a final project/presentation, easy midterm and final quiz. Students say it can be an A+ with modest effort.",
-            "source": "reddit",
-            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1pg7bu6/",
-            "bestTeacher": null,
-            "worstTeacher": null
-          },
-          "sections": [
-            {
-              "id": "ENGR392-GRAHAM",
-              "section": "GRAHAM",
-              "teacher": "Peter Graham",
-              "rmp": 4.1,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "note": "Graham is a confirmed ENGR 392 teacher (Concordia faculty page: Winter 2021\u2013Winter 2023; CV 2022\u20132025); section letter and day/time not verified \u2014 check when the timetable publishes."
-            },
-            {
-              "id": "ENGR392-HORNER",
-              "section": "HORNER",
-              "teacher": "Herve Robert Horner",
-              "rmp": 5.0,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "note": "Horner is a confirmed ENGR 392 teacher (outline Winter 2024, Section RR); section letter and day/time not verified \u2014 check when the timetable publishes."
-            },
-            {
-              "id": "ENGR392-ARAMAKI",
-              "section": "ARAMAKI",
-              "teacher": "Michiko Aramaki",
-              "rmp": 2.5,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "note": "Aramaki is a confirmed ENGR 392 teacher (outline Fall 2021); section letter and day/time not verified \u2014 check when the timetable publishes."
-            },
-            {
-              "id": "ENGR392-C",
-              "section": "C",
-              "teacher": "Not yet known",
-              "rmp": null,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Mon",
-                    "Wed"
-                  ],
-                  "start": "16:15",
-                  "end": "17:30"
-                }
-              ],
-              "estimated": true,
-              "note": "Estimated slot \u2014 teacher not published yet; verify when the timetable publishes."
-            }
-          ],
-          "coreq": null,
-          "note": "Past ENGR 392 teachers include Pamela Tudge (Fall 2025) and Govind Gopakumar (developed the course, taught 2010-2011)."
-        },
-        {
           "code": "MANA 300",
           "title": "Entrepreneurship: Launching Your Business",
           "credits": 3,
@@ -5494,9 +5388,9 @@
       "recommended": [
         "INDU 490",
         "INDU 342",
-        "INDU 441",
         "MIAE 383",
-        "ENGR 392"
+        "INDU 480",
+        "INDU 466"
       ],
       "courses": [
         {
@@ -5645,66 +5539,6 @@
               ],
               "estimated": true,
               "note": "Only teacher for this course \u2014 Azami's RMP page carries INDU 424 ratings; section times are estimated \u2014 verify when the timetable publishes."
-            }
-          ],
-          "coreq": null
-        },
-        {
-          "code": "INDU 441",
-          "title": "Introduction to Six Sigma",
-          "credits": 3,
-          "type": "elective",
-          "prereq": "INDU 372",
-          "difficulty": {
-            "level": "medium",
-            "score": 3,
-            "hoursPerWeek": null,
-            "why": "Six Sigma: statistics + a Six Sigma project; preps for the ASQ Yellow Belt exam",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
-          },
-          "sections": [
-            {
-              "id": "INDU441-A",
-              "section": "A",
-              "teacher": "Masoumeh Kazemi Zanjani",
-              "rmp": 2.3,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Mon",
-                    "Wed"
-                  ],
-                  "start": "14:45",
-                  "end": "16:00"
-                }
-              ],
-              "estimated": true,
-              "note": "Only teacher for this course \u2014 Kazemi Zanjani's teaching page lists INDU 441 Introduction to Six Sigma (Winter); Winter 2024 outline confirms; section times are estimated \u2014 verify when the timetable publishes."
-            },
-            {
-              "id": "INDU441-B",
-              "section": "B",
-              "teacher": "Masoumeh Kazemi Zanjani",
-              "rmp": 2.3,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Tue",
-                    "Thu"
-                  ],
-                  "start": "14:45",
-                  "end": "16:00"
-                }
-              ],
-              "estimated": true,
-              "note": "Only teacher for this course \u2014 Kazemi Zanjani's teaching page lists INDU 441; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
           "coreq": null
@@ -5927,77 +5761,6 @@
             }
           ],
           "coreq": null
-        },
-        {
-          "code": "ENGR 392",
-          "title": "Impact of Technology on Society",
-          "credits": 3,
-          "type": "core",
-          "prereq": "ENCS 282 + ENGR 201 + ENGR 202",
-          "difficulty": {
-            "level": "easy",
-            "score": 2,
-            "hoursPerWeek": null,
-            "why": "Mostly in-class discussion/group activities, a final project/presentation, easy midterm and final quiz. Students say it can be an A+ with modest effort.",
-            "source": "reddit",
-            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1pg7bu6/",
-            "bestTeacher": null,
-            "worstTeacher": null
-          },
-          "sections": [
-            {
-              "id": "ENGR392-GRAHAM",
-              "section": "GRAHAM",
-              "teacher": "Peter Graham",
-              "rmp": 4.1,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "note": "Graham is a confirmed ENGR 392 teacher (Concordia faculty page: Winter 2021\u2013Winter 2023; CV 2022\u20132025); section letter and day/time not verified \u2014 check when the timetable publishes."
-            },
-            {
-              "id": "ENGR392-HORNER",
-              "section": "HORNER",
-              "teacher": "Herve Robert Horner",
-              "rmp": 5.0,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "note": "Horner is a confirmed ENGR 392 teacher (outline Winter 2024, Section RR); section letter and day/time not verified \u2014 check when the timetable publishes."
-            },
-            {
-              "id": "ENGR392-ARAMAKI",
-              "section": "ARAMAKI",
-              "teacher": "Michiko Aramaki",
-              "rmp": 2.5,
-              "online": false,
-              "meetings": [],
-              "estimated": true,
-              "note": "Aramaki is a confirmed ENGR 392 teacher (outline Fall 2021); section letter and day/time not verified \u2014 check when the timetable publishes."
-            },
-            {
-              "id": "ENGR392-C",
-              "section": "C",
-              "teacher": "Not yet known",
-              "rmp": null,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Mon",
-                    "Wed"
-                  ],
-                  "start": "16:15",
-                  "end": "17:30"
-                }
-              ],
-              "estimated": true,
-              "note": "Estimated slot \u2014 teacher not published yet; verify when the timetable publishes."
-            }
-          ],
-          "coreq": null,
-          "note": "Past ENGR 392 teachers include Pamela Tudge (Fall 2025) and Govind Gopakumar (developed the course, taught 2010-2011)."
         },
         {
           "code": "MANA 300",
@@ -6225,11 +5988,92 @@
       "year": 5,
       "overflow": true,
       "recommended": [
+        "INDU 321",
         "INDU 410",
         "INDU 475",
-        "INDU 321"
+        "MANA 300"
       ],
       "courses": [
+        {
+          "code": "INDU 321",
+          "title": "Lean Manufacturing",
+          "credits": 3,
+          "type": "core",
+          "prereq": "INDU 320",
+          "difficulty": {
+            "level": "medium",
+            "score": 3,
+            "hoursPerWeek": null,
+            "why": "Lean manufacturing: concepts + cases",
+            "source": "first-pass estimate",
+            "sourceUrl": null,
+            "bestTeacher": null,
+            "worstTeacher": null
+          },
+          "sections": [
+            {
+              "id": "INDU321-A",
+              "section": "A",
+              "teacher": "Kudret Demirli",
+              "rmp": 2.2,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Mon",
+                    "Wed"
+                  ],
+                  "start": "10:15",
+                  "end": "11:30"
+                }
+              ],
+              "estimated": true,
+              "note": "Demirli's faculty page lists INDU 321 Lean Manufacturing; section times are estimated \u2014 verify when the timetable publishes."
+            },
+            {
+              "id": "INDU321-B",
+              "section": "B",
+              "teacher": "Kudret Demirli",
+              "rmp": 2.2,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Tue",
+                    "Thu"
+                  ],
+                  "start": "10:15",
+                  "end": "11:30"
+                }
+              ],
+              "estimated": true,
+              "note": "Demirli's faculty page lists INDU 321; section times are estimated \u2014 verify when the timetable publishes."
+            },
+            {
+              "id": "INDU321-AKGUNDUZ",
+              "section": "AKGUNDUZ",
+              "teacher": "Ali Akgunduz",
+              "rmp": 2.9,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Tue",
+                    "Thu"
+                  ],
+                  "start": "08:45",
+                  "end": "10:00"
+                }
+              ],
+              "estimated": true,
+              "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list cites Tue/Thu 8:45-10:00 AM); section letter and future times are estimated \u2014 verify when the timetable publishes."
+            }
+          ],
+          "coreq": null
+        },
         {
           "code": "INDU 410",
           "title": "Safety Engineering",
@@ -6325,86 +6169,6 @@
               ],
               "estimated": true,
               "note": "Evening section per the AITS Fall 2021-22 and Fall 2022-23 pattern (Tue 5:45-8:15 PM). No named instructor found publicly; the listed coordinator, Akif Asil Bulgak, is retired \u2014 verify when the timetable publishes."
-            }
-          ],
-          "coreq": null
-        },
-        {
-          "code": "INDU 321",
-          "title": "Lean Manufacturing",
-          "credits": 3,
-          "type": "core",
-          "prereq": "INDU 320",
-          "difficulty": {
-            "level": "medium",
-            "score": 3,
-            "hoursPerWeek": null,
-            "why": "Lean manufacturing: concepts + cases",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
-          },
-          "sections": [
-            {
-              "id": "INDU321-A",
-              "section": "A",
-              "teacher": "Kudret Demirli",
-              "rmp": 2.2,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Mon",
-                    "Wed"
-                  ],
-                  "start": "10:15",
-                  "end": "11:30"
-                }
-              ],
-              "estimated": true,
-              "note": "Demirli's faculty page lists INDU 321 Lean Manufacturing; section times are estimated \u2014 verify when the timetable publishes."
-            },
-            {
-              "id": "INDU321-B",
-              "section": "B",
-              "teacher": "Kudret Demirli",
-              "rmp": 2.2,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Tue",
-                    "Thu"
-                  ],
-                  "start": "10:15",
-                  "end": "11:30"
-                }
-              ],
-              "estimated": true,
-              "note": "Demirli's faculty page lists INDU 321; section times are estimated \u2014 verify when the timetable publishes."
-            },
-            {
-              "id": "INDU321-AKGUNDUZ",
-              "section": "AKGUNDUZ",
-              "teacher": "Ali Akgunduz",
-              "rmp": 2.9,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Tue",
-                    "Thu"
-                  ],
-                  "start": "08:45",
-                  "end": "10:00"
-                }
-              ],
-              "estimated": true,
-              "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list cites Tue/Thu 8:45-10:00 AM); section letter and future times are estimated \u2014 verify when the timetable publishes."
             }
           ],
           "coreq": null
@@ -6635,9 +6399,9 @@
       "year": 5,
       "overflow": true,
       "recommended": [
-        "INDU 480",
-        "INDU 466",
-        "INDU 431"
+        "INDU 424",
+        "INDU 431",
+        "BSTA 478"
       ],
       "courses": [
         {
@@ -6701,126 +6465,6 @@
           "coreq": null
         },
         {
-          "code": "INDU 466",
-          "title": "Decision Models in Service Sector",
-          "credits": 3,
-          "type": "elective",
-          "prereq": "ENGR 371 + INDU 320",
-          "difficulty": {
-            "level": "medium",
-            "score": 3,
-            "hoursPerWeek": null,
-            "why": "Decision models; problem sets",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
-          },
-          "sections": [
-            {
-              "id": "INDU466-A",
-              "section": "A",
-              "teacher": "Onur Kuzgunkaya",
-              "rmp": 2.7,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Mon",
-                    "Wed"
-                  ],
-                  "start": "14:45",
-                  "end": "16:00"
-                }
-              ],
-              "estimated": true,
-              "note": "Kuzgunkaya's Concordia teaching list includes INDU 466 / INDU 6151 Decision Models in Service Sector; section assignment estimated \u2014 verify when the timetable publishes."
-            },
-            {
-              "id": "INDU466-B",
-              "section": "B",
-              "teacher": "Makbule Kandakoglu",
-              "rmp": 4.0,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Tue",
-                    "Thu"
-                  ],
-                  "start": "14:45",
-                  "end": "16:00"
-                }
-              ],
-              "estimated": true,
-              "note": "Kandakoglu taught INDU 466 in Winter 2023 (course slides); section assignment estimated \u2014 verify when the timetable publishes."
-            }
-          ],
-          "coreq": null
-        },
-        {
-          "code": "INDU 480",
-          "title": "Cases in Industrial Engineering",
-          "credits": 3,
-          "type": "elective",
-          "prereq": "INDU 311 + INDU 324",
-          "difficulty": {
-            "level": "medium",
-            "score": 3,
-            "hoursPerWeek": null,
-            "why": "Case-method course \u2014 the closest thing to a case-competition class in the IE program; case discussions + reports",
-            "source": "first-pass estimate",
-            "sourceUrl": null,
-            "bestTeacher": null,
-            "worstTeacher": null
-          },
-          "sections": [
-            {
-              "id": "INDU480-A",
-              "section": "A",
-              "teacher": "Daria Terekhov",
-              "rmp": 3.8,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Mon",
-                    "Wed"
-                  ],
-                  "start": "14:45",
-                  "end": "16:00"
-                }
-              ],
-              "estimated": true,
-              "note": "Only teacher for this course \u2014 Terekhov developed INDU 480 and regularly teaches it; her Concordia page notes she is currently on leave \u2014 verify she is teaching it when the timetable publishes. Section times are estimated."
-            },
-            {
-              "id": "INDU480-B",
-              "section": "B",
-              "teacher": "Daria Terekhov",
-              "rmp": 3.8,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Tue",
-                    "Thu"
-                  ],
-                  "start": "14:45",
-                  "end": "16:00"
-                }
-              ],
-              "estimated": true,
-              "note": "Only teacher for this course \u2014 Terekhov developed INDU 480 and regularly teaches it; her Concordia page notes she is currently on leave \u2014 verify she is teaching it when the timetable publishes. Section times are estimated."
-            }
-          ],
-          "coreq": null
-        },
-        {
           "code": "INDU 431",
           "title": "Quantitative Methods in Health-care Systems",
           "credits": 3,
@@ -6855,65 +6499,6 @@
               ],
               "estimated": true,
               "note": "Doulabi is the Winter 2027 pattern teacher (Wed 2:45-5:30 PM) and the only teacher found publicly, but no public page, outline, or schedule names him as the INDU 431 instructor \u2014 plausible, not directly confirmed. RMP 2.7 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
-            }
-          ],
-          "coreq": null
-        },
-        {
-          "code": "MANA 300",
-          "title": "Entrepreneurship: Launching Your Business",
-          "credits": 3,
-          "type": "elective",
-          "prereq": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
-          "difficulty": {
-            "level": "easy",
-            "score": 1,
-            "hoursPerWeek": null,
-            "why": "Students call it 'chill' \u2014 chill midterm and final, project-based with team work (feasibility study + business plan). One 2026 commenter said fun but not low effort.",
-            "source": "reddit",
-            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/gge14z/",
-            "bestTeacher": "Douglas Pratt",
-            "worstTeacher": null
-          },
-          "sections": [
-            {
-              "id": "MANA300-A",
-              "section": "A",
-              "teacher": "Alexander Nejinski",
-              "rmp": 4.1,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Thu"
-                  ],
-                  "start": "17:45",
-                  "end": "20:15"
-                }
-              ],
-              "estimated": true,
-              "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
-            },
-            {
-              "id": "MANA300-B",
-              "section": "B",
-              "teacher": "Not yet known",
-              "rmp": null,
-              "online": false,
-              "meetings": [
-                {
-                  "kind": "LEC",
-                  "days": [
-                    "Mon",
-                    "Wed"
-                  ],
-                  "start": "16:15",
-                  "end": "17:30"
-                }
-              ],
-              "estimated": true,
-              "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
             }
           ],
           "coreq": null
