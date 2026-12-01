@@ -79,6 +79,11 @@ columns are recorded here for reference only.
   is confirmed.
 - **MIAE 311 asterisk:** the table marks MIAE 311 with a single * but the only
   footnote printed is the ** one for MIAE 312. The * is unexplained.
+- **BSTA 478 → BANA 478:** the current calendar (§71.40.2, checked Dec 1,
+  2026) lists BANA 478 Data Mining for Business Analytics in the IE "Other
+  elective" list; BSTA 478 no longer has a calendar entry. The site uses
+  BANA 478. The same calendar page sets IE electives at 12 credits minimum
+  and lists ENGR 412 at 3.00 cr (this table says 1.00 — still flagged).
 - **Course titles:** the table's titles are used verbatim here; they differ in
   places from short names used elsewhere (e.g. ENGR 301 "Engineering Management
   Principles and Economics", INDU 431 "Quantitative Methods in Health-care

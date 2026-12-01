@@ -230,7 +230,7 @@ Confidence key:
 - **Raafat Saade** — Professor, Supply Chain & Business Technology Management. eConcordia outline, Summer 2019. (past)
 - Note: these are the online EC section instructors; in-person sections may have other teachers.
 
-## BSTA 478 — Data Mining Techniques (CODE CORRECTION: the real code is BSTA 478, not BTA/BTM 478)
+## BANA 478 — Data Mining for Business Analytics (formerly BSTA 478 Data Mining Techniques; the current calendar lists BANA 478 in the IE electives and BSTA 478 has no entry)
 - Per the official 2026-27 IE sequence: "BSTA 478 Data Mining Techniques, 3.00, Permission from JMSB", offered Summer/Fall/Winter. Part of JMSB's Minor in Data Intelligence (BSTA 445, 450, 477, 478).
 - **Krzysztof Dzieciolowski** — Part-time Faculty, Supply Chain & Business Technology Management. His Concordia faculty page lists "Data Mining Techniques – BSTA 478/678" under Teaching activities. Confirmed.
 
@@ -253,6 +253,6 @@ Confidence key:
 ## Gaps and corrections summary
 - **Teachers not found publicly:** ENGR 245 (no instructor named anywhere public); MIAE 312 (lab, no named instructor); INDU 475 (named instructor only; coordinator Bulgak is retired); PHYS 205 in-person Winter 2027 section 02.
 - **No fixed teacher by design:** ENGR 411, ENGR 412, INDU 490 (supervised individual/group projects — any faculty member supervises).
-- **Codes that do not exist in the 2026-27 IE sequence:** INDU 445, INDU 476 (verify before planning around them). BTA/BTM 478 is really **BSTA 478**.
+- **Codes that do not exist in the 2026-27 IE sequence:** INDU 445, INDU 476 (verify before planning around them). BTA/BTM 478 is really **BANA 478** (formerly BSTA 478).
 - **Corrections to earlier (signed-in) leads:** ENGR 251 "Nguyen" is not verified — almost certainly a confusion with Hoi Dick **Ng**; ENGR 301 "Dziedzic" is not verified (Rebecca Dziedzic exists in BCEE, no ENGR 301 link); ENGR 245 / Ganesan is not confirmed publicly; Haghighatmamaghani teaches **ENGR 202**, not ENGR 213/233; Akgunduz is not verified for ENGR 213; INDU 431 / Doulabi, ACCO 220 / Jiang, and MANA 300 / Nejinski are plausible but NOT directly confirmed by any public source; MIAE 383 / Yaakoubi is the course designer, presumed (not proven) instructor of record.
 - **VSB guest mode hides instructor names** — it cannot be used as a public source for teachers. Everything above comes from faculty pages, published outlines, CVs, and RMP.

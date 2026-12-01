@@ -603,7 +603,7 @@ window.PLAN_TEACHERS = {
     },
     {
       "courses": [
-        "BSTA 478"
+        "BANA 478"
       ],
       "name": "Krzysztof Dzieciolowski",
       "photo": "images/dzieciolowski-k.jpg",

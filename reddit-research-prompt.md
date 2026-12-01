@@ -167,7 +167,7 @@ Teachers I already know about (use these as starting points and verify each one,
 - INDU 490: no single teacher — supervised capstone (supervisor varies by team)
 - ACCO 220: Jonathan Schacter (confirmed); Yijing Jiang (teaches the Winter 2027 section per the live class schedule, but no public source confirms her for this course)
 - PHYS 205: Georges Abi-Nader (online section, confirmed); in-person section teacher not found publicly
-- BSTA 478: Krzysztof Dzieciolowski (confirmed) — the code is BSTA 478, not BTM 478
+- BANA 478 (formerly BSTA 478): Krzysztof Dzieciolowski (confirmed) — not BTM 478
 - BTM 480: Celso Sawaia, Raul Valverde, Anton Kornetskiy (confirmed)
 - MANA 300: Alexander Nejinski (teaches the Winter 2027 section per the live class schedule, but no public source confirms him for this course)
 - BTM 200: Raul Valverde, Joe Abou Jaoude (confirmed, eConcordia); Raafat Saade (past)

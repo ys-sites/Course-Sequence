@@ -22,8 +22,12 @@ corrections log.
   all term cells n/a). They are in the site as "not offered" entries with
   no sections — check before planning.
 - **Dropped (do not re-add):** INDU 445 and INDU 476 do not exist in the
-  2026-27 sequence. BANA 478 is not in the table; its prereq (BANA 450)
-  is never satisfied on this path — take BSTA 478 instead.
+  2026-27 sequence.
+- **BANA 478 replaces BSTA 478** (current calendar §71.40.2, checked
+  Dec 1, 2026). BSTA 478 no longer has a calendar entry; BANA 478 "Data
+  Mining for Business Analytics" excludes students with BSTA 478 credit.
+  Its JMSB prereq is "BANA 450 or equivalent" and IE students need JMSB
+  permission — confirm with Sabrina that ENGR 371 counts as equivalent.
 - **INDU 321 is Fall-only** per the table. An earlier read of the sequence
   PDF placed it in Winter — that was a misread. It moved to Fall 2030
   (recommended).
@@ -44,8 +48,9 @@ corrections log.
 | Winter 2031 (overflow) | INDU 480, INDU 466, INDU 431 | 9 |
 
 **The degree does NOT finish in Winter 2030 on this path.** The
-technical-electives rule (minimum 11 cr of electives, including at least
-3 cr of INDU electives, at most one `*`-marked JMSB course) leaves only
+IE electives rule (calendar §71.40.2: minimum 12 cr of electives,
+including at least 3 INDU elective courses, at most one course from the
+Other IE Elective list — BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) leaves only
 3 elective credits (INDU 441) done by Winter 2030; the rest spills to the
 overflow terms unless a term is overloaded or a summer elective is added.
 The overflow terms are 9 cr each — under the 12-credit bursary floor —
@@ -62,7 +67,7 @@ the path, not a data error; flag it if the plan changes.
   co-requisite. No single teacher — students work under individual faculty
   supervisors (Kaushal chairs the Capstone Design Committee).
 - **ENGR 412 credit conflict:** the official 2026-27 table says 1.00 cr;
-  the calendar (per `teacher-list.md`) says 3 cr. The site uses 1 cr and
+  the current calendar (§71.40.2, checked Dec 1, 2026) says 3.00 cr. The site uses 1 cr and
   flags the conflict on the course. Confirm with Sabrina before counting it.
 - **ENCS 282 needs the Engineering Writing Test passed**, or ENCS 272
   with C- or higher. If he has not passed the EWT, take ENCS 272 first and
@@ -87,9 +92,9 @@ the path, not a data error; flag it if the plan changes.
   Winter). Needs 60 credits + ADMI 201/202 or MANA 201 or instructor
   permission, and its Thu 5:45–8:15 PM section clashes with mosque.
   Teacher: Alexander Nejinski (per the live Winter 2027 schedule).
-- **Data mining:** BSTA 478 (not BTM 478). Needs JMSB permission.
-  Teacher: Krzysztof Dzieciolowski. Counts as a `*`-marked (JMSB)
-  elective — at most one in the degree.
+- **Data mining:** BANA 478 (formerly BSTA 478). Needs JMSB permission.
+  Teacher: Krzysztof Dzieciolowski. Counts as an Other IE Elective — at
+  most one course from that list in the degree.
 
 ## Corrections that supersede earlier notes (do not reintroduce)
 

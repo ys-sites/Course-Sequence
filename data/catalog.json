@@ -35,8 +35,8 @@
         "scheduleNote": "Enrolled (Winter 2027): Wed 5:45\u20138:15 PM, MB 3.210 \u00b7 Yijing Jiang"
       },
       {
-        "code": "BSTA 478",
-        "title": "Data Mining Techniques",
+        "code": "BANA 478",
+        "title": "Data Mining for Business Analytics",
         "credits": 3,
         "difficulty": {
           "level": "medium",
@@ -63,9 +63,8 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "Permission from JMSB",
-        "minDepth": 4,
-        "placementNote": "No prerequisite courses, but needs JMSB permission. It is a 400-level elective, so the tree shows it with the other electives."
+        "prereqText": "Permission from JMSB (JMSB calendar: BANA 450 or equivalent)",
+        "gateNote": "No prerequisite courses for IE students \u2014 needs JMSB permission (official IE table). Other IE Elective: at most one from that list."
       },
       {
         "code": "CHEM 205",
@@ -456,8 +455,7 @@
         "prior": false,
         "status": null,
         "prereqText": "ENCS 282 + department permission",
-        "minDepth": 4,
-        "placementNote": "Needs department permission on top of ENCS 282, so the tree shows it with the electives."
+        "gateNote": "Needs ENCS 282 + department permission. Other IE Elective: at most one from that list."
       },
       {
         "code": "ENGR 412",
@@ -487,8 +485,7 @@
         "prior": false,
         "status": null,
         "prereqText": "ENCS 282 + 75 program credits + CGPA 3.00 + department permission",
-        "minDepth": 4,
-        "placementNote": "Needs 75 program credits, a 3.00 CGPA and department permission, so the tree shows it with the final-year electives."
+        "gateNote": "Needs ENCS 282, 75 program credits, a 3.00 CGPA and department permission. Other IE Elective: at most one from that list."
       },
       {
         "code": "INDU 211",
@@ -1117,8 +1114,7 @@
         "prior": false,
         "status": "not offered",
         "prereqText": "Permission of the Department is required.",
-        "minDepth": 4,
-        "placementNote": "No prerequisite courses, but needs Department Chair permission. It is a 400-level topics elective, so the tree shows it with the other INDU electives."
+        "gateNote": "No prerequisite courses \u2014 needs Department Chair permission (calendar). Not offered in any 2026-27 term."
       },
       {
         "code": "MANA 300",
@@ -1147,9 +1143,8 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
-        "minDepth": 3,
-        "placementNote": "No prerequisite courses, but needs 60 credits (third year), so the tree shows it with the third-year courses."
+        "prereqText": "Permission of the Department is required. (official 2026-27 IE table)",
+        "gateNote": "No prerequisite courses for IE students \u2014 needs department permission (official IE table). Other IE Elective: at most one from that list."
       },
       {
         "code": "MATH 203",
@@ -1732,9 +1727,9 @@
       "detail": "INDU 490 (6 cr) is a full-year course: enrol in Fall 2029, final report and presentation at the end of Winter 2030."
     },
     {
-      "label": "Technical electives: 11 credits minimum",
+      "label": "IE electives: 12 credits minimum",
       "when": "By graduation",
-      "detail": "IE needs at least 11 technical-elective credits including at least 3 INDU courses, and at most one *-marked JMSB course (confirm the exact number on the advisement report)."
+      "detail": "IE needs at least 12 elective credits including at least 3 INDU elective courses, and at most one course from the Other IE Elective list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) \u2014 calendar section 71.40.2."
     }
   ],
   "semesters": [
@@ -2605,11 +2600,11 @@
           "coreq": null
         },
         {
-          "code": "BSTA 478",
-          "title": "Data Mining Techniques",
+          "code": "BANA 478",
+          "title": "Data Mining for Business Analytics",
           "credits": 3,
           "type": "elective",
-          "prereq": "Permission from JMSB",
+          "prereq": "Permission from JMSB (JMSB calendar: BANA 450 or equivalent)",
           "difficulty": {
             "level": "medium",
             "score": 3,
@@ -2622,7 +2617,7 @@
           },
           "sections": [
             {
-              "id": "BSTA478-A",
+              "id": "BANA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
               "rmp": 2.0,
@@ -2639,7 +2634,7 @@
                 }
               ],
               "estimated": true,
-              "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
+              "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
           "coreq": null
@@ -3237,11 +3232,11 @@
           "coreq": null
         },
         {
-          "code": "BSTA 478",
-          "title": "Data Mining Techniques",
+          "code": "BANA 478",
+          "title": "Data Mining for Business Analytics",
           "credits": 3,
           "type": "elective",
-          "prereq": "Permission from JMSB",
+          "prereq": "Permission from JMSB (JMSB calendar: BANA 450 or equivalent)",
           "difficulty": {
             "level": "medium",
             "score": 3,
@@ -3254,7 +3249,7 @@
           },
           "sections": [
             {
-              "id": "BSTA478-A",
+              "id": "BANA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
               "rmp": 2.0,
@@ -3271,7 +3266,7 @@
                 }
               ],
               "estimated": true,
-              "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
+              "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
           "coreq": null
@@ -4030,7 +4025,7 @@
           "title": "Entrepreneurship: Launching Your Business",
           "credits": 3,
           "type": "elective",
-          "prereq": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
+          "prereq": "Permission of the Department is required. (official 2026-27 IE table)",
           "difficulty": {
             "level": "easy",
             "score": 1,
@@ -4059,7 +4054,7 @@
                 }
               ],
               "estimated": true,
-              "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
+              "note": "Evening section per the Winter 2027 pattern. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             },
             {
               "id": "MANA300-B",
@@ -4079,17 +4074,17 @@
                 }
               ],
               "estimated": true,
-              "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
+              "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
           "coreq": null
         },
         {
-          "code": "BSTA 478",
-          "title": "Data Mining Techniques",
+          "code": "BANA 478",
+          "title": "Data Mining for Business Analytics",
           "credits": 3,
           "type": "elective",
-          "prereq": "Permission from JMSB",
+          "prereq": "Permission from JMSB (JMSB calendar: BANA 450 or equivalent)",
           "difficulty": {
             "level": "medium",
             "score": 3,
@@ -4102,7 +4097,7 @@
           },
           "sections": [
             {
-              "id": "BSTA478-A",
+              "id": "BANA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
               "rmp": 2.0,
@@ -4119,7 +4114,7 @@
                 }
               ],
               "estimated": true,
-              "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
+              "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
           "coreq": null
@@ -4763,7 +4758,7 @@
           "title": "Entrepreneurship: Launching Your Business",
           "credits": 3,
           "type": "elective",
-          "prereq": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
+          "prereq": "Permission of the Department is required. (official 2026-27 IE table)",
           "difficulty": {
             "level": "easy",
             "score": 1,
@@ -4792,7 +4787,7 @@
                 }
               ],
               "estimated": true,
-              "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
+              "note": "Evening section per the Winter 2027 pattern. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             },
             {
               "id": "MANA300-B",
@@ -4812,17 +4807,17 @@
                 }
               ],
               "estimated": true,
-              "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
+              "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
           "coreq": null
         },
         {
-          "code": "BSTA 478",
-          "title": "Data Mining Techniques",
+          "code": "BANA 478",
+          "title": "Data Mining for Business Analytics",
           "credits": 3,
           "type": "elective",
-          "prereq": "Permission from JMSB",
+          "prereq": "Permission from JMSB (JMSB calendar: BANA 450 or equivalent)",
           "difficulty": {
             "level": "medium",
             "score": 3,
@@ -4835,7 +4830,7 @@
           },
           "sections": [
             {
-              "id": "BSTA478-A",
+              "id": "BANA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
               "rmp": 2.0,
@@ -4852,7 +4847,7 @@
                 }
               ],
               "estimated": true,
-              "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
+              "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
           "coreq": null
@@ -5441,7 +5436,7 @@
           "title": "Entrepreneurship: Launching Your Business",
           "credits": 3,
           "type": "elective",
-          "prereq": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
+          "prereq": "Permission of the Department is required. (official 2026-27 IE table)",
           "difficulty": {
             "level": "easy",
             "score": 1,
@@ -5470,7 +5465,7 @@
                 }
               ],
               "estimated": true,
-              "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
+              "note": "Evening section per the Winter 2027 pattern. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             },
             {
               "id": "MANA300-B",
@@ -5490,17 +5485,17 @@
                 }
               ],
               "estimated": true,
-              "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
+              "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
           "coreq": null
         },
         {
-          "code": "BSTA 478",
-          "title": "Data Mining Techniques",
+          "code": "BANA 478",
+          "title": "Data Mining for Business Analytics",
           "credits": 3,
           "type": "elective",
-          "prereq": "Permission from JMSB",
+          "prereq": "Permission from JMSB (JMSB calendar: BANA 450 or equivalent)",
           "difficulty": {
             "level": "medium",
             "score": 3,
@@ -5513,7 +5508,7 @@
           },
           "sections": [
             {
-              "id": "BSTA478-A",
+              "id": "BANA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
               "rmp": 2.0,
@@ -5530,7 +5525,7 @@
                 }
               ],
               "estimated": true,
-              "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
+              "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
           "coreq": null
@@ -6123,7 +6118,7 @@
           "title": "Entrepreneurship: Launching Your Business",
           "credits": 3,
           "type": "elective",
-          "prereq": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
+          "prereq": "Permission of the Department is required. (official 2026-27 IE table)",
           "difficulty": {
             "level": "easy",
             "score": 1,
@@ -6152,7 +6147,7 @@
                 }
               ],
               "estimated": true,
-              "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
+              "note": "Evening section per the Winter 2027 pattern. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             },
             {
               "id": "MANA300-B",
@@ -6172,17 +6167,17 @@
                 }
               ],
               "estimated": true,
-              "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
+              "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
           "coreq": null
         },
         {
-          "code": "BSTA 478",
-          "title": "Data Mining Techniques",
+          "code": "BANA 478",
+          "title": "Data Mining for Business Analytics",
           "credits": 3,
           "type": "elective",
-          "prereq": "Permission from JMSB",
+          "prereq": "Permission from JMSB (JMSB calendar: BANA 450 or equivalent)",
           "difficulty": {
             "level": "medium",
             "score": 3,
@@ -6195,7 +6190,7 @@
           },
           "sections": [
             {
-              "id": "BSTA478-A",
+              "id": "BANA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
               "rmp": 2.0,
@@ -6212,7 +6207,7 @@
                 }
               ],
               "estimated": true,
-              "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
+              "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
           "coreq": null
@@ -6347,7 +6342,7 @@
         "INDU 410",
         "INDU 475",
         "MANA 300",
-        "BSTA 478"
+        "BANA 478"
       ],
       "courses": [
         {
@@ -6454,7 +6449,7 @@
           "title": "Entrepreneurship: Launching Your Business",
           "credits": 3,
           "type": "elective",
-          "prereq": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
+          "prereq": "Permission of the Department is required. (official 2026-27 IE table)",
           "difficulty": {
             "level": "easy",
             "score": 1,
@@ -6483,7 +6478,7 @@
                 }
               ],
               "estimated": true,
-              "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
+              "note": "Evening section per the Winter 2027 pattern. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree. RMP 4.1 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             },
             {
               "id": "MANA300-B",
@@ -6503,17 +6498,17 @@
                 }
               ],
               "estimated": true,
-              "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
+              "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
           "coreq": null
         },
         {
-          "code": "BSTA 478",
-          "title": "Data Mining Techniques",
+          "code": "BANA 478",
+          "title": "Data Mining for Business Analytics",
           "credits": 3,
           "type": "elective",
-          "prereq": "Permission from JMSB",
+          "prereq": "Permission from JMSB (JMSB calendar: BANA 450 or equivalent)",
           "difficulty": {
             "level": "medium",
             "score": 3,
@@ -6526,7 +6521,7 @@
           },
           "sections": [
             {
-              "id": "BSTA478-A",
+              "id": "BANA478-A",
               "section": "A",
               "teacher": "Krzysztof Dzieciolowski",
               "rmp": 2.0,
@@ -6543,7 +6538,7 @@
                 }
               ],
               "estimated": true,
-              "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective \u2014 at most one *-marked elective in the degree."
+              "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
           "coreq": null

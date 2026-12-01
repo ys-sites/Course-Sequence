@@ -16,7 +16,7 @@ Concordia Industrial Engineering schedule-builder catalog, Fall 2027 - Winter 20
     (INDU 321 is Fall-only per the official 2026-27 table — the sequence PDF's
     Winter column for it was a misread; moved to Fall 2030 on 2026-11-30.)
     Both: ENGR 202/251/301/311/371/391/392/411/412, ENCS 282, MIAE 211/313/
-      380/383, MANA 300, BSTA 478
+      380/383, MANA 300, BANA 478
   NOTE: build_options.py had INDU 466 as Fall-only and INDU 475 as
   Winter-only - both are backwards per the PDF. INDU 441 is Winter-only
   (+Summer 2), NOT Fall+Winter. INDU 480 is Winter-only.
@@ -24,9 +24,10 @@ Concordia Industrial Engineering schedule-builder catalog, Fall 2027 - Winter 20
 - BTM 480 is a confirmed course (JMSB permission required) — listed once as a non-placeable entry (code null), never as a schedulable course.
 - INDU 490 is a FULL-YEAR course (enrol Fall, final report/presentation
   at end of Winter) - it appears in Fall 2029 AND Winter 2030 recommended.
-- Technical electives: 11 credits minimum incl. >=3 INDU courses, at most
-  one *-marked JMSB course (March 2021 curriculum letter - confirm the
-  exact number on the advisement report). The recommended path carries
+- IE electives: 12 credits minimum incl. >=3 INDU courses, at most one
+  course from the 'Other Industrial Engineering Elective Courses' list
+  (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) — current calendar
+  section 71.40.2, checked 2026-12-01. The recommended path carries
   3 elective credits by Winter 2030 (INDU 441); the rest sit in overflow.
 """
 import json
@@ -87,7 +88,7 @@ SCORES = {
     "INDU 372": 3, "INDU 410": 3, "INDU 412": 3, "INDU 421": 3,
     "INDU 423": 3, "INDU 424": 3, "INDU 431": 3, "INDU 441": 3,
     "INDU 466": 3, "INDU 475": 3, "INDU 480": 3, "INDU 490": 5, "INDU 411": 3, "INDU 498": 3,
-    "PHYS 205": 5, "MANA 300": 3, "BSTA 478": 3,
+    "PHYS 205": 5, "MANA 300": 3, "BANA 478": 3,
 }
 
 
@@ -450,16 +451,16 @@ CAT = {
      SEC("PHYS 205", "02", NYK, None, [M("LEC", ["Mon", "Wed"], "13:15", "14:30")],
          "In person, Loyola campus; waitlist was full 30/30 in Winter 2027. Teacher not found publicly.", estimated=False)]),
  "MANA 300": C("MANA 300", "Entrepreneurship: Launching Your Business", 3, "elective",
-   "60 credits + ADMI 201/202 or MANA 201 or instructor permission", "medium",
+   "Permission of the Department is required. (official 2026-27 IE table)", "medium",
    "Entrepreneurship: business-plan project", [
      SEC("MANA 300", "A", "Alexander Nejinski", 4.1, [M("LEC", ["Thu"], "17:45", "20:15")],
-         "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."),
+         "Evening section per the Winter 2027 pattern. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' — at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."),
      SEC("MANA 300", "B", NYK, None, [M("LEC", ["Mon", "Wed"], "16:15", "17:30")],
-         "Estimated daytime slot — verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree.")]),
- "BSTA 478": C("BSTA 478", "Data Mining Techniques", 3, "elective",
-   "Permission from JMSB", "medium", "Data mining: software + assignments", [
-     SEC("BSTA 478", "A", "Krzysztof Dzieciolowski", None, [M("LEC", ["Tue", "Thu"], "16:15", "17:30")],
-         "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated — verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree.")]),
+         "Estimated daytime slot — verify; the Winter 2027 section was a Thursday evening. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' — at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree.")]),
+ "BANA 478": C("BANA 478", "Data Mining for Business Analytics", 3, "elective",
+   "Permission from JMSB (JMSB calendar: BANA 450 or equivalent)", "medium", "Data mining: software + assignments", [
+     SEC("BANA 478", "A", "Krzysztof Dzieciolowski", None, [M("LEC", ["Tue", "Thu"], "16:15", "17:30")],
+         "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated — verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' — at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree.")]),
  "INDU 411": C("INDU 411", "Computer Integrated Manufacturing", 3.5, "elective",
    "MECH 311 or MIAE 311", "medium", "Computer integrated manufacturing; labs + project", [],
    coreq="MIAE 312", status="not offered",
@@ -491,34 +492,34 @@ SEMESTERS = [
     ("fall-2027", "Fall 2027", 2, False,
      ["MIAE 211", "ENGR 202", "ENGR 251", "ENGR 311", "ENGR 371"],
      ["MIAE 211", "ENGR 202", "ENGR 251", "ENGR 301", "ENGR 311", "ENGR 371",
-      "ENGR 391", "ENCS 282", "BSTA 478"]),
+      "ENGR 391", "ENCS 282", "BANA 478"]),
     ("winter-2028", "Winter 2028", 2, False,
      ["INDU 323", "MIAE 313", "ENGR 301", "ENCS 282", "INDU 372"],
      ["INDU 323", "MIAE 313", "ENGR 301", "ENGR 391", "ENCS 282",
-      "MIAE 383", "INDU 371", "INDU 372", "BSTA 478"]),
+      "MIAE 383", "INDU 371", "INDU 372", "BANA 478"]),
     ("fall-2028", "Fall 2028", 3, False,
      ["MIAE 311", "MIAE 312", "INDU 311", "INDU 320", "INDU 412"],
      ["MIAE 311", "MIAE 312", "MIAE 380", "MIAE 383", "ENGR 391", "ENGR 392",
       "INDU 311", "INDU 320", "INDU 324", "INDU 330", "INDU 412", "INDU 475",
-      "MANA 300", "BSTA 478", "ENGR 411"]),
+      "MANA 300", "BANA 478", "ENGR 411"]),
     ("winter-2029", "Winter 2029", 3, False,
      ["INDU 371", "MIAE 380", "ENGR 391", "ENGR 392", "INDU 441"],
      ["INDU 371", "INDU 321", "MIAE 380", "MIAE 383", "ENGR 391", "ENGR 392",
-      "INDU 424", "INDU 441", "INDU 466", "MANA 300", "BSTA 478",
+      "INDU 424", "INDU 441", "INDU 466", "MANA 300", "BANA 478",
       "ENGR 411", "ENGR 412"]),
     ("fall-2029", "Fall 2029", 4, False,
      ["INDU 324", "INDU 330", "INDU 421", "INDU 423", "INDU 490"],
      ["INDU 324", "INDU 330", "INDU 421", "INDU 423", "INDU 490", "INDU 410",
-      "INDU 475", "MIAE 383", "MANA 300", "BSTA 478",
+      "INDU 475", "MIAE 383", "MANA 300", "BANA 478",
       "ENGR 411", "ENGR 412"]),
     ("winter-2030", "Winter 2030", 4, False,
      ["INDU 490", "INDU 342", "INDU 321", "MIAE 383", "INDU 480"],
      ["INDU 490", "INDU 342", "INDU 321", "INDU 424", "INDU 466", "INDU 480",
-      "INDU 431", "MIAE 383", "MANA 300", "BSTA 478",
+      "INDU 431", "MIAE 383", "MANA 300", "BANA 478",
       "ENGR 411", "ENGR 412"]),
     ("fall-2030", "Fall 2030", 5, True,
-     ["INDU 410", "INDU 475", "MANA 300", "BSTA 478"],
-     ["INDU 410", "INDU 475", "MANA 300", "BSTA 478", "ENGR 411",
+     ["INDU 410", "INDU 475", "MANA 300", "BANA 478"],
+     ["INDU 410", "INDU 475", "MANA 300", "BANA 478", "ENGR 411",
       "ENGR 412"]),
     ("winter-2031", "Winter 2031", 5, True,
      ["INDU 466", "INDU 424", "INDU 431"],
@@ -622,19 +623,18 @@ WINTER_ONLY = {"INDU 321", "INDU 342", "INDU 371", "INDU 372", "INDU 424",
 
 NOT_OFFERED = {"INDU 411", "INDU 498"}  # in the official table but n/a in every 2026-27 term
 
-# Progress-tree column floor (0 = first column) for courses gated by
-# permission or a credit count instead of prerequisite courses. Without a
-# floor they land in the first "no prerequisites" column next to the real
-# foundation courses. Column 3 = third-year IE core (INDU 311/320/324),
-# column 4 = the INDU elective column. Checked against the current
-# Concordia calendar on 2026-12-01 (INDU 498: "Permission of the Department
-# Chair is required." — no prerequisite courses).
-TREE_FLOOR = {
-    "INDU 498": (4, "No prerequisite courses, but needs Department Chair permission. It is a 400-level topics elective, so the tree shows it with the other INDU electives."),
-    "BSTA 478": (4, "No prerequisite courses, but needs JMSB permission. It is a 400-level elective, so the tree shows it with the other electives."),
-    "ENGR 412": (4, "Needs 75 program credits, a 3.00 CGPA and department permission, so the tree shows it with the final-year electives."),
-    "ENGR 411": (4, "Needs department permission on top of ENCS 282, so the tree shows it with the electives."),
-    "MANA 300": (3, "No prerequisite courses, but needs 60 credits (third year), so the tree shows it with the third-year courses."),
+# Requirement notes for courses gated by permission or a credit count
+# instead of prerequisite courses. The progress tree places courses by
+# prerequisite COURSES only (his rule: left = no prerequisite courses), so
+# these stay where their course prereqs put them and show the gate as a
+# note instead. Checked against the current Concordia calendar and the
+# official 2026-27 IE table on 2026-12-01.
+GATE_NOTE = {
+    "INDU 498": "No prerequisite courses — needs Department Chair permission (calendar). Not offered in any 2026-27 term.",
+    "BANA 478": "No prerequisite courses for IE students — needs JMSB permission (official IE table). Other IE Elective: at most one from that list.",
+    "MANA 300": "No prerequisite courses for IE students — needs department permission (official IE table). Other IE Elective: at most one from that list.",
+    "ENGR 411": "Needs ENCS 282 + department permission. Other IE Elective: at most one from that list.",
+    "ENGR 412": "Needs ENCS 282, 75 program credits, a 3.00 CGPA and department permission. Other IE Elective: at most one from that list.",
 }
 
 
@@ -676,10 +676,9 @@ def build_graph(semesters):
                        "prior": True, "status": None,
                        "scheduleNote": WINTER_2027_DETAILS.get(code),
                        "prereqText": ", ".join(sorted(prereqs)) or "None"}
-    for code, (floor, why) in TREE_FLOOR.items():
-        assert code in nodes, f"TREE_FLOOR names {code}, which is not a tree node"
-        nodes[code]["minDepth"] = floor
-        nodes[code]["placementNote"] = why
+    for code, why in GATE_NOTE.items():
+        assert code in nodes, f"GATE_NOTE names {code}, which is not a tree node"
+        nodes[code]["gateNote"] = why
     edges = sorted({(p, code) for code, n in nodes.items()
                     for p in n["prereqs"] if p in nodes})
     return {"nodes": [nodes[k] for k in sorted(nodes)],
@@ -725,8 +724,8 @@ def build():
              "detail": "INDU 490 needs 75 program credits plus ENGR 301, MIAE 380 and INDU 421 (previously or concurrently) — met before Fall 2029 on the recommended path."},
             {"label": "Capstone is a full-year course", "when": "Fall 2029 – Winter 2030",
              "detail": "INDU 490 (6 cr) is a full-year course: enrol in Fall 2029, final report and presentation at the end of Winter 2030."},
-            {"label": "Technical electives: 11 credits minimum", "when": "By graduation",
-             "detail": "IE needs at least 11 technical-elective credits including at least 3 INDU courses, and at most one *-marked JMSB course (confirm the exact number on the advisement report)."},
+            {"label": "IE electives: 12 credits minimum", "when": "By graduation",
+             "detail": "IE needs at least 12 elective credits including at least 3 INDU elective courses, and at most one course from the Other IE Elective list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) — calendar section 71.40.2."},
         ],
         "semesters": semesters}
 

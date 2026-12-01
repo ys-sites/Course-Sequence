@@ -92,9 +92,6 @@
       seen[code] = true;
       var ps = (parents[code] || []).filter(function (p) { return nodes[p]; });
       var v = ps.length ? 1 + Math.max.apply(null, ps.map(function (p) { return d(p, seen); })) : 0;
-      // Permission- / credit-gated courses (INDU 498, MANA 300, ...) have no
-      // prereq courses but are not foundation courses: keep them right.
-      v = Math.max(v, nodes[code].minDepth || 0);
       depth[code] = v;
       return v;
     }
@@ -188,7 +185,7 @@
       d.appendChild(el('span', 'tn-code', code));
       d.appendChild(el('span', 'tn-title', n.title));
       var termsTxt = store.scheduledTermsOf(code, schedules).map(function (t) { return t.label; }).join(', ') || (n.terms || []).slice(0, 2).join(', ');
-      d.appendChild(el('span', 'tn-meta', n.credits + ' cr · ' + termsTxt));
+      d.appendChild(el('span', 'tn-meta', n.credits + ' cr · ' + (n.gateNote ? 'permission · ' : '') + termsTxt));
       d.title = code + ' — ' + n.title + ' · ' + STATES[st].label;
       d.setAttribute('aria-label', d.title);
       d.addEventListener('click', function () { if (didPan) return; select(code, false); });
@@ -385,7 +382,7 @@
 
     host.appendChild(el('p', '', 'Offered: ' + (n.terms || []).join(', ')));
     host.appendChild(el('p', '', 'Prereq: ' + (n.prereqText || 'None')));
-    if (n.placementNote) host.appendChild(el('p', 'muted small', n.placementNote));
+    if (n.gateNote) host.appendChild(el('p', 'muted small', n.gateNote));
 
     var teachers = teacherNamesFor(code).sort(function (a, b) {
       var ra = rmpFor(a), rb = rmpFor(b);
