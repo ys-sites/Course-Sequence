@@ -64,7 +64,22 @@
         "prior": false,
         "status": null,
         "prereqText": "Permission from JMSB (JMSB calendar: BANA 450 or equivalent)",
+        "electiveGroup": "other",
         "gateNote": "No prerequisite courses for IE students \u2014 needs JMSB permission (official IE table). Other IE Elective: at most one from that list."
+      },
+      {
+        "code": "BTM 480",
+        "title": "Project Management",
+        "credits": 3,
+        "difficulty": null,
+        "terms": [],
+        "prereqs": [],
+        "teachers": [],
+        "prior": false,
+        "status": null,
+        "prereqText": "Permission from JMSB (official 2026-27 IE table)",
+        "gateNote": "No prerequisite courses for IE students \u2014 needs JMSB permission. Not placeable in the builder (no published sections). Other IE Elective: at most one from that list.",
+        "electiveGroup": "other"
       },
       {
         "code": "CHEM 205",
@@ -455,6 +470,7 @@
         "prior": false,
         "status": null,
         "prereqText": "ENCS 282 + department permission",
+        "electiveGroup": "other",
         "gateNote": "Needs ENCS 282 + department permission. Other IE Elective: at most one from that list."
       },
       {
@@ -485,6 +501,7 @@
         "prior": false,
         "status": null,
         "prereqText": "ENCS 282 + 75 program credits + CGPA 3.00 + department permission",
+        "electiveGroup": "other",
         "gateNote": "Needs ENCS 282, 75 program credits, a 3.00 CGPA and department permission. Other IE Elective: at most one from that list."
       },
       {
@@ -782,7 +799,8 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "MECH 311 or MIAE 311"
+        "prereqText": "MECH 311 or MIAE 311",
+        "electiveGroup": "indu"
       },
       {
         "code": "INDU 411",
@@ -808,7 +826,8 @@
         "teachers": [],
         "prior": false,
         "status": "not offered",
-        "prereqText": "MECH 311 or MIAE 311"
+        "prereqText": "MECH 311 or MIAE 311",
+        "electiveGroup": "indu"
       },
       {
         "code": "INDU 412",
@@ -921,7 +940,8 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "INDU 320"
+        "prereqText": "INDU 320",
+        "electiveGroup": "indu"
       },
       {
         "code": "INDU 431",
@@ -949,7 +969,8 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "INDU 324 (per Concordia calendar check Nov 29, 2026; the sequence PDF lists no prerequisite \u2014 confirm)"
+        "prereqText": "INDU 324 (per Concordia calendar check Nov 29, 2026; the sequence PDF lists no prerequisite \u2014 confirm)",
+        "electiveGroup": "indu"
       },
       {
         "code": "INDU 441",
@@ -976,7 +997,8 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "INDU 372"
+        "prereqText": "INDU 372",
+        "electiveGroup": "indu"
       },
       {
         "code": "INDU 466",
@@ -1007,7 +1029,8 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "ENGR 371 + INDU 320"
+        "prereqText": "ENGR 371 + INDU 320",
+        "electiveGroup": "indu"
       },
       {
         "code": "INDU 475",
@@ -1034,7 +1057,8 @@
         "teachers": [],
         "prior": false,
         "status": null,
-        "prereqText": "INDU 372"
+        "prereqText": "INDU 372",
+        "electiveGroup": "indu"
       },
       {
         "code": "INDU 480",
@@ -1062,7 +1086,8 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "INDU 311 + INDU 324"
+        "prereqText": "INDU 311 + INDU 324",
+        "electiveGroup": "indu"
       },
       {
         "code": "INDU 490",
@@ -1114,6 +1139,7 @@
         "prior": false,
         "status": "not offered",
         "prereqText": "Permission of the Department is required.",
+        "electiveGroup": "indu",
         "gateNote": "No prerequisite courses \u2014 needs Department Chair permission (calendar). Not offered in any 2026-27 term."
       },
       {
@@ -1144,6 +1170,7 @@
         "prior": false,
         "status": null,
         "prereqText": "Permission of the Department is required. (official 2026-27 IE table)",
+        "electiveGroup": "other",
         "gateNote": "No prerequisite courses for IE students \u2014 needs department permission (official IE table). Other IE Elective: at most one from that list."
       },
       {
@@ -1707,6 +1734,111 @@
       ],
       "waitlisted": [
         "PHYS 205"
+      ]
+    },
+    "credits": {
+      "program": 120,
+      "blocks": [
+        {
+          "id": "eng",
+          "title": "Engineering Core",
+          "credits": 27,
+          "courses": [
+            "ENGR 201",
+            "ENGR 202",
+            "ENGR 213",
+            "ENGR 233",
+            "ENGR 301",
+            "ENGR 371",
+            "ENGR 391",
+            "ENGR 392",
+            "ENCS 282",
+            "ACCO 220"
+          ]
+        },
+        {
+          "id": "ie",
+          "title": "IE Core",
+          "credits": 81,
+          "courses": [
+            "ENGR 245",
+            "ENGR 251",
+            "ENGR 311",
+            "INDU 211",
+            "INDU 311",
+            "INDU 320",
+            "INDU 321",
+            "INDU 323",
+            "INDU 324",
+            "INDU 330",
+            "INDU 342",
+            "INDU 371",
+            "INDU 372",
+            "INDU 412",
+            "INDU 421",
+            "INDU 423",
+            "INDU 490",
+            "MIAE 211",
+            "MIAE 215",
+            "MIAE 221",
+            "MIAE 311",
+            "MIAE 312",
+            "MIAE 313",
+            "MIAE 380",
+            "MIAE 383"
+          ]
+        }
+      ],
+      "admission": [
+        "MATH 203",
+        "MATH 204",
+        "MATH 205",
+        "CHEM 205",
+        "PHYS 204",
+        "PHYS 205"
+      ],
+      "milestones": [
+        {
+          "credits": 75,
+          "label": "75 cr \u2014 capstone (INDU 490) and ENGR 412 open"
+        }
+      ]
+    },
+    "electives": {
+      "minCredits": 12,
+      "groups": [
+        {
+          "id": "indu",
+          "title": "INDU electives",
+          "min": 3,
+          "max": null,
+          "rule": "Take at least 3 from this list.",
+          "courses": [
+            "INDU 410",
+            "INDU 411",
+            "INDU 424",
+            "INDU 431",
+            "INDU 441",
+            "INDU 466",
+            "INDU 475",
+            "INDU 480",
+            "INDU 498"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "Other IE electives",
+          "min": 0,
+          "max": 1,
+          "rule": "Optional \u2014 at most 1 from this list counts.",
+          "courses": [
+            "BANA 478",
+            "BTM 480",
+            "ENGR 411",
+            "ENGR 412",
+            "MANA 300"
+          ]
+        }
       ]
     }
   },

@@ -33,7 +33,17 @@ left-to-right prerequisite tree from the PREREQ table in
 green = completed, orange = pending (currently taking), blue = available
 next semester (prereqs done), grey = not taken yet (prereqs not done).
 Click a node for details, hover highlights its full prerequisite chain,
-drag to pan, scroll to zoom, filter by state. It shares the completed-course
+drag to pan, scroll to zoom, filter by state. Columns go by prerequisite
+COURSES only (left = no prerequisite courses; permission/credit gates show
+as a note). Electives are NOT in the tree: they sit apart in a dashed
+"Electives · choose later" zone on the far right, one column per group
+from `ELECTIVE_GROUPS` in `build_catalog.py` (INDU electives: at least 3;
+Other IE electives: at most 1). Calendar 71.10.4: every required 200-level
+course must be completed before ANY 400-level course (electives included)
+shows as available. A credit tracker above the tree counts program credits
+toward 120 (`CREDIT_BLOCKS`: Engineering Core 27 + IE Core 81 + electives
+12; admission MATH/CHEM/PHYS shown separately, not counted) and updates as
+courses are marked completed / in progress. It shares the completed-course
 state with the builder through localStorage
 (`course-sequence-progress-v1`): marking a course completed on either page
 removes it from future semesters in the builder.
@@ -107,7 +117,7 @@ removes it from future semesters in the builder.
    equivalent jsdom render check) — must be 0 failed. The test asserts the
    builder interactions (place, overlap, alternatives, max 5, persistence,
    sort/filter, suggested plans, completed tracking, barrier band) and the
-   progress-tree states (54 nodes, seed counts, filter, node details), plus
+   progress-tree states (41 required nodes + 14 electives in the zone, seed counts, filter, node details), plus
    the merge-correction checks.
 
 ## Privacy

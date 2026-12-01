@@ -638,6 +638,48 @@ GATE_NOTE = {
 }
 
 
+# Elective groups (current calendar 71.40.2, checked 2026-12-01). The
+# progress page shows these as their own "pick from a list" section, not as
+# boxes in the required-course tree. Rule: 12 elective credits minimum, at
+# least 3 INDU courses, at most 1 course from the Other list.
+ELECTIVE_CREDITS_MIN = 12
+# Degree credit blocks (calendar 71.40.2): 27 Engineering Core (ACCO 220 is
+# the General Education course for IE) + 81 IE Core + 12 electives = 120.
+# MATH 203/204/205, CHEM 205, PHYS 204/205 are admission prerequisites —
+# tracked on the page but NOT counted toward the 120.
+PROGRAM_CREDITS = 120
+CREDIT_BLOCKS = [
+    {"id": "eng", "title": "Engineering Core", "credits": 27,
+     "courses": ["ENGR 201", "ENGR 202", "ENGR 213", "ENGR 233", "ENGR 301",
+                 "ENGR 371", "ENGR 391", "ENGR 392", "ENCS 282", "ACCO 220"]},
+    {"id": "ie", "title": "IE Core", "credits": 81,
+     "courses": ["ENGR 245", "ENGR 251", "ENGR 311", "INDU 211", "INDU 311",
+                 "INDU 320", "INDU 321", "INDU 323", "INDU 324", "INDU 330",
+                 "INDU 342", "INDU 371", "INDU 372", "INDU 412", "INDU 421",
+                 "INDU 423", "INDU 490", "MIAE 211", "MIAE 215", "MIAE 221",
+                 "MIAE 311", "MIAE 312", "MIAE 313", "MIAE 380", "MIAE 383"]},
+]
+ADMISSION_COURSES = ["MATH 203", "MATH 204", "MATH 205", "CHEM 205", "PHYS 204", "PHYS 205"]
+CREDIT_MILESTONES = [
+    {"credits": 75, "label": "75 cr — capstone (INDU 490) and ENGR 412 open"},
+]
+ELECTIVE_GROUPS = [
+    {"id": "indu", "title": "INDU electives", "min": 3, "max": None,
+     "rule": "Take at least 3 from this list.",
+     "courses": ["INDU 410", "INDU 411", "INDU 424", "INDU 431", "INDU 441",
+                 "INDU 466", "INDU 475", "INDU 480", "INDU 498"]},
+    {"id": "other", "title": "Other IE electives", "min": 0, "max": 1,
+     "rule": "Optional — at most 1 from this list counts.",
+     "courses": ["BANA 478", "BTM 480", "ENGR 411", "ENGR 412", "MANA 300"]},
+]
+# BTM 480 has no sections (needs JMSB permission; non-placeable in the
+# builder), but it is a real Other-list choice, so the progress page tracks it.
+BTM_480_NODE = {"code": "BTM 480", "title": "Project Management", "credits": 3,
+                "difficulty": None, "terms": [], "prereqs": [], "teachers": [],
+                "prior": False, "status": None,
+                "prereqText": "Permission from JMSB (official 2026-27 IE table)",
+                "gateNote": "No prerequisite courses for IE students — needs JMSB permission. Not placeable in the builder (no published sections). Other IE Elective: at most one from that list."}
+
 def build_graph(semesters):
     """Prerequisite graph for the progress tree page (progress.html).
 
@@ -676,6 +718,17 @@ def build_graph(semesters):
                        "prior": True, "status": None,
                        "scheduleNote": WINTER_2027_DETAILS.get(code),
                        "prereqText": ", ".join(sorted(prereqs)) or "None"}
+    nodes["BTM 480"] = dict(BTM_480_NODE)
+    for b in CREDIT_BLOCKS:
+        got = sum(nodes[c]["credits"] for c in b["courses"])
+        assert got == b["credits"], f"{b['title']} sums to {got}, calendar says {b['credits']}"
+    every = {c for b in CREDIT_BLOCKS for c in b["courses"]} | set(ADMISSION_COURSES)
+    every |= {c for g in ELECTIVE_GROUPS for c in g["courses"]}
+    assert every == set(nodes), f"credit blocks do not cover every node: {sorted(set(nodes) ^ every)}"
+    for g in ELECTIVE_GROUPS:
+        for code in g["courses"]:
+            assert code in nodes, f"elective {code} is not a tree node"
+            nodes[code]["electiveGroup"] = g["id"]
     for code, why in GATE_NOTE.items():
         assert code in nodes, f"GATE_NOTE names {code}, which is not a tree node"
         nodes[code]["gateNote"] = why
@@ -683,7 +736,12 @@ def build_graph(semesters):
                     for p in n["prereqs"] if p in nodes})
     return {"nodes": [nodes[k] for k in sorted(nodes)],
             "edges": [list(e) for e in edges],
-            "seed": PROGRESS_SEED}
+            "seed": PROGRESS_SEED,
+            "credits": {"program": PROGRAM_CREDITS, "blocks": CREDIT_BLOCKS,
+                        "admission": ADMISSION_COURSES,
+                        "milestones": CREDIT_MILESTONES},
+            "electives": {"minCredits": ELECTIVE_CREDITS_MIN,
+                          "groups": ELECTIVE_GROUPS}}
 
 
 def build():

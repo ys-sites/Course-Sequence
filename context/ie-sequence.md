@@ -23,6 +23,11 @@ corrections log.
   no sections — check before planning.
 - **Dropped (do not re-add):** INDU 445 and INDU 476 do not exist in the
   2026-27 sequence.
+- **200-level before 400-level** (calendar 71.10.4, and rule #1 of the
+  IE 2025-26 curriculum letter): all 200-level courses required for the
+  program must be completed before registering in ANY 400-level course —
+  every INDU elective, BANA 478, BTM 480, ENGR 411/412, and the 400-level
+  core (INDU 412, 421, 423, 490). 200-level prereqs need C- or better.
 - **BANA 478 replaces BSTA 478** (current calendar §71.40.2, checked
   Dec 1, 2026). BSTA 478 no longer has a calendar entry; BANA 478 "Data
   Mining for Business Analytics" excludes students with BSTA 478 credit.

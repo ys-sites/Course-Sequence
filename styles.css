@@ -306,6 +306,34 @@ footer.foot{border-top:1px solid var(--line);margin-top:72px;padding:48px 0 56px
 .tree-viewport{position:absolute;top:0;left:0;transform-origin:0 0}
 #tree-edges{position:absolute;top:0;left:0;overflow:visible}
 #tree-nodes{position:relative}
+.tree-main{min-width:0}
+.electives-line{margin-top:8px}
+.credit-tracker{margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff}
+.cr-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.cr-big{font-size:.95rem}
+.cr-big strong{font-size:1.5rem;margin-right:2px}
+.cr-track{position:relative;height:10px;border-radius:999px;background:#f4f4f5;border:1px solid var(--line);overflow:visible;display:flex}
+.cr-done{height:100%;background:#16a34a;border-radius:999px 0 0 999px}
+.cr-now{height:100%;background:#fb923c}
+.cr-tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:#3f3f46;border-radius:1px}
+.cr-tick.reached{background:#16a34a}
+.cr-milestone{margin:6px 0 0;color:#3f3f46}
+.cr-milestone.reached{color:#166534}
+.cr-blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+.cr-block{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cr-block-top{display:flex;justify-content:space-between;gap:6px;font-size:.84rem}
+.cr-block .cr-track{height:7px}
+.cr-adm{margin:10px 0 0}
+.elective-zone{position:absolute;border:1.5px dashed #a1a1aa;border-radius:14px;background:#fafafa}
+.elective-zone-title{color:#3f3f46;padding-left:14px}
+.eg-label{position:absolute;width:172px}
+.eg-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.8rem}
+.eg-badge{font-size:.7rem;font-weight:600;padding:1px 8px;border-radius:999px;background:#f4f4f5;border:1px solid var(--line);color:#3f3f46}
+.eg-badge.ok{background:#dcfce7;border-color:#86efac;color:#166534}
+.eg-badge.over{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.eg-rule{display:block;font-size:.66rem;color:#52525b;line-height:1.2;margin-top:2px}
+.tree-node.elective-card.picked{border-width:2px}
+.detail-elective-note{margin:6px 0;padding:6px 10px;border-radius:8px;background:#f4f4f5;border:1px solid var(--line);font-size:.84rem}
 .tree-col-label{position:absolute;top:0;width:172px;font-size:.7rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#71717a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tree-edge{fill:none;stroke:#d1d5db;stroke-width:1.5}
 .tree-edge.hl{stroke:var(--text);stroke-width:2}

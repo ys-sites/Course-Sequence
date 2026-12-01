@@ -22,7 +22,7 @@
   <section class="panel" id="progress">
     <h2>Your degree, at a glance</h2>
     <p class="muted" id="progress-summary"></p>
-    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="tree-progress-fill"></div></div>
+    <div class="credit-tracker" id="credit-tracker" aria-live="polite"></div>
     <div class="legend" aria-label="Legend">
       <span><i class="sw st-completed"></i>Completed</span>
       <span><i class="sw st-taking"></i>In progress / enrolled</span>
@@ -51,15 +51,18 @@
       </div>
     </div>
     <div class="tree-layout">
-      <div class="tree-wrap" id="tree-wrap">
-        <div class="tree-viewport" id="tree-viewport">
-          <svg id="tree-edges" aria-hidden="true"></svg>
-          <div id="tree-nodes"></div>
+      <div class="tree-main">
+        <div class="tree-wrap" id="tree-wrap">
+          <div class="tree-viewport" id="tree-viewport">
+            <svg id="tree-edges" aria-hidden="true"></svg>
+            <div id="tree-nodes"></div>
+          </div>
         </div>
+        <p class="muted small electives-line" id="electives-summary"></p>
       </div>
       <aside class="tree-detail" id="tree-detail" aria-live="polite">
         <h3>Course details</h3>
-        <p class="muted">Click any course in the tree to see whether it is completed, in progress, waitlisted, or unlocked next — and update its status in one click. Hover or focus a course to highlight its full prerequisite chain.</p>
+        <p class="muted">Click any course in the tree or in the Electives zone (right side) to see whether it is completed, in progress, waitlisted, or unlocked next — and update its status in one click. Hover or focus a course to highlight its full prerequisite chain.</p>
       </aside>
     </div>
     <p class="muted small" style="margin-top:10px">Drag to pan · scroll to zoom · click a course for details and one-click status updates · hover to highlight its prerequisite chain. Use <strong>Clear all courses</strong> below to start from zero and mark your own sequence.</p>

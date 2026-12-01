@@ -20,7 +20,9 @@
   };
 
   var NODE_W = 172, NODE_H = 56, COL_GAP = 44, ROW_GAP = 12, HEADER_H = 30;
+  var ZONE_GAP = 84, ZONE_PAD = 14, GROUP_H = 46;
   var colCount = 0;
+  var zone = null;  // electives zone box, right of the required-course tree
 
   var nodes = {};
   var children = {};
@@ -37,6 +39,10 @@
   var contentW = 0, contentH = 0;
 
   function $(s) { return document.querySelector(s); }
+  // Electives live in their own "pick from a list" section, not in the tree.
+  function inTree(code) { return !!nodes[code] && !nodes[code].electiveGroup; }
+  function treeCodes() { return Object.keys(nodes).filter(inTree); }
+  var CARD_SEL = '.tree-node';
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -72,13 +78,24 @@
     if (notice) notice.hidden = store.storageAvailable();
   }
 
+  /* Calendar 71.10.4: all 200-level courses required for the program must be
+     completed before registering in ANY 400-level course (electives too). */
+  function courseLevel(code) {
+    var m = /\s(\d)\d\d$/.exec(code);
+    return m ? +m[1] : 0;
+  }
+  function missing200(completed) {
+    return treeCodes().filter(function (c) { return courseLevel(c) === 2 && !completed.has(c); });
+  }
   function deriveStates() {
     var completed = new Set(progress.completed);
+    var left200 = missing200(completed).length;
     Object.keys(nodes).forEach(function (code) {
       var n = nodes[code];
       var explicit = store.statusOf(code, progress, schedules);
       if (explicit) { nodeState[code] = explicit; return; }
       if (n.status === 'not offered') { nodeState[code] = 'locked'; return; }
+      if (courseLevel(code) === 4 && left200) { nodeState[code] = 'locked'; return; }
       var prereqs = (n.prereqs || []).filter(function (p) { return nodes[p]; });
       nodeState[code] = prereqs.every(function (p) { return completed.has(p); }) ? 'available' : 'locked';
     });
@@ -90,16 +107,16 @@
       if (depth[code] !== undefined) return depth[code];
       if (seen[code]) return 0;
       seen[code] = true;
-      var ps = (parents[code] || []).filter(function (p) { return nodes[p]; });
+      var ps = (parents[code] || []).filter(inTree);
       var v = ps.length ? 1 + Math.max.apply(null, ps.map(function (p) { return d(p, seen); })) : 0;
       depth[code] = v;
       return v;
     }
-    Object.keys(nodes).forEach(function (code) { d(code, {}); });
+    treeCodes().forEach(function (code) { d(code, {}); });
   }
   function layout() {
     var cols = {};
-    Object.keys(nodes).forEach(function (code) {
+    treeCodes().forEach(function (code) {
       var c = depth[code];
       (cols[c] = cols[c] || []).push(code);
     });
@@ -136,6 +153,27 @@
     colCount = maxCol + 1;
     contentW = (maxCol + 1) * NODE_W + maxCol * COL_GAP;
     contentH = HEADER_H + maxRows * NODE_H + (maxRows - 1) * ROW_GAP;
+
+    // Electives: apart from the sequence, one column per group, far right.
+    var groups = ((CAT.graph && CAT.graph.electives) || {}).groups || [];
+    if (groups.length) {
+      var zx = contentW + ZONE_GAP;
+      var zh = 0;
+      groups.forEach(function (g, gi) {
+        var gx = zx + ZONE_PAD + gi * (NODE_W + COL_GAP);
+        var row = 0;
+        g.courses.forEach(function (code) {
+          if (!nodes[code]) return;
+          pos[code] = { col: -1, row: row, x: gx, y: HEADER_H + GROUP_H + row * (NODE_H + ROW_GAP) };
+          row++;
+        });
+        zh = Math.max(zh, GROUP_H + row * (NODE_H + ROW_GAP) - ROW_GAP);
+      });
+      var zw = ZONE_PAD * 2 + groups.length * NODE_W + (groups.length - 1) * COL_GAP;
+      zone = { x: zx, y: HEADER_H - 8, w: zw, h: zh + ZONE_PAD + 8, groups: groups };
+      contentW = zx + zw;
+      contentH = Math.max(contentH, zone.y + zone.h);
+    }
   }
   function colLabel(c) {
     if (c === 0) return 'Start here · no prerequisites';
@@ -154,7 +192,7 @@
     svg.innerHTML = '';
     Object.keys(children).forEach(function (from) {
       (children[from] || []).forEach(function (to) {
-        if (!pos[from] || !pos[to]) return;
+        if (!pos[from] || !pos[to] || !inTree(from) || !inTree(to)) return;
         var x1 = pos[from].x + NODE_W, y1 = pos[from].y + NODE_H / 2;
         var x2 = pos[to].x, y2 = pos[to].y + NODE_H / 2;
         var mx = (x1 + x2) / 2;
@@ -172,50 +210,217 @@
       lab.style.left = (c * (NODE_W + COL_GAP)) + 'px';
       host.appendChild(lab);
     }
-    Object.keys(nodes).forEach(function (code) {
-      var n = nodes[code];
-      var p = pos[code];
-      var st = nodeState[code];
-      var d = document.createElement('button');
-      d.type = 'button';
-      d.className = 'tree-node ' + STATES[st].cls + (selected === code ? ' selected' : '');
-      d.style.left = p.x + 'px';
-      d.style.top = p.y + 'px';
-      d.dataset.code = code;
-      d.appendChild(el('span', 'tn-code', code));
-      d.appendChild(el('span', 'tn-title', n.title));
-      var termsTxt = store.scheduledTermsOf(code, schedules).map(function (t) { return t.label; }).join(', ') || (n.terms || []).slice(0, 2).join(', ');
-      d.appendChild(el('span', 'tn-meta', n.credits + ' cr · ' + (n.gateNote ? 'permission · ' : '') + termsTxt));
-      d.title = code + ' — ' + n.title + ' · ' + STATES[st].label;
-      d.setAttribute('aria-label', d.title);
-      d.addEventListener('click', function () { if (didPan) return; select(code, false); });
-      d.addEventListener('mouseenter', function () { highlightChain(code); });
-      d.addEventListener('mouseleave', clearHighlight);
-      d.addEventListener('focus', function () { highlightChain(code); });
-      d.addEventListener('blur', clearHighlight);
-      host.appendChild(d);
-    });
+    treeCodes().forEach(function (code) { host.appendChild(nodeButton(code, false)); });
+    renderElectiveZone(host);
+    renderElectiveSummary();
     applyFilter();
     renderSummary();
   }
+
+  function nodeButton(code, isElective) {
+    var n = nodes[code];
+    var p = pos[code];
+    var st = nodeState[code];
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'tree-node ' + STATES[st].cls + (isElective ? ' elective-card' : '') +
+      (isElective && isPicked(code) ? ' picked' : '') + (selected === code ? ' selected' : '');
+    d.style.left = p.x + 'px';
+    d.style.top = p.y + 'px';
+    d.dataset.code = code;
+    d.appendChild(el('span', 'tn-code', code));
+    d.appendChild(el('span', 'tn-title', n.title));
+    var termsTxt = store.scheduledTermsOf(code, schedules).map(function (t) { return t.label; }).join(', ') || (n.terms || []).slice(0, 2).join(', ');
+    var meta;
+    if (isElective) {
+      var needs = (n.prereqs || []).filter(function (p) { return nodes[p]; });
+      var bits = [n.credits + ' cr'];
+      if (n.status === 'not offered') bits.push('not offered 26-27');
+      else if (needs.length) bits.push('needs ' + needs.join(', '));
+      else if (n.gateNote) bits.push('permission');
+      meta = bits.join(' · ');
+    } else {
+      meta = n.credits + ' cr · ' + termsTxt;
+    }
+    d.appendChild(el('span', 'tn-meta', meta));
+    d.title = code + ' — ' + n.title + ' · ' + STATES[st].label;
+    d.setAttribute('aria-label', d.title);
+    d.addEventListener('click', function () { if (didPan) return; select(code, false); });
+    d.addEventListener('mouseenter', function () { highlightChain(code); });
+    d.addEventListener('mouseleave', clearHighlight);
+    d.addEventListener('focus', function () { highlightChain(code); });
+    d.addEventListener('blur', clearHighlight);
+    return d;
+  }
+
+  /* ---------- electives: separate "pick from a list" zone ---------- */
+  function isPicked(code) {
+    var st = nodeState[code];
+    return st === 'completed' || st === 'taking' || st === 'waitlisted' ||
+      store.scheduledTermsOf(code, schedules).length > 0;
+  }
+  function electiveTally() {
+    var E = (CAT.graph && CAT.graph.electives) || { minCredits: 0, groups: [] };
+    var credits = 0;
+    var groups = E.groups.map(function (g) {
+      var picked = g.courses.filter(function (c) { return nodes[c] && isPicked(c); });
+      var counted = g.max ? picked.slice(0, g.max) : picked;
+      counted.forEach(function (c) { credits += nodes[c].credits || 0; });
+      return { g: g, picked: picked };
+    });
+    return { minCredits: E.minCredits, credits: credits, groups: groups };
+  }
+  function renderElectiveZone(host) {
+    if (!zone) return;
+    var T = electiveTally();
+    var box = el('div', 'elective-zone');
+    box.style.left = zone.x + 'px';
+    box.style.top = zone.y + 'px';
+    box.style.width = zone.w + 'px';
+    box.style.height = zone.h + 'px';
+    host.appendChild(box);
+    var title = el('div', 'tree-col-label elective-zone-title', 'Electives · choose later · ' + T.credits + ' / ' + T.minCredits + ' cr');
+    title.style.left = zone.x + 'px';
+    title.style.width = zone.w + 'px';
+    host.appendChild(title);
+    T.groups.forEach(function (row, gi) {
+      var g = row.g, n = row.picked.length;
+      var lab = el('div', 'eg-label');
+      lab.style.left = (zone.x + ZONE_PAD + gi * (NODE_W + COL_GAP)) + 'px';
+      lab.style.top = (HEADER_H + 2) + 'px';
+      var head = el('div', 'eg-head');
+      head.appendChild(el('strong', '', g.title));
+      var badge, cls;
+      if (g.max) {
+        badge = n + ' / max ' + g.max;
+        cls = n > g.max ? 'over' : (n ? 'ok' : '');
+      } else {
+        badge = Math.min(n, g.min) + ' / ' + g.min;
+        cls = n >= g.min ? 'ok' : '';
+      }
+      head.appendChild(el('span', 'eg-badge ' + cls, badge));
+      lab.appendChild(head);
+      lab.appendChild(el('span', 'eg-rule', (g.max && n > g.max) ? ('Only ' + g.max + ' counts — you picked ' + n) : g.rule));
+      host.appendChild(lab);
+      g.courses.forEach(function (code) {
+        if (!nodes[code] || !pos[code]) return;
+        host.appendChild(nodeButton(code, true));
+      });
+    });
+  }
+  function renderElectiveSummary() {
+    var T = electiveTally();
+    var sum = $('#electives-summary');
+    if (!sum) return;
+    var left = missing200(new Set(progress.completed));
+    sum.textContent = 'Electives (right side of the tree, apart from the sequence): ' + T.credits + ' of ' + T.minCredits +
+      ' cr picked — at least 3 INDU electives, at most 1 from the Other list. 3 INDU electives add up to about 9–9.5 cr, so a 4th elective ' +
+      '(INDU or Other) is needed for ' + T.minCredits + ' cr. 400-level courses unlock only after every required 200-level course is completed' +
+      (left.length ? (' (' + left.length + ' still to finish).') : ' (all done).');
+  }
+
   function renderSummary() {
     var counts = { completed: 0, taking: 0, waitlisted: 0, available: 0, locked: 0 };
     var doneCredits = 0;
-    var allCodes = Object.keys(nodes);
+    var allCodes = treeCodes();
     allCodes.forEach(function (code) {
       counts[nodeState[code]]++;
       if (nodeState[code] === 'completed') doneCredits += nodes[code].credits || 0;
     });
     var s = $('#progress-summary');
     if (s) {
-      s.textContent = counts.completed + ' of ' + allCodes.length + ' courses completed (' + doneCredits + ' cr) · ' +
+      var T = electiveTally();
+      s.textContent = counts.completed + ' of ' + allCodes.length + ' required courses completed (' + doneCredits + ' cr) · ' +
         counts.taking + ' in progress · ' + counts.waitlisted + ' waitlisted · ' +
-        counts.available + ' available next · ' + counts.locked + ' not taken yet.';
+        counts.available + ' available next · ' + counts.locked + ' not taken yet · electives: ' +
+        T.credits + ' of ' + T.minCredits + ' cr picked.';
     }
-    var fill = $('#tree-progress-fill');
-    if (fill && allCodes.length) {
-      fill.style.width = Math.round((counts.completed / allCodes.length) * 100) + '%';
+    renderCredits();
+  }
+
+  /* ---------- credit tracker: 120-credit BEng, updates as courses complete ---------- */
+  function fmt(n) { return (Math.round(n * 10) / 10).toString(); }
+  function creditTally() {
+    var C = (CAT.graph && CAT.graph.credits) || null;
+    if (!C) return null;
+    function sumBy(codes, states) {
+      return codes.reduce(function (s, c) {
+        return s + (nodes[c] && states.indexOf(nodeState[c]) !== -1 ? (nodes[c].credits || 0) : 0);
+      }, 0);
     }
+    var rows = C.blocks.map(function (b) {
+      return { title: b.title, need: b.credits,
+               done: sumBy(b.courses, ['completed']), now: sumBy(b.courses, ['taking']) };
+    });
+    // Electives: only completed/in-progress count, and only 1 from a max-1 list.
+    var E = (CAT.graph.electives) || { minCredits: 0, groups: [] };
+    var eDone = 0, eNow = 0;
+    E.groups.forEach(function (g) {
+      var done = g.courses.filter(function (c) { return nodes[c] && nodeState[c] === 'completed'; });
+      var now = g.courses.filter(function (c) { return nodes[c] && nodeState[c] === 'taking'; });
+      if (g.max) { done = done.slice(0, g.max); now = now.slice(0, Math.max(0, g.max - done.length)); }
+      done.forEach(function (c) { eDone += nodes[c].credits || 0; });
+      now.forEach(function (c) { eNow += nodes[c].credits || 0; });
+    });
+    rows.push({ title: 'Electives', need: E.minCredits, done: eDone, now: eNow });
+    var done = 0, now = 0;
+    rows.forEach(function (r) {
+      var d = Math.min(r.done, r.need);
+      done += d;
+      now += Math.min(r.now, r.need - d);
+    });
+    var adm = C.admission.filter(function (c) { return nodes[c]; });
+    return { program: C.program, rows: rows, done: done, now: now, milestones: C.milestones || [],
+             admNeed: adm.reduce(function (s, c) { return s + nodes[c].credits; }, 0),
+             admDone: sumBy(adm, ['completed']), admList: adm };
+  }
+  function bar(done, now, need, ticks) {
+    var track = el('div', 'cr-track');
+    var a = el('div', 'cr-done'); a.style.width = Math.min(100, done / need * 100) + '%';
+    var b = el('div', 'cr-now'); b.style.width = Math.max(0, Math.min(100 - done / need * 100, now / need * 100)) + '%';
+    track.appendChild(a); track.appendChild(b);
+    (ticks || []).forEach(function (m) {
+      var t = el('div', 'cr-tick' + (done >= m.credits ? ' reached' : ''));
+      t.style.left = (m.credits / need * 100) + '%';
+      t.title = m.label;
+      track.appendChild(t);
+    });
+    return track;
+  }
+  function renderCredits() {
+    var host = $('#credit-tracker');
+    var T = creditTally();
+    if (!host || !T) return;
+    host.innerHTML = '';
+    var head = el('div', 'cr-head');
+    var big = el('div', 'cr-big');
+    big.appendChild(el('strong', '', fmt(T.done)));
+    big.appendChild(document.createTextNode(' / ' + T.program + ' program credits completed'));
+    head.appendChild(big);
+    var side = [];
+    if (T.now) side.push('+' + fmt(T.now) + ' cr in progress');
+    side.push(fmt(Math.max(0, T.program - T.done)) + ' cr to go');
+    head.appendChild(el('span', 'muted small', side.join(' · ')));
+    host.appendChild(head);
+    host.appendChild(bar(T.done, T.now, T.program, T.milestones));
+    T.milestones.forEach(function (m) {
+      host.appendChild(el('p', 'cr-milestone small' + (T.done >= m.credits ? ' reached' : ''),
+        (T.done >= m.credits ? '✓ ' : '▸ ') + m.label + (T.done >= m.credits ? '' : ' — ' + fmt(m.credits - T.done) + ' cr away')));
+    });
+    var grid = el('div', 'cr-blocks');
+    T.rows.forEach(function (r) {
+      var cell = el('div', 'cr-block');
+      var top = el('div', 'cr-block-top');
+      top.appendChild(el('span', '', r.title));
+      top.appendChild(el('strong', '', fmt(Math.min(r.done, r.need)) + ' / ' + r.need + ' cr'));
+      cell.appendChild(top);
+      cell.appendChild(bar(Math.min(r.done, r.need), r.now, r.need));
+      if (r.now) cell.appendChild(el('span', 'muted small', '+' + fmt(r.now) + ' in progress'));
+      grid.appendChild(cell);
+    });
+    host.appendChild(grid);
+    host.appendChild(el('p', 'muted small cr-adm', 'Admission prerequisites (' + T.admList.join(', ') + '): ' +
+      fmt(T.admDone) + ' / ' + fmt(T.admNeed) + ' cr completed — required, but not counted in the ' + T.program + '.'));
   }
 
   /* ---------- hover / focus: highlight the full prerequisite chain ---------- */
@@ -235,7 +440,7 @@
   }
   function highlightChain(code) {
     var sets = chainSets(code);
-    document.querySelectorAll('.tree-node').forEach(function (n) {
+    document.querySelectorAll(CARD_SEL).forEach(function (n) {
       var c = n.dataset.code;
       n.classList.toggle('hl-chain', !!sets.chain[c]);
       n.classList.toggle('hl-unlock', !!sets.unlocks[c]);
@@ -249,7 +454,7 @@
     });
   }
   function clearHighlight() {
-    document.querySelectorAll('.tree-node.dim, .tree-node.hl-chain, .tree-node.hl-unlock').forEach(function (n) {
+    document.querySelectorAll('.dim[data-code], .hl-chain, .hl-unlock').forEach(function (n) {
       n.classList.remove('dim', 'hl-chain', 'hl-unlock');
     });
     document.querySelectorAll('.tree-edge.dim, .tree-edge.hl').forEach(function (e) {
@@ -266,7 +471,7 @@
   }
   function applyFilter() {
     var firstMatch = null;
-    document.querySelectorAll('.tree-node').forEach(function (n) {
+    document.querySelectorAll(CARD_SEL).forEach(function (n) {
       var code = n.dataset.code;
       var showState = filter === 'all' || nodeState[code] === filter;
       var showSearch = nodeMatchesSearch(code);
@@ -313,7 +518,7 @@
   }
   function select(code, shouldCenter) {
     selected = code;
-    document.querySelectorAll('.tree-node').forEach(function (n) {
+    document.querySelectorAll(CARD_SEL).forEach(function (n) {
       n.classList.toggle('selected', n.dataset.code === code);
     });
     renderDetail(code);
@@ -329,6 +534,10 @@
     host.appendChild(el('p', 'muted small', n.credits + ' cr · ' + STATES[st].label));
     if (n.scheduleNote) {
       host.appendChild(el('p', 'detail-schedule-note', n.scheduleNote));
+    }
+    if (n.electiveGroup) {
+      var grp = ((CAT.graph.electives || {}).groups || []).filter(function (g) { return g.id === n.electiveGroup; })[0];
+      if (grp) host.appendChild(el('p', 'detail-elective-note', grp.title + ' — ' + grp.rule));
     }
     host.appendChild(store.statusControl(code, progress, schedules, refreshLocal));
 
@@ -383,6 +592,11 @@
     host.appendChild(el('p', '', 'Offered: ' + (n.terms || []).join(', ')));
     host.appendChild(el('p', '', 'Prereq: ' + (n.prereqText || 'None')));
     if (n.gateNote) host.appendChild(el('p', 'muted small', n.gateNote));
+    if (courseLevel(code) === 4) {
+      var left = missing200(new Set(progress.completed));
+      host.appendChild(el('p', 'muted small', '400-level rule (calendar 71.10.4): every required 200-level course must be completed before you can register. ' +
+        (left.length ? ('Still to finish: ' + left.join(', ') + '.') : 'All done ✓')));
+    }
 
     var teachers = teacherNamesFor(code).sort(function (a, b) {
       var ra = rmpFor(a), rb = rmpFor(b);
