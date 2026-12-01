@@ -63,12 +63,12 @@ def M(kind, days, s, e):
     return {"kind": kind, "days": list(days), "start": s, "end": e}
 
 
-def SEC(code, letter, teacher, rmp, meetings, note="", online=False):
+def SEC(code, letter, teacher, rmp, meetings, note="", online=False, estimated=True):
     # Sync RMP from teachers.json (single source of truth) when omitted here.
     resolved_rmp = rmp if isinstance(rmp, (int, float)) else TEACHER_RMP.get(_norm_name(teacher))
     return {"id": f"{code.replace(' ', '')}-{letter}", "section": letter,
             "teacher": teacher, "rmp": resolved_rmp, "online": online,
-            "meetings": meetings, "estimated": True, "note": note}
+            "meetings": meetings, "estimated": estimated, "note": note}
 
 
 # Difficulty scores (1=easiest, 5=hardest). First-pass estimates from RMP
@@ -77,6 +77,7 @@ def SEC(code, letter, teacher, rmp, meetings, note="", online=False):
 # hoursPerWeek is null everywhere: no readable source states total weekly
 # weekly hours, and contact hours are not the same thing.
 SCORES = {
+    "ACCO 220": 3, "ENGR 201": 1, "ENGR 233": 3, "ENGR 245": 4,
     "ENGR 202": 1, "MIAE 211": 4, "ENGR 251": 3, "ENGR 301": 3,
     "ENGR 311": 3, "ENGR 371": 3, "ENGR 391": 3, "ENGR 392": 3,
     "ENGR 411": 2, "ENGR 412": 3, "ENCS 282": 2, "MIAE 311": 3,
@@ -178,6 +179,29 @@ NV = "Section exists in the 2026-27 pattern; day/time not verified — check whe
 
 # ---------------------------------------------------------------- catalog
 CAT = {
+ "ACCO 220": C("ACCO 220", "Financial and Managerial Accounting", 3, "core",
+   "None", "medium", "General Education elective for IE; accounting fundamentals", [
+     SEC("ACCO 220", "W27", "Yijing Jiang", None,
+         [M("LEC", ["Wed"], "17:45", "20:15")],
+         "Winter 2027 enrolled · Room MB 3.210.", estimated=False)]),
+ "ENGR 201": C("ENGR 201", "Professional Practice and Responsibility", 1.5, "core",
+   "None", "easy", "Light 1.5-credit ethics/professionalism course", [
+     SEC("ENGR 201", "W27", "Govind Gopakumar", 4.3,
+         [M("TUT", ["Wed"], "16:15", "17:05")],
+         "Winter 2027 enrolled · Lecture online (TBA) + tutorial Wed 4:15-5:05 PM, Room MB 5.255.", estimated=False)]),
+ "ENGR 233": C("ENGR 233", "Applied Advanced Calculus", 3, "core",
+   "MATH 204 + MATH 205", "medium", "Multivariable/vector calculus problem sets and exams", [
+     SEC("ENGR 233", "V", "Alireza Nazemi", 3.3,
+         [M("LEC", ["Tue", "Thu"], "08:45", "10:00"),
+          M("TUT", ["Mon"], "08:20", "10:00")],
+         "Winter 2027 enrolled · Room H 110. Keep Alireza Nazemi.", estimated=False)]),
+ "ENGR 245": C("ENGR 245", "Mechanical Analysis", 3, "core",
+   "PHYS 204 (co-req ENGR 213)", "hard", "Statics and dynamics problem sets", [
+     SEC("ENGR 245", "W27", "Rajamohan Ganesan", 2.1,
+         [M("LEC", ["Tue", "Thu"], "13:15", "14:30"),
+          M("TUT", ["Tue"], "11:45", "12:35")],
+         "Winter 2027 enrolled · Room H 435.", estimated=False)],
+   coreq="ENGR 213"),
  "ENGR 202": C("ENGR 202", "Sustainable Development and Environmental Stewardship", 1.5, "core",
    "None", "easy", "Light 1.5-credit course, mostly readings", [
      SEC("ENGR 202", "Q", "Ivan Kantor", 3.8, [M("LEC", ["Thu"], "16:15", "17:30")],
@@ -422,9 +446,9 @@ CAT = {
    coreq="INDU 421"),
  "PHYS 205": C("PHYS 205", "Electricity and Magnetism", 3, "core",
    "MATH 203 + PHYS 204", "hard", "Heavy assignments; Abi-Nader RMP difficulty 4.7", [
-     SEC("PHYS 205", "EC2", "Georges Abi-Nader", 1.2, [], "Online (eConcordia) section — no scheduled times. Winter 2027 (waitlist, position 50); tracked as a prior course, not in the Fall 2027 plan.", online=True),
+     SEC("PHYS 205", "EC2", "Georges Abi-Nader", 1.2, [], "Online (eConcordia) section — no scheduled times. Winter 2027 waitlisted at position 50.", online=True, estimated=False),
      SEC("PHYS 205", "02", NYK, None, [M("LEC", ["Mon", "Wed"], "13:15", "14:30")],
-         "In person, Loyola campus; waitlist was full 30/30 in Winter 2027. Teacher not found publicly.")]),
+         "In person, Loyola campus; waitlist was full 30/30 in Winter 2027. Teacher not found publicly.", estimated=False)]),
  "MANA 300": C("MANA 300", "Entrepreneurship: Launching Your Business", 3, "elective",
    "60 credits + ADMI 201/202 or MANA 201 or instructor permission", "medium",
    "Entrepreneurship: business-plan project", [
@@ -461,6 +485,9 @@ PM_NULL = {"code": None, "title": "BTM 480 Project Management — needs JMSB per
 # recommended lists + the full eligible course list per semester.
 # Eligibility is verified by verify() below against PREREQ + OFFERING.
 SEMESTERS = [
+    ("winter-2027", "Winter 2027", 1, False,
+     ["ACCO 220", "ENGR 201", "ENGR 233", "ENGR 245", "PHYS 205"],
+     ["ACCO 220", "ENGR 201", "ENGR 233", "ENGR 245", "PHYS 205"]),
     ("fall-2027", "Fall 2027", 2, False,
      ["MIAE 211", "ENGR 202", "ENGR 251", "ENGR 311", "ENGR 371"],
      ["MIAE 211", "ENGR 202", "ENGR 251", "ENGR 301", "ENGR 311", "ENGR 371",
@@ -542,6 +569,8 @@ WINTER_2027_DETAILS = {
 
 # prereq: code -> ([must-be-done-before], [before-or-same-term])
 PREREQ = {
+    "ENGR 233": (["MATH 204", "MATH 205"], []),
+    "ENGR 245": (["PHYS 204"], ["ENGR 213"]),
     "ENGR 251": (["MATH 203"], []),
     "ENGR 311": (["ENGR 213", "ENGR 233"], []),
     "ENGR 371": (["ENGR 213", "ENGR 233"], []),
@@ -696,12 +725,25 @@ def mins(t):
 
 def verify(d):
     errs, warns = [], []
-    assert len(d["semesters"]) == 8, "need 8 semesters"
+    assert len(d["semesters"]) == 9, "need 9 semesters (Winter 2027 + Fall 2027 - Winter 2031)"
     done = set(DONE_BEFORE)
     credits = DONE_CREDITS
     seen_rec = set()
     for sem in d["semesters"]:
         sid = sem["id"]
+        if sid == "winter-2027":
+            # Current upcoming enrolled term (real published schedule); verified separately.
+            for c in sem["courses"]:
+                for s in c["sections"]:
+                    for mt in s["meetings"]:
+                        if mt["kind"] not in ("LEC", "LAB", "TUT"):
+                            errs.append(f"{sid}: {c['code']} {s['id']} bad kind {mt['kind']}")
+                        for day in mt["days"]:
+                            if day not in DAYS:
+                                errs.append(f"{sid}: {c['code']} {s['id']} bad day {day}")
+                        if not (mins(mt["start"]) < mins(mt["end"])):
+                            errs.append(f"{sid}: {c['code']} {s['id']} bad time range")
+            continue
         is_fall = sid.startswith("fall")
         rec = sem["recommended"]
         codes = [c["code"] for c in sem["courses"] if c["code"] is not None]

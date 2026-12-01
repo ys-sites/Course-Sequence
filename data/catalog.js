@@ -12,16 +12,27 @@ window.PLAN_CATALOG = {
         "code": "ACCO 220",
         "title": "Financial and Managerial Accounting",
         "credits": 3,
-        "difficulty": null,
+        "difficulty": {
+          "level": "medium",
+          "score": 3,
+          "hoursPerWeek": null,
+          "why": "General Education elective for IE; accounting fundamentals",
+          "source": "first-pass estimate",
+          "sourceUrl": null,
+          "bestTeacher": null,
+          "worstTeacher": null
+        },
         "terms": [
           "Winter 2027"
         ],
         "prereqs": [],
-        "teachers": [],
+        "teachers": [
+          "Yijing Jiang"
+        ],
         "prior": true,
         "status": null,
-        "scheduleNote": "Enrolled (Winter 2027): Wed 5:45–8:15 PM, MB 3.210 · Yijing Jiang",
-        "prereqText": "None"
+        "prereqText": "None",
+        "scheduleNote": "Enrolled (Winter 2027): Wed 5:45–8:15 PM, MB 3.210 · Yijing Jiang"
       },
       {
         "code": "BSTA 478",
@@ -107,16 +118,27 @@ window.PLAN_CATALOG = {
         "code": "ENGR 201",
         "title": "Professional Practice and Responsibility",
         "credits": 1.5,
-        "difficulty": null,
+        "difficulty": {
+          "level": "easy",
+          "score": 1,
+          "hoursPerWeek": null,
+          "why": "Light 1.5-credit ethics/professionalism course",
+          "source": "first-pass estimate",
+          "sourceUrl": null,
+          "bestTeacher": null,
+          "worstTeacher": null
+        },
         "terms": [
           "Winter 2027"
         ],
         "prereqs": [],
-        "teachers": [],
+        "teachers": [
+          "Govind Gopakumar"
+        ],
         "prior": true,
         "status": null,
-        "scheduleNote": "Enrolled (Winter 2027): Online lecture + TUT Wed 4:15–5:05 PM, MB 5.255",
-        "prereqText": "None"
+        "prereqText": "None",
+        "scheduleNote": "Enrolled (Winter 2027): Online lecture + TUT Wed 4:15–5:05 PM, MB 5.255"
       },
       {
         "code": "ENGR 202",
@@ -164,7 +186,16 @@ window.PLAN_CATALOG = {
         "code": "ENGR 233",
         "title": "Applied Advanced Calculus",
         "credits": 3,
-        "difficulty": null,
+        "difficulty": {
+          "level": "medium",
+          "score": 3,
+          "hoursPerWeek": null,
+          "why": "Multivariable/vector calculus problem sets and exams",
+          "source": "first-pass estimate",
+          "sourceUrl": null,
+          "bestTeacher": null,
+          "worstTeacher": null
+        },
         "terms": [
           "Winter 2027"
         ],
@@ -172,17 +203,28 @@ window.PLAN_CATALOG = {
           "MATH 204",
           "MATH 205"
         ],
-        "teachers": [],
+        "teachers": [
+          "Alireza Nazemi"
+        ],
         "prior": true,
         "status": null,
-        "scheduleNote": "Enrolled (Winter 2027): LEC Tue/Thu 8:45–10:00 AM, H 110 (Alireza Nazemi) + TUT Mon 8:20–10:00 AM",
-        "prereqText": "MATH 204, MATH 205"
+        "prereqText": "MATH 204 + MATH 205",
+        "scheduleNote": "Enrolled (Winter 2027): LEC Tue/Thu 8:45–10:00 AM, H 110 (Alireza Nazemi) + TUT Mon 8:20–10:00 AM"
       },
       {
         "code": "ENGR 245",
         "title": "Mechanical Analysis",
         "credits": 3,
-        "difficulty": null,
+        "difficulty": {
+          "level": "hard",
+          "score": 4,
+          "hoursPerWeek": null,
+          "why": "Statics and dynamics problem sets",
+          "source": "first-pass estimate",
+          "sourceUrl": null,
+          "bestTeacher": null,
+          "worstTeacher": null
+        },
         "terms": [
           "Winter 2027"
         ],
@@ -190,11 +232,13 @@ window.PLAN_CATALOG = {
           "ENGR 213",
           "PHYS 204"
         ],
-        "teachers": [],
+        "teachers": [
+          "Rajamohan Ganesan"
+        ],
         "prior": true,
         "status": null,
-        "scheduleNote": "Enrolled (Winter 2027): LEC Tue/Thu 1:15–2:30 PM, H 435 (Rajamohan Ganesan) + TUT Tue 11:45 AM–12:35 PM",
-        "prereqText": "ENGR 213, PHYS 204"
+        "prereqText": "PHYS 204 (co-req ENGR 213)",
+        "scheduleNote": "Enrolled (Winter 2027): LEC Tue/Thu 1:15–2:30 PM, H 435 (Rajamohan Ganesan) + TUT Tue 11:45 AM–12:35 PM"
       },
       {
         "code": "ENGR 251",
@@ -1701,6 +1745,245 @@ window.PLAN_CATALOG = {
     }
   ],
   "semesters": [
+    {
+      "id": "winter-2027",
+      "label": "Winter 2027",
+      "year": 1,
+      "overflow": false,
+      "recommended": [
+        "ACCO 220",
+        "ENGR 201",
+        "ENGR 233",
+        "ENGR 245",
+        "PHYS 205"
+      ],
+      "courses": [
+        {
+          "code": "ACCO 220",
+          "title": "Financial and Managerial Accounting",
+          "credits": 3,
+          "type": "core",
+          "prereq": "None",
+          "difficulty": {
+            "level": "medium",
+            "score": 3,
+            "hoursPerWeek": null,
+            "why": "General Education elective for IE; accounting fundamentals",
+            "source": "first-pass estimate",
+            "sourceUrl": null,
+            "bestTeacher": null,
+            "worstTeacher": null
+          },
+          "sections": [
+            {
+              "id": "ACCO220-W27",
+              "section": "W27",
+              "teacher": "Yijing Jiang",
+              "rmp": null,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Wed"
+                  ],
+                  "start": "17:45",
+                  "end": "20:15"
+                }
+              ],
+              "estimated": false,
+              "note": "Winter 2027 enrolled · Room MB 3.210."
+            }
+          ],
+          "coreq": null
+        },
+        {
+          "code": "ENGR 201",
+          "title": "Professional Practice and Responsibility",
+          "credits": 1.5,
+          "type": "core",
+          "prereq": "None",
+          "difficulty": {
+            "level": "easy",
+            "score": 1,
+            "hoursPerWeek": null,
+            "why": "Light 1.5-credit ethics/professionalism course",
+            "source": "first-pass estimate",
+            "sourceUrl": null,
+            "bestTeacher": null,
+            "worstTeacher": null
+          },
+          "sections": [
+            {
+              "id": "ENGR201-W27",
+              "section": "W27",
+              "teacher": "Govind Gopakumar",
+              "rmp": 4.3,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "TUT",
+                  "days": [
+                    "Wed"
+                  ],
+                  "start": "16:15",
+                  "end": "17:05"
+                }
+              ],
+              "estimated": false,
+              "note": "Winter 2027 enrolled · Lecture online (TBA) + tutorial Wed 4:15-5:05 PM, Room MB 5.255."
+            }
+          ],
+          "coreq": null
+        },
+        {
+          "code": "ENGR 233",
+          "title": "Applied Advanced Calculus",
+          "credits": 3,
+          "type": "core",
+          "prereq": "MATH 204 + MATH 205",
+          "difficulty": {
+            "level": "medium",
+            "score": 3,
+            "hoursPerWeek": null,
+            "why": "Multivariable/vector calculus problem sets and exams",
+            "source": "first-pass estimate",
+            "sourceUrl": null,
+            "bestTeacher": null,
+            "worstTeacher": null
+          },
+          "sections": [
+            {
+              "id": "ENGR233-V",
+              "section": "V",
+              "teacher": "Alireza Nazemi",
+              "rmp": 3.3,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Tue",
+                    "Thu"
+                  ],
+                  "start": "08:45",
+                  "end": "10:00"
+                },
+                {
+                  "kind": "TUT",
+                  "days": [
+                    "Mon"
+                  ],
+                  "start": "08:20",
+                  "end": "10:00"
+                }
+              ],
+              "estimated": false,
+              "note": "Winter 2027 enrolled · Room H 110. Keep Alireza Nazemi."
+            }
+          ],
+          "coreq": null
+        },
+        {
+          "code": "ENGR 245",
+          "title": "Mechanical Analysis",
+          "credits": 3,
+          "type": "core",
+          "prereq": "PHYS 204 (co-req ENGR 213)",
+          "difficulty": {
+            "level": "hard",
+            "score": 4,
+            "hoursPerWeek": null,
+            "why": "Statics and dynamics problem sets",
+            "source": "first-pass estimate",
+            "sourceUrl": null,
+            "bestTeacher": null,
+            "worstTeacher": null
+          },
+          "sections": [
+            {
+              "id": "ENGR245-W27",
+              "section": "W27",
+              "teacher": "Rajamohan Ganesan",
+              "rmp": 2.1,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Tue",
+                    "Thu"
+                  ],
+                  "start": "13:15",
+                  "end": "14:30"
+                },
+                {
+                  "kind": "TUT",
+                  "days": [
+                    "Tue"
+                  ],
+                  "start": "11:45",
+                  "end": "12:35"
+                }
+              ],
+              "estimated": false,
+              "note": "Winter 2027 enrolled · Room H 435."
+            }
+          ],
+          "coreq": "ENGR 213"
+        },
+        {
+          "code": "PHYS 205",
+          "title": "Electricity and Magnetism",
+          "credits": 3,
+          "type": "core",
+          "prereq": "MATH 203 + PHYS 204",
+          "difficulty": {
+            "level": "hard",
+            "score": 4,
+            "hoursPerWeek": null,
+            "why": "Students call it much harder/less intuitive than PHYS 204; exams unlike practice questions; Fall 2026 midterm averages around 54-68%; finals often curved.",
+            "source": "reddit",
+            "sourceUrl": "https://www.reddit.com/r/Concordia/comments/1pfzh8r/",
+            "bestTeacher": "Mario d'Amico",
+            "worstTeacher": "Georges Abi-Nader"
+          },
+          "sections": [
+            {
+              "id": "PHYS205-EC2",
+              "section": "EC2",
+              "teacher": "Georges Abi-Nader",
+              "rmp": 1.2,
+              "online": true,
+              "meetings": [],
+              "estimated": false,
+              "note": "Online (eConcordia) section — no scheduled times. Winter 2027 waitlisted at position 50."
+            },
+            {
+              "id": "PHYS205-02",
+              "section": "02",
+              "teacher": "Not yet known",
+              "rmp": null,
+              "online": false,
+              "meetings": [
+                {
+                  "kind": "LEC",
+                  "days": [
+                    "Mon",
+                    "Wed"
+                  ],
+                  "start": "13:15",
+                  "end": "14:30"
+                }
+              ],
+              "estimated": false,
+              "note": "In person, Loyola campus; waitlist was full 30/30 in Winter 2027. Teacher not found publicly."
+            }
+          ],
+          "coreq": null
+        }
+      ]
+    },
     {
       "id": "fall-2027",
       "label": "Fall 2027",

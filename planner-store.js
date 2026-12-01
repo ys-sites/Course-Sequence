@@ -179,15 +179,26 @@
     return null;
   }
 
+  var DEFAULT_SCHEDULES = {
+    'winter-2027': [
+      { course: 'ACCO 220', sectionId: 'ACCO220-W27' },
+      { course: 'ENGR 201', sectionId: 'ENGR201-W27' },
+      { course: 'ENGR 233', sectionId: 'ENGR233-V' },
+      { course: 'ENGR 245', sectionId: 'ENGR245-W27' },
+      { course: 'PHYS 205', sectionId: 'PHYS205-EC2' }
+    ]
+  };
+
   function schedules() {
     var saved = loadPlacementsRaw();
     var result = {};
     var semesters = (window.PLAN_CATALOG && window.PLAN_CATALOG.semesters) || [];
     semesters.forEach(function (sem) {
-      if (!Array.isArray(saved[sem.id])) return;
+      var list = Array.isArray(saved[sem.id]) ? saved[sem.id] : DEFAULT_SCHEDULES[sem.id];
+      if (!Array.isArray(list)) return;
       var seenCourse = {};
       var cleaned = [];
-      saved[sem.id].forEach(function (p) {
+      list.forEach(function (p) {
         if (!p || typeof p.course !== 'string' || seenCourse[p.course]) return;
         var course = null;
         for (var i = 0; i < (sem.courses || []).length; i++) {

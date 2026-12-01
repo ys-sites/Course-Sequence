@@ -483,7 +483,7 @@
     CAT.semesters.forEach(function (s) { (s.courses || []).forEach(function (c) { if (c.code) seen[c.code] = true; }); });
     var totalCourses = Object.keys(seen).length;
     var teacherCount = TEACHERS ? TEACHERS.teachers.filter(function (t) { return typeof t.rmp === 'number'; }).length : 0;
-    [['8', 'semesters to plan'], [String(CAT.semesters.length ? totalCourses : 0), 'classes to choose from'],
+    [['9', 'semesters to plan'], [String(CAT.semesters.length ? totalCourses : 0), 'classes to choose from'],
      [String(teacherCount), 'teachers with ratings'], ['4 yrs', 'goal to graduation']].forEach(function (pair) {
       var d = el('div', '');
       d.appendChild(el('b', '', pair[0]));
@@ -494,10 +494,9 @@
     var tl = $('#timeline'); tl.innerHTML = '';
     tl.appendChild(el('li', 'done', 'Before Concordia ✓ 5 done'));
     tl.appendChild(el('li', 'work', 'Fall 2026 · in progress (4)'));
-    tl.appendChild(el('li', 'planned-term', 'Winter 2027 · enrolled (4 + PHYS 205 waitlist #50)'));
     CAT.semesters.forEach(function (s) {
-      var li = el('li', s.overflow ? 'overflow' : '');
-      var a = el('a', 'tl-link', s.label + (s.overflow ? ' (overflow)' : ''));
+      var li = el('li', s.id === 'winter-2027' ? 'planned-term' : (s.overflow ? 'overflow' : ''));
+      var a = el('a', 'tl-link', s.label + (s.id === 'winter-2027' ? ' (enrolled)' : (s.overflow ? ' (overflow)' : '')));
       a.href = 'builder.html?sem=' + encodeURIComponent(s.id);
       var placedN = placedCourses(s.id).length;
       if (placedN) {
