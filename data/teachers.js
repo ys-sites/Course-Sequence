@@ -70,9 +70,9 @@ window.PLAN_TEACHERS = {
       "name": "Alireza Haghighatmamaghani",
       "photo": null,
       "photoSource": null,
-      "rmp": null,
-      "rmpNote": "no RMP page",
-      "rmpUrl": null,
+      "rmp": 3.0,
+      "rmpNote": "12 ratings, 54% would take again, difficulty 3.4",
+      "rmpUrl": "https://www.ratemyprofessors.com/professor/3051790",
       "slug": "haghighatmamaghani-a"
     },
     {
@@ -109,8 +109,8 @@ window.PLAN_TEACHERS = {
       "photo": "images/jiang-y.jpg",
       "photoSource": "https://www.concordia.ca/faculty/yijing-jiang.html",
       "rmp": null,
-      "rmpNote": "no RMP page",
-      "rmpUrl": null,
+      "rmpNote": "RMP profile exists but has 0 ratings",
+      "rmpUrl": "https://www.ratemyprofessors.com/professor/2932934",
       "slug": "jiang-y"
     },
     {
@@ -173,9 +173,9 @@ window.PLAN_TEACHERS = {
       "name": "Amar Sabih",
       "photo": null,
       "photoSource": null,
-      "rmp": null,
-      "rmpNote": "no RMP page",
-      "rmpUrl": null,
+      "rmp": 4.1,
+      "rmpNote": "70 ratings, 71% would take again, difficulty 2.9 (McGill profile; includes a Concordia MIAE 211 rating)",
+      "rmpUrl": "https://www.ratemyprofessors.com/professor/793896",
       "slug": "sabih-a",
       "reddit": {
         "INDU 411": {
@@ -188,7 +188,19 @@ window.PLAN_TEACHERS = {
           "note": "One commenter: 'Worst prof at Concordia, good luck.' Another (had him for ENGR 242): 'He wasn't super lenient but the exams were reasonable.'",
           "url": "https://www.reddit.com/r/Concordia/comments/1ph23nk/"
         }
-      }
+      },
+      "reviews": [
+        {
+          "source": "McGill Reporter — teaching profile (2011)",
+          "summary": "Feature on his lab teaching: short cell-phone videos explaining equipment before labs, spoken audio feedback instead of written comments. \"My way of teaching is different — it is a more human interaction.\" Not student ratings.",
+          "url": "https://reporter.mcgill.ca/new-technology-brings-human-touch-to-teaching/"
+        },
+        {
+          "source": "Wighton Fellowship 2015 (teaching award)",
+          "summary": "National award for exceptional and innovative instruction of laboratory-based undergraduate engineering courses in Canada. Institutional recognition, not student ratings.",
+          "url": "https://uwaterloo.ca/sandford-fleming-foundation/wighton-fellowship"
+        }
+      ]
     },
     {
       "courses": [
@@ -373,7 +385,7 @@ window.PLAN_TEACHERS = {
       "photo": "images/longman-m.jpg",
       "photoSource": "http://periodicityjournal.blogspot.com/2025/11/madelaine-caritas-longman-three-poems.html",
       "rmp": null,
-      "rmpNote": "no RMP page found; taught ENCS 282 in Winter 2026",
+      "rmpNote": "no RMP profile found (re-checked Nov 30, 2026: Concordia, Dalhousie, McGill; \"Madeleine\" variant too)",
       "rmpUrl": null,
       "slug": "longman-m"
     },
@@ -441,9 +453,9 @@ window.PLAN_TEACHERS = {
       "name": "François Tardy",
       "photo": "images/tardy-f.jpg",
       "photoSource": "https://www.concordia.ca/faculty/francois-tardy.html",
-      "rmp": null,
-      "rmpNote": "no RMP page found (checked Nov 30, 2026)",
-      "rmpUrl": null,
+      "rmp": 2.6,
+      "rmpNote": "62 ratings, 38% would take again, difficulty 3.5",
+      "rmpUrl": "https://www.ratemyprofessors.com/professor/2092484",
       "slug": "tardy-f"
     },
     {
@@ -466,9 +478,9 @@ window.PLAN_TEACHERS = {
       "name": "Sorin Voiculescu",
       "photo": null,
       "photoSource": null,
-      "rmp": null,
-      "rmpNote": "no RMP page found (checked Nov 30, 2026)",
-      "rmpUrl": null,
+      "rmp": 3.0,
+      "rmpNote": "54 ratings, 51% would take again, difficulty 4.2",
+      "rmpUrl": "https://www.ratemyprofessors.com/professor/2310999",
       "slug": "voiculescu-s"
     },
     {
@@ -478,9 +490,9 @@ window.PLAN_TEACHERS = {
       "name": "Gerard Gouw",
       "photo": "images/gouw-g.jpg",
       "photoSource": "https://www.concordia.ca/faculty/gerard-gouw.html",
-      "rmp": null,
-      "rmpNote": "no RMP page found (checked Nov 30, 2026)",
-      "rmpUrl": null,
+      "rmp": 1.8,
+      "rmpNote": "47 ratings, 15% would take again, difficulty 3.7",
+      "rmpUrl": "https://www.ratemyprofessors.com/professor/237798",
       "slug": "gouw-g",
       "reddit": {
         "INDU 412": {
@@ -498,10 +510,17 @@ window.PLAN_TEACHERS = {
       "name": "Onur Kuzgunkaya",
       "photo": "images/kuzgunkaya-o.jpg",
       "photoSource": "https://www.concordia.ca/faculty/onur-kuzgunkaya.html",
-      "rmp": null,
-      "rmpNote": "no RMP page found (checked Nov 30, 2026); 2025-26 Gina Cody Award for Teaching Excellence (Leadership and Innovation in Teaching)",
-      "rmpUrl": null,
-      "slug": "kuzgunkaya-o"
+      "rmp": 2.7,
+      "rmpNote": "28 ratings, 34% would take again, difficulty 4.3; 2025-26 Gina Cody Award for Teaching Excellence (Leadership and Innovation in Teaching)",
+      "rmpUrl": "https://www.ratemyprofessors.com/professor/1270382",
+      "slug": "kuzgunkaya-o",
+      "reviews": [
+        {
+          "source": "Gina Cody Award for Teaching Excellence (Concordia)",
+          "summary": "Teaching-excellence award, Leadership and Innovation in Teaching category. Institutional recognition, not student ratings.",
+          "url": "http://www.concordia.ca/ginacody/about/awards/teaching-excellence.html"
+        }
+      ]
     },
     {
       "courses": [
@@ -559,9 +578,16 @@ window.PLAN_TEACHERS = {
       "photo": "images/yaakoubi-y.jpg",
       "photoSource": "https://www.concordia.ca/faculty/yassine-yaakoubi.html",
       "rmp": null,
-      "rmpNote": "no RMP page found (checked Nov 30, 2026)",
-      "rmpUrl": null,
-      "slug": "yaakoubi-y"
+      "rmpNote": "RMP profile exists but has 0 ratings",
+      "rmpUrl": "https://www.ratemyprofessors.com/professor/3159700",
+      "slug": "yaakoubi-y",
+      "reviews": [
+        {
+          "source": "Concordia course evaluations (via his CV)",
+          "summary": "Self-reported summary of official Concordia course evaluations 2025-26: 5 sections, 91 respondents, means ~1.83-2.21 (1 = best); students praised clarity, engagement, detailed feedback and real-world application. Not verbatim student comments.",
+          "url": "https://yaakoubi.github.io/files/CV/Yaakoubi_CV.pdf"
+        }
+      ]
     },
     {
       "courses": [
@@ -570,9 +596,9 @@ window.PLAN_TEACHERS = {
       "name": "Govind Gopakumar",
       "photo": "images/gopakumar-g.jpg",
       "photoSource": "https://www.concordia.ca/faculty/govind-gopakumar.html",
-      "rmp": null,
-      "rmpNote": "no RMP page found (checked Nov 30, 2026)",
-      "rmpUrl": null,
+      "rmp": 4.3,
+      "rmpNote": "23 ratings, 94% would take again, difficulty 1.8",
+      "rmpUrl": "https://www.ratemyprofessors.com/professor/1417670",
       "slug": "gopakumar-g"
     },
     {
@@ -582,10 +608,17 @@ window.PLAN_TEACHERS = {
       "name": "Krzysztof Dzieciolowski",
       "photo": "images/dzieciolowski-k.jpg",
       "photoSource": "https://www.concordia.ca/faculty/krzysztof-dzieciolowski.html",
-      "rmp": null,
-      "rmpNote": "no RMP page found (checked Nov 30, 2026); 2025 SAS Global Educator Award",
-      "rmpUrl": null,
-      "slug": "dzieciolowski-k"
+      "rmp": 2.0,
+      "rmpNote": "30 ratings, 32% would take again, difficulty 4.0; 2025 SAS Educator Award",
+      "rmpUrl": "https://www.ratemyprofessors.com/professor/858262",
+      "slug": "dzieciolowski-k",
+      "reviews": [
+        {
+          "source": "SAS Educator Award 2025 (teaching award)",
+          "summary": "SAS honoured him for dedication to students and leadership in SAS, AI and data education; 30+ years teaching. Institutional recognition, not student ratings.",
+          "url": "https://www.sas.com/en_us/news/press-releases/2025/april/2025-global-educators.html"
+        }
+      ]
     },
     {
       "courses": [
@@ -606,10 +639,17 @@ window.PLAN_TEACHERS = {
       "name": "Stuart MacMillan",
       "photo": null,
       "photoSource": null,
-      "rmp": null,
-      "rmpNote": "no RMP page found (checked Nov 30, 2026); 2025-26 Gina Cody Award for Teaching Excellence (Sustained Excellence in Teaching)",
-      "rmpUrl": null,
-      "slug": "macmillan-s"
+      "rmp": 4.9,
+      "rmpNote": "23 ratings, 100% would take again, difficulty 2.1; Gina Cody Award for Teaching Excellence (Sustained Excellence in Teaching)",
+      "rmpUrl": "https://www.ratemyprofessors.com/professor/2219119",
+      "slug": "macmillan-s",
+      "reviews": [
+        {
+          "source": "Gina Cody Award for Teaching Excellence (Concordia)",
+          "summary": "Teaching-excellence award, Sustained Excellence in Teaching category. Institutional recognition, not student ratings.",
+          "url": "http://www.concordia.ca/ginacody/about/awards/teaching-excellence.html"
+        }
+      ]
     },
     {
       "name": "Jaehoon Hwang",
@@ -655,7 +695,7 @@ window.PLAN_TEACHERS = {
       "name": "Rachel Ann Morris",
       "rmp": null,
       "rmpUrl": null,
-      "rmpNote": null,
+      "rmpNote": "no RMP profile found (re-checked Nov 30, 2026, 6 passes incl. NC State)",
       "photo": null,
       "photoSource": null,
       "courses": [
@@ -828,7 +868,7 @@ window.PLAN_TEACHERS = {
       "name": "Filiz Ozek Gunyel",
       "rmp": null,
       "rmpUrl": null,
-      "rmpNote": null,
+      "rmpNote": "no RMP profile found (re-checked Nov 30, 2026; surname \"Gunyel\" has zero RMP professors site-wide)",
       "photo": "images/ozek-gunyel-f.jpg",
       "photoSource": "https://www.concordia.ca/faculty/filizozek-gunyel.html",
       "courses": [
@@ -924,7 +964,7 @@ window.PLAN_TEACHERS = {
       "name": "Tommaso Schettini",
       "rmp": null,
       "rmpUrl": null,
-      "rmpNote": null,
+      "rmpNote": "no RMP profile found (re-checked Nov 30, 2026; only 3 Schettinis on RMP, none Tommaso)",
       "photo": "images/schettini-t.jpg",
       "photoSource": "https://www.concordia.ca/faculty/tommaso-schettini.html",
       "courses": [
