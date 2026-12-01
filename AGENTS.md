@@ -2,7 +2,7 @@
 
 **Project:** an interactive schedule builder for Mohamed's Concordia Industrial
 Engineering degree plan. Repo: `ys-sites/Course-Sequence` (branch `main`).
-Live plan: he will link this repo to Vercel himself after the push.
+Live site: https://coursesequence.vercel.app (Vercel project "course-sequence", auto-deploys from `main`).
 
 ## What it is
 

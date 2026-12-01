@@ -52,15 +52,18 @@
 
 ## Gaps (as of Nov 30, 2026)
 
-- The 31 teachers added in the Nov 30 teacher-list merge now have RMP
-  ratings (28 of 31) and photos (24 of 31) in `data/teachers.json` /
-  `images/`, researched Nov 30, 2026. Still missing RMP: Rachel Ann
-  Morris, Filiz Ozek Gunyel, Tommaso Schettini. Still missing photos:
-  Morris, Herve Robert Horner, Michiko Aramaki, Emily Follett-Campbell,
-  Michael Rembacz, Anton Kornetskiy.
-- Across all 73 teachers: 58 have an RMP rating, 46 have a photo. The
-  rest show "No RMP page" / initials placeholders, including
-  Haghighatmamaghani, Yijing Jiang, Amar Sabih, and Madelaine Longman.
+- The 31 teachers added in the Nov 30 teacher-list merge were re-scanned
+  Nov 30 (RMP rescan): 9 more ratings found (MacMillan 4.9, Gopakumar
+  4.3, Sabih 4.1, Haghighatmamaghani 3.0, Voiculescu 3.0, Kuzgunkaya 2.7,
+  Tardy 2.6, Dzieciolowski 2.0, Gouw 1.8). Still missing RMP: Rachel Ann
+  Morris, Filiz Ozek Gunyel, Tommaso Schettini, Madelaine Longman (no
+  profile found); Yijing Jiang and Yassine Yaakoubi have RMP profiles
+  with no ratings yet. Still missing photos: Morris, Herve Robert
+  Horner, Michiko Aramaki, Michael Rembacz, Anton Kornetskiy.
+- Across all 73 teachers: 67 have an RMP rating, 52 have a photo. The
+  rest show "No RMP page" / initials placeholders — no RMP profile
+  found for Longman, Morris, Ozek Gunyel, or Schettini; Jiang and
+  Yaakoubi have RMP profiles with no ratings yet.
 - **RMP duplicate profiles (Nov 30, 2026):** RMP has two profiles for
   three of these teachers; the one whose rated courses match was used:
   Sang Hyeok Han (used 2217464, 2.4 — a second "Sang Han" 2031095, 2.7,
