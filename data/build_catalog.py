@@ -552,8 +552,8 @@ PRIOR = {
 # progresses (tree page or builder). Same state drives both pages.
 PROGRESS_SEED = {
     "completed": ["MATH 203", "MATH 204", "MATH 205", "CHEM 205", "PHYS 204"],
-    "taking": ["MIAE 215", "MIAE 221", "ENGR 213", "INDU 211"],
-    "planned": ["ACCO 220", "ENGR 201", "ENGR 233", "ENGR 245"],
+    "taking": ["MIAE 215", "MIAE 221", "ENGR 213", "INDU 211",
+               "ACCO 220", "ENGR 201", "ENGR 233", "ENGR 245"],
     "waitlisted": ["PHYS 205"],
 }
 

@@ -16,7 +16,7 @@
   var PROGRESS_BACKUP = 'course-sequence-progress-backup';
   var PLACEMENTS_KEY = 'course-sequence-placements-v1';
   var PLACEMENTS_BACKUP = 'course-sequence-placements-backup';
-  var VERSION = 3;
+  var VERSION = 4;
   var WINTER_2027_ENROLLED = ['ACCO 220', 'ENGR 201', 'ENGR 233', 'ENGR 245'];
 
   /* Renamed section IDs keep saved schedules intact across catalog updates. */
@@ -24,11 +24,10 @@
     'ENGR391-WUTHRICH': 'ENGR391-EC'
   };
 
-  var STATUS_ORDER = ['completed', 'taking', 'planned', 'waitlisted'];
+  var STATUS_ORDER = ['completed', 'taking', 'waitlisted'];
   var LABELS = {
     completed: 'Completed',
     taking: 'In progress',
-    planned: 'Going to take',
     waitlisted: 'Waitlisted'
   };
 
@@ -88,7 +87,6 @@
       updatedAt: 0,
       completed: uniqStrings(seed.completed),
       taking: uniqStrings(seed.taking),
-      planned: uniqStrings(seed.planned),
       waitlisted: uniqStrings(seed.waitlisted)
     };
   }
@@ -109,19 +107,17 @@
       newerBuildDetected = true;
     } else if (v < VERSION) {
       safeSet(PROGRESS_BACKUP, raw);
-      if (v < 3) {
-        /* v2 -> v3: Winter 2027 enrolled courses move from In progress (taking)
-           into Going to take (planned), keeping Fall 2026 as In progress. */
+      if (v < 4) {
+        /* v3 -> v4: restore Winter 2027 enrolled courses into In progress and drop planned state. */
         var oldTaking = uniqStrings(parsed.taking);
         var oldPlanned = uniqStrings(parsed.planned);
-        var moved = [];
-        WINTER_2027_ENROLLED.forEach(function (code) {
-          if (oldTaking.indexOf(code) !== -1) moved.push(code);
+        var toRestore = WINTER_2027_ENROLLED.filter(function (code) {
+          return oldPlanned.indexOf(code) !== -1;
         });
-        if (moved.length) {
-          parsed.taking = oldTaking.filter(function (c) { return moved.indexOf(c) === -1; });
-          parsed.planned = uniqStrings(oldPlanned.concat(moved));
+        if (toRestore.length) {
+          parsed.taking = uniqStrings(oldTaking.concat(toRestore));
         }
+        delete parsed.planned;
       }
       parsed.v = VERSION;
     }
@@ -298,9 +294,7 @@
       }
     }
     var terms = code ? scheduledTermsOf(code, saved) : [];
-    var inferred = !explicit && terms.length > 0;
-    var status = explicit || (inferred ? 'planned' : '');
-    return { status: status, explicit: explicit, inferred: inferred, terms: terms };
+    return { status: explicit, explicit: explicit, inferred: false, terms: terms };
   }
 
   function statusOf(code, record, saved) {

@@ -13,8 +13,7 @@
 
   var STATES = {
     completed: { label: 'Completed', cls: 'st-completed' },
-    taking: { label: 'In progress', cls: 'st-taking' },
-    planned: { label: 'Going to take', cls: 'st-planned' },
+    taking: { label: 'In progress / enrolled', cls: 'st-taking' },
     waitlisted: { label: 'Waitlisted', cls: 'st-waitlisted' },
     available: { label: 'Available next — prereqs done', cls: 'st-available' },
     locked: { label: 'Not taken yet — prereqs not done', cls: 'st-locked' }
@@ -189,20 +188,18 @@
     renderSummary();
   }
   function renderSummary() {
-    var counts = { completed: 0, taking: 0, planned: 0, waitlisted: 0, available: 0, locked: 0 };
-    var doneCredits = 0, totalCredits = 0;
+    var counts = { completed: 0, taking: 0, waitlisted: 0, available: 0, locked: 0 };
+    var doneCredits = 0;
     var allCodes = Object.keys(nodes);
     allCodes.forEach(function (code) {
       counts[nodeState[code]]++;
-      totalCredits += nodes[code].credits || 0;
       if (nodeState[code] === 'completed') doneCredits += nodes[code].credits || 0;
     });
     var s = $('#progress-summary');
     if (s) {
       s.textContent = counts.completed + ' of ' + allCodes.length + ' courses completed (' + doneCredits + ' cr) · ' +
-        counts.taking + ' in progress · ' + counts.planned + ' going to take · ' +
-        counts.waitlisted + ' waitlisted · ' + counts.available + ' available next · ' +
-        counts.locked + ' not taken yet.';
+        counts.taking + ' in progress · ' + counts.waitlisted + ' waitlisted · ' +
+        counts.available + ' available next · ' + counts.locked + ' not taken yet.';
     }
     var fill = $('#tree-progress-fill');
     if (fill && allCodes.length) {
@@ -329,7 +326,7 @@
       var termBox = el('div', 'detail-terms');
       termBox.appendChild(el('span', 'muted small', 'Scheduled in: '));
       terms.forEach(function (t) {
-        var a = el('a', 'chip-link st-planned', t.label + ' →');
+        var a = el('a', 'chip-link', t.label + ' →');
         a.href = 'builder.html?sem=' + encodeURIComponent(t.id);
         termBox.appendChild(a);
       });

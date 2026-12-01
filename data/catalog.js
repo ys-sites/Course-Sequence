@@ -1694,9 +1694,7 @@ window.PLAN_CATALOG = {
         "MIAE 215",
         "MIAE 221",
         "ENGR 213",
-        "INDU 211"
-      ],
-      "planned": [
+        "INDU 211",
         "ACCO 220",
         "ENGR 201",
         "ENGR 233",

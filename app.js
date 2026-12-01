@@ -495,7 +495,7 @@
     tl.appendChild(el('li', 'done', 'Before Concordia ✓ 5 done'));
     tl.appendChild(el('li', 'work', 'Fall 2026 · in progress (4)'));
     CAT.semesters.forEach(function (s) {
-      var li = el('li', s.id === 'winter-2027' ? 'planned-term' : (s.overflow ? 'overflow' : ''));
+      var li = el('li', s.id === 'winter-2027' ? 'work' : (s.overflow ? 'overflow' : ''));
       var a = el('a', 'tl-link', s.label + (s.id === 'winter-2027' ? ' (enrolled)' : (s.overflow ? ' (overflow)' : '')));
       a.href = 'builder.html?sem=' + encodeURIComponent(s.id);
       var placedN = placedCourses(s.id).length;
@@ -520,8 +520,7 @@
     var pl = $('#progress-line');
     if (pl) {
       pl.textContent = counts.completed + ' of ' + tracked.length + ' courses completed · ' +
-        counts.taking + ' in progress · ' + counts.planned + ' going to take · ' +
-        counts.waitlisted + ' waitlisted.';
+        counts.taking + ' in progress · ' + counts.waitlisted + ' waitlisted.';
     }
     var bar = $('#progress-bar-fill');
     if (bar && tracked.length) {
@@ -608,10 +607,9 @@
     if (doneLine) {
       doneLine.innerHTML = '';
       var tracked = allTrackedCodes();
-      var plannedN = tracked.filter(function (code) { return progressStatus(code) === 'planned'; }).length;
       doneLine.appendChild(document.createTextNode(
         progress.completed.length + ' of ' + tracked.length + ' completed · ' +
-        progress.taking.length + ' in progress · ' + plannedN + ' going to take — '
+        progress.taking.length + ' in progress — '
       ));
       var pa = document.createElement('a');
       pa.href = 'progress.html'; pa.textContent = 'open progress tree →';
