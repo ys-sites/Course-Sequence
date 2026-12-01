@@ -1,0 +1,26 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python build scripts
+__pycache__/
+*.pyc
+*.pyo
+
+# Node (only used for the optional jsdom verification, not by the site)
+node_modules/
+
+# Vercel CLI local state (created by `vercel` / `vercel link`)
+.vercel/
+
+# Env files (the site needs none — nothing secret is ever committed)
+.env
+.env.*
+
+# Logs
+*.log
+
+# Nothing the site needs is ignored: index.html, app.js, styles.css,
+# vercel.json, data/, images/ and fonts/ are all tracked and deployed.

@@ -48,7 +48,20 @@ window.PLAN_TEACHERS = {
       "rmp": 4.0,
       "rmpNote": "107 ratings, 81% would take again, difficulty 3.3",
       "rmpUrl": "https://www.ratemyprofessors.com/professor/1615148",
-      "slug": "paradis-a"
+      "slug": "paradis-a",
+      "reddit": {
+        "ENGR 213": {
+          "rating": "Good",
+          "note": "Fair in grading, gives points for trying, helpful in office hours.",
+          "url": "https://www.reddit.com/r/Concordia/comments/1xtk7yk/"
+        },
+        "ENGR 233": {
+          "rating": "Good",
+          "note": "Fair and helpful in office hours (comment was about his ENGR 213).",
+          "url": "https://www.reddit.com/r/Concordia/comments/1vvsqa5/"
+        }
+      },
+      "note": "Best teacher for ENGR 213 — explains clearly, but grades harshly."
     },
     {
       "courses": [
@@ -110,7 +123,14 @@ window.PLAN_TEACHERS = {
       "rmp": 1.2,
       "rmpNote": "53 ratings, difficulty 4.7, only 3.7% would take again",
       "rmpUrl": "https://www.ratemyprofessors.com/professor/2031602",
-      "slug": "abi-nader-g"
+      "slug": "abi-nader-g",
+      "reddit": {
+        "PHYS 205": {
+          "rating": "Bad",
+          "note": "Several commenters say avoid him; 'Abi Nader barely curves marks.' One commenter: online course was alright, lots of homework, exams not easy but not the hardest.",
+          "url": "https://www.reddit.com/r/Concordia/comments/1pfzh8r/"
+        }
+      }
     },
     {
       "courses": [
@@ -119,8 +139,8 @@ window.PLAN_TEACHERS = {
         "ENGR 371"
       ],
       "name": "Ivan Kantor",
-      "photo": null,
-      "photoSource": null,
+      "photo": "images/kantor-i.jpg",
+      "photoSource": "https://www.concordia.ca/ginacody/chemical-materials-eng/research.html",
       "rmp": 3.8,
       "rmpNote": "ENGR 202 — only rated teacher (RMP lists him as Ivan Kantor; Concordia faculty page confirms he teaches ENGR 202)",
       "rmpUrl": "https://www.ratemyprofessors.com/professor/2913885",
@@ -137,7 +157,14 @@ window.PLAN_TEACHERS = {
       "rmp": 3.7,
       "rmpNote": "59 ratings, 72% would take again, difficulty 2.9",
       "rmpUrl": "https://www.ratemyprofessors.com/professor/2405412",
-      "slug": "saleh-w"
+      "slug": "saleh-w",
+      "reddit": {
+        "MIAE 211": {
+          "rating": "Mixed",
+          "note": "2019 thread asking which of Wael Saleh and 'Goma' is better: 'Definitely goma between those two.' 2026 thread: 'In Wael Saleh we believe.'",
+          "url": "https://www.reddit.com/r/Concordia/comments/1ph23nk/"
+        }
+      }
     },
     {
       "courses": [
@@ -149,7 +176,19 @@ window.PLAN_TEACHERS = {
       "rmp": null,
       "rmpNote": "no RMP page",
       "rmpUrl": null,
-      "slug": "sabih-a"
+      "slug": "sabih-a",
+      "reddit": {
+        "INDU 411": {
+          "rating": "Good",
+          "note": "OP says he is the teacher; a reply says 'I took one course with prof. He is highly recommended' (unnamed prof, ambiguous).",
+          "url": "https://www.reddit.com/r/Concordia/comments/k0ze4i/"
+        },
+        "MIAE 211": {
+          "rating": "Mixed",
+          "note": "One commenter: 'Worst prof at Concordia, good luck.' Another (had him for ENGR 242): 'He wasn't super lenient but the exams were reasonable.'",
+          "url": "https://www.reddit.com/r/Concordia/comments/1ph23nk/"
+        }
+      }
     },
     {
       "courses": [
@@ -180,12 +219,24 @@ window.PLAN_TEACHERS = {
         "ENGR 301"
       ],
       "name": "Ketra Schmitt",
-      "photo": null,
-      "photoSource": null,
+      "photo": "images/schmitt-k.jpg",
+      "photoSource": "https://www.concordia.ca/research/clinical-research-health/people.html",
       "rmp": 2.6,
       "rmpNote": "better of the two ENGR 301 options (alternative Dziedzic 2.2)",
       "rmpUrl": "https://www.ratemyprofessors.com/professor/1422312",
-      "slug": "schmitt-k"
+      "slug": "schmitt-k",
+      "reddit": {
+        "ENGR 301": {
+          "rating": "Mixed",
+          "note": "Optional ebook and homework are worth it; the book was 'maybe more helpful than her explanations.' Homework is a free 10%.",
+          "url": "https://www.reddit.com/r/Concordia/comments/1wd4xo6/"
+        },
+        "ENGR 392": {
+          "rating": "Good",
+          "note": "Her ENGR 302 exams are usually hard but she is friendly; ENGR 392 is easy.",
+          "url": "https://www.reddit.com/r/Concordia/comments/1pg7bu6/"
+        }
+      }
     },
     {
       "courses": [
@@ -197,7 +248,14 @@ window.PLAN_TEACHERS = {
       "rmp": 4.0,
       "rmpNote": "132 ratings, 59% would take again, difficulty 2.9",
       "rmpUrl": "https://www.ratemyprofessors.com/professor/103970",
-      "slug": "gauthier-p"
+      "slug": "gauthier-p",
+      "reddit": {
+        "ENGR 391": {
+          "rating": "Good",
+          "note": "'391 is extremely easy if you take it with Pierre Gauthier.'",
+          "url": "https://www.reddit.com/r/Concordia/comments/fxezre/"
+        }
+      }
     },
     {
       "courses": [
@@ -250,7 +308,14 @@ window.PLAN_TEACHERS = {
       "rmp": 1.1,
       "rmpNote": "45 ratings; one surfaced comment strongly negative",
       "rmpUrl": "https://www.ratemyprofessors.com/professor/2278278",
-      "slug": "hemami-a"
+      "slug": "hemami-a",
+      "reddit": {
+        "ENGR 391": {
+          "rating": "Mixed",
+          "note": "Didn't change midterm/final grades despite promising to after errors in the final (got C+).",
+          "url": "https://www.reddit.com/r/Concordia/comments/fxezre/"
+        }
+      }
     },
     {
       "courses": [
@@ -305,8 +370,8 @@ window.PLAN_TEACHERS = {
         "ENCS 282"
       ],
       "name": "Madelaine Longman",
-      "photo": null,
-      "photoSource": null,
+      "photo": "images/longman-m.jpg",
+      "photoSource": "http://periodicityjournal.blogspot.com/2025/11/madelaine-caritas-longman-three-poems.html",
       "rmp": null,
       "rmpNote": "no RMP page found; taught ENCS 282 in Winter 2026",
       "rmpUrl": null,
@@ -347,7 +412,14 @@ window.PLAN_TEACHERS = {
       "rmp": 3.3,
       "rmpNote": "28 ratings, 67% would take again, difficulty 3.5",
       "rmpUrl": "https://www.ratemyprofessors.com/professor/2096240",
-      "slug": "nazemi-a"
+      "slug": "nazemi-a",
+      "reddit": {
+        "ENGR 233": {
+          "rating": "Good",
+          "note": "'Nazemi was hella chill.' One student failed the midterm (15%), went to office hours, ended with B+.",
+          "url": "https://www.reddit.com/r/Concordia/comments/1vvsqa5/"
+        }
+      }
     },
     {
       "courses": [
@@ -409,7 +481,14 @@ window.PLAN_TEACHERS = {
       "rmp": null,
       "rmpNote": "no RMP page found (checked Nov 30, 2026)",
       "rmpUrl": null,
-      "slug": "gouw-g"
+      "slug": "gouw-g",
+      "reddit": {
+        "INDU 412": {
+          "rating": "Bad",
+          "note": "Grades 'at random/based on mood', assignments 'death', very long project, hard-to-hear lectures.",
+          "url": "https://www.reddit.com/r/Concordia/comments/15twbbv/"
+        }
+      }
     },
     {
       "courses": [
@@ -563,7 +642,14 @@ window.PLAN_TEACHERS = {
       "photoSource": "https://www.concordia.ca/faculty/alexey-kokotov.html",
       "courses": [
         "ENGR 213"
-      ]
+      ],
+      "reddit": {
+        "ENGR 233": {
+          "rating": "Good",
+          "note": "Exam 'hard but fair'; receptive after class; about 7 Ds, curved to B or C+.",
+          "url": "https://www.reddit.com/r/Concordia/comments/1vvsqa5/"
+        }
+      }
     },
     {
       "name": "Rachel Ann Morris",
@@ -587,7 +673,14 @@ window.PLAN_TEACHERS = {
         "ENGR 213",
         "ENGR 371",
         "MIAE 313"
-      ]
+      ],
+      "reddit": {
+        "MIAE 221": {
+          "rating": "Mixed",
+          "note": "Section Y professor Fall 2025. 'I think Eskandarian made them, he always make hard questions' (Dec 2025 final).",
+          "url": "https://www.reddit.com/r/Concordia/comments/1ssxcpb/"
+        }
+      }
     },
     {
       "name": "Lyes Kadem",
@@ -653,7 +746,14 @@ window.PLAN_TEACHERS = {
       "photoSource": "https://www.concordia.ca/faculty/rolf-wuthrich.html",
       "courses": [
         "ENGR 391"
-      ]
+      ],
+      "reddit": {
+        "ENGR 391": {
+          "rating": "Bad",
+          "note": "One deleted-user comment: you're 'screwed' if he teaches it. Single anonymous opinion.",
+          "url": "https://www.reddit.com/r/Concordia/comments/fxezre/"
+        }
+      }
     },
     {
       "name": "Peter Graham",
@@ -664,7 +764,14 @@ window.PLAN_TEACHERS = {
       "photoSource": "https://www.concordia.ca/faculty/peter-graham.html",
       "courses": [
         "ENGR 392"
-      ]
+      ],
+      "reddit": {
+        "ENGR 392": {
+          "rating": "Mixed",
+          "note": "Thread 'Info about ENGR 392 with Prof. Peter Graham' exists but could not be opened (Reddit rate-limited).",
+          "url": "https://www.reddit.com/r/Concordia/comments/1pg7bu6/"
+        }
+      }
     },
     {
       "name": "Herve Robert Horner",
@@ -697,15 +804,22 @@ window.PLAN_TEACHERS = {
       "photoSource": "https://www.dawsoncollege.qc.ca/news/dnews/bassel-atallah-is-new-associate-dean-of-caa/",
       "courses": [
         "ENCS 282"
-      ]
+      ],
+      "reddit": {
+        "ENCS 282": {
+          "rating": "Good",
+          "note": "'Coolest funniest most chill guy'; easy-going course.",
+          "url": "https://www.reddit.com/r/Concordia/comments/1hwr3nc/"
+        }
+      }
     },
     {
       "name": "Emily Follett-Campbell",
       "rmp": 1.3,
       "rmpUrl": "https://www.ratemyprofessors.com/professor/3024276",
       "rmpNote": "4 ratings, 0% would take again, difficulty 2.3",
-      "photo": null,
-      "photoSource": null,
+      "photo": "images/follett-campbell-e.jpg",
+      "photoSource": "https://media.journoportfolio.com/users/86659/uploads/2bd70e28-aafd-44f0-b1e2-2ceb45e33e1c.pdf",
       "courses": [
         "ENCS 282"
       ]
@@ -797,7 +911,14 @@ window.PLAN_TEACHERS = {
       "photoSource": "https://www.concordia.ca/faculty/suraj-joshi.html",
       "courses": [
         "MIAE 313"
-      ]
+      ],
+      "reddit": {
+        "MIAE 313": {
+          "rating": "Mixed",
+          "note": "A 2020 poster who had him for MIAE 211 'found it extremely difficult and felt clueless the whole semester' and passed 'due to a good curve'. Says only he teaches 313 (student claim, not verified).",
+          "url": "https://www.reddit.com/r/Concordia/comments/1hv8uop/"
+        }
+      }
     },
     {
       "name": "Tommaso Schettini",

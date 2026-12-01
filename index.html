@@ -6,9 +6,6 @@
 <title>Course Sequence — Mohamed's Concordia IE Plan</title>
 <meta name="description" content="Build your own Industrial Engineering schedule, semester by semester, to graduation.">
 <meta name="theme-color" content="#fafafa">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -130,7 +127,7 @@
     <div class="faq">
       <details><summary>Are the times and teachers real?</summary><p>No — Fall 2027 and later timetables and teachers are not published yet. Every time and teacher here is an estimate from the 2026–27 pattern, marked with *. Where a teacher is not published yet, the site says “not yet known” instead of guessing. Re-check everything when each term's timetable opens.</p></details>
       <details><summary>Is anything enrolled or saved anywhere?</summary><p>No. This is planning only. Your placements live in your own browser's localStorage, and nothing is sent to Concordia, VSB, or the Student Centre.</p></details>
-      <details><summary>Where does the difficulty (easy / medium / hard) come from?</summary><p>First-pass estimates for now — Rate My Professors difficulty plus course reputation. Reddit scraping does not work from the environment this site was built in, so the real Reddit research is a separate step: copy the prompt in reddit-research-prompt.md, paste it to another AI, and paste its results back into data/catalog.json. Courses still on estimates say so on the class panel.</p></details>
+      <details><summary>Where does the difficulty (easy / medium / hard) come from?</summary><p>12 courses now carry Reddit-sourced difficulty from the Nov 30, 2026 r/Concordia research — each of those class panels links to the Reddit thread it came from. The rest are first-pass estimates (Rate My Professors difficulty plus course reputation) and say so on the class panel. "No Reddit data found" in the research meant the thread could not be read (Reddit rate-limited the researchers), not that no threads exist.</p></details>
     </div>
   </section>
 
@@ -150,7 +147,7 @@
     <div><h4>Data</h4><a href="https://www.concordia.ca/content/dam/ginacody/miae/docs/undergraduate/sequences/INDU/September-Entry-Coop-Industrial.pdf" target="_blank" rel="noopener">IE sequence PDF</a><a href="https://www.ratemyprofessors.com" target="_blank" rel="noopener">Rate My Professors</a><a href="https://vsb.concordia.ca" target="_blank" rel="noopener">Visual Schedule Builder</a></div>
     <div><h4>Repo</h4><a href="https://github.com/ys-sites/Course-Sequence" target="_blank" rel="noopener">ys-sites/Course-Sequence</a><a href="reddit-research-prompt.md">Reddit research prompt</a><a href="#faq">FAQ</a></div>
   </div>
-  <p class="legal">Built Nov 30, 2026. Sources: IE sequence PDF, 2026–27 class data, Rate My Professors, Reddit r/Concordia (research pending — see reddit-research-prompt.md). Planning only.</p>
+  <p class="legal">Built Nov 30, 2026. Sources: IE sequence PDF, 2026–27 class data, Rate My Professors, Reddit r/Concordia (Nov 30, 2026 research; 20 courses rated, 12 in this builder). Planning only.</p>
 </div></footer>
 
 <script src="data/catalog.js"></script>

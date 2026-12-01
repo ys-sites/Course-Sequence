@@ -70,6 +70,68 @@ SCORES = {
 }
 
 
+# Reddit-sourced difficulty (Nov 30, 2026) — from
+# ~/workspace/user/files/Concordia-IE-Reddit-Difficulty-and-Teachers.pdf
+# (r/Concordia research done by another AI; 20 of 50 courses rated).
+# "No Reddit data found" in the PDF means NOT READ (Reddit rate-limited
+# the researchers with HTTP 429/403) — never a rating, so those courses
+# are NOT in this dict and keep their first-pass estimate.
+# hoursPerWeek stays null: the PDF gives no hours-per-week number for
+# any course. best/worst name Reddit's picks for the course; they are
+# Reddit fields, NOT RMP ratings, and a named teacher is not necessarily
+# a section teacher in this catalog (see data/reddit-notes.md for flags).
+REDDIT = {
+    "ENCS 282": {"level": "easy", "score": 1,
+                 "why": "Light writing course ('nothing much to do') but attendance-heavy with compulsory tutorials and lots of take-home work; some students find it tedious. Grades vary a lot by section and TAs grade most assignments.",
+                 "url": "https://www.reddit.com/r/Concordia/comments/1hwr3nc/",
+                 "best": "Bassel Atallah", "worst": "Paloma Holmes"},
+    "ENGR 301": {"level": "medium", "score": 3,
+                 "why": "Project management + engineering economics; math is mostly high-school level but time-value-of-money exam questions are tricky. Students say 3-4 full days of cramming for the whole course. Difficulty depends heavily on instructor.",
+                 "url": "https://www.reddit.com/r/Concordia/comments/1wd4xo6/",
+                 "best": "Shahram Sharifi", "worst": "Shahin Karimidorabati"},
+    "ENGR 391": {"level": "medium", "score": 3,
+                 "why": "Online/prerecorded; assignments, midterm and final are answer-based (MCQ/short answer). Difficulty depends heavily on instructor: reported easy with Gauthier, harsh with Wuthrich; a recent Hemami section complained about final grading.",
+                 "url": "https://www.reddit.com/r/Concordia/comments/fxezre/",
+                 "best": "Pierre Gauthier", "worst": "Rolf Wuthrich"},
+    "ENGR 392": {"level": "easy", "score": 2,
+                 "why": "Mostly in-class discussion/group activities, a final project/presentation, easy midterm and final quiz. Students say it can be an A+ with modest effort.",
+                 "url": "https://www.reddit.com/r/Concordia/comments/1pg7bu6/",
+                 "best": None, "worst": None},
+    "INDU 411": {"level": "hard", "score": 4,
+                 "why": "One student calls it a 'WAY HEAVIER 3.5 credit course' than an easy elective; content is CIM: G-code for CNC machines and lab software.",
+                 "url": "https://www.reddit.com/r/Concordia/comments/k0ze4i/",
+                 "best": "Amar Sabih", "worst": None},
+    "INDU 412": {"level": "hard", "score": 4,
+                 "why": "Students say assignments are hard, grading is inconsistent and the project is very long; lectures are hard to hear or understand; short due-date notice.",
+                 "url": "https://www.reddit.com/r/Concordia/comments/15twbbv/",
+                 "best": None, "worst": "Gerard Gouw"},
+    "MANA 300": {"level": "easy", "score": 1,
+                 "why": "Students call it 'chill' — chill midterm and final, project-based with team work (feasibility study + business plan). One 2026 commenter said fun but not low effort.",
+                 "url": "https://www.reddit.com/r/Concordia/comments/gge14z/",
+                 "best": "Douglas Pratt", "worst": None},
+    "MIAE 211": {"level": "medium", "score": 3,
+                 "why": "Exam is visual: views, point/line geometry, solid development and a mechanism sketch; fine if you are good at 3D visualization. Students recommend redoing assignments and past finals.",
+                 "url": "https://www.reddit.com/r/Concordia/comments/1ph23nk/",
+                 "best": None, "worst": None},
+    "MIAE 311": {"level": "medium", "score": 3,
+                 "why": "Fall 2026 midterm: 'didn't expect so many calculations. 45 mins was not enough time but the questions were fair.' Final allows a one-sided handwritten cheat sheet.",
+                 "url": "https://www.reddit.com/r/Concordia/comments/1xs1vnp/",
+                 "best": None, "worst": None},
+    "MIAE 313": {"level": "medium", "score": 3,
+                 "why": "Students split: 'Not easy with a lot of materials to study for but doable' vs 'Class is hard af'; older posts call it 'not that difficult' and simpler than 211. Covers fits, tolerances, GD&T and gears/belts/chains; labs are four-hour drawing sessions.",
+                 "url": "https://www.reddit.com/r/Concordia/comments/1hv8uop/",
+                 "best": None, "worst": None},
+    "MIAE 380": {"level": "medium", "score": 3,
+                 "why": "Mostly theory on bringing a product to market, design requirements and manufacturing, with a heavy team project.",
+                 "url": "https://www.reddit.com/r/Concordia/comments/g0hwyi/",
+                 "best": None, "worst": None},
+    "PHYS 205": {"level": "hard", "score": 4,
+                 "why": "Students call it much harder/less intuitive than PHYS 204; exams unlike practice questions; Fall 2026 midterm averages around 54-68%; finals often curved.",
+                 "url": "https://www.reddit.com/r/Concordia/comments/1pfzh8r/",
+                 "best": "Mario d'Amico", "worst": "Georges Abi-Nader"},
+}
+
+
 def C(code, title, credits, type_, prereq, level, why, sections, coreq=None, **extra):
     d = {"code": code, "title": title, "credits": credits, "type": type_,
          "prereq": prereq,
@@ -78,6 +140,14 @@ def C(code, title, credits, type_, prereq, level, why, sections, coreq=None, **e
                         "source": "first-pass estimate", "sourceUrl": None,
                         "bestTeacher": None, "worstTeacher": None},
          "sections": sections, "coreq": coreq}
+    if code in REDDIT:
+        # Reddit-sourced difficulty overwrites the first-pass estimate
+        # (level, score and why); the source is recorded, never hidden.
+        r = REDDIT[code]
+        d["difficulty"].update({"level": r["level"], "score": r["score"],
+                               "why": r["why"], "source": "reddit",
+                               "sourceUrl": r["url"],
+                               "bestTeacher": r["best"], "worstTeacher": r["worst"]})
     d.update(extra)
     return d
 
@@ -538,8 +608,12 @@ def verify(d):
                 errs.append(f"{sid}: {c['code']} bad difficulty level {d['level']}")
             if not isinstance(d["score"], int) or not 1 <= d["score"] <= 5:
                 errs.append(f"{sid}: {c['code']} bad difficulty score {d['score']}")
-            if d["source"] != "first-pass estimate" or d["sourceUrl"] is not None:
-                errs.append(f"{sid}: {c['code']} difficulty source must be first-pass estimate with null sourceUrl")
+            if d["source"] not in ("first-pass estimate", "reddit"):
+                errs.append(f"{sid}: {c['code']} bad difficulty source {d['source']}")
+            if d["source"] == "reddit" and not d["sourceUrl"]:
+                errs.append(f"{sid}: {c['code']} reddit-sourced difficulty needs sourceUrl")
+            if d["source"] == "first-pass estimate" and d["sourceUrl"] is not None:
+                errs.append(f"{sid}: {c['code']} first-pass difficulty must have null sourceUrl")
             if "workload" in c:
                 errs.append(f"{sid}: {c['code']} still has a workload field")
             if c["code"] in FALL_ONLY and not is_fall and not (c["code"] == "INDU 490" and sid == "winter-2030"):

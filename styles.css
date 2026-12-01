@@ -6,6 +6,15 @@
    Light theme per Mohamed's ask: the dark site's tokens are mirrored —
    bg #fafafa, panel #ffffff, panel2 #f4f4f5, text #09090b. Brand lime
    #c5f04a stays as the accent (logo mark, primary buttons). */
+/* Geist self-hosted (OFL): fonts/geist-latin.woff2 is the variable font
+   (weights 100-900), latin subset, downloaded from Google Fonts
+   (fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2). No CDN:
+   the site works fully offline. */
+@font-face{
+  font-family:Geist; font-style:normal; font-weight:100 900; font-display:swap;
+  src:url(fonts/geist-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root{
   --bg:#fafafa; --panel:#ffffff; --panel2:#f4f4f5; --line:#e4e4e7;
   --text:#09090b; --muted:#71717a; --faint:#a1a1aa;
@@ -193,6 +202,10 @@ h2.big{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.035em;line-height:1.08}
 .teacher-card .tname{font-weight:600;font-size:.95rem}
 .teacher-card .tcourses{font-size:.84rem;color:var(--muted)}
 .teacher-card .trmp{font-size:.86rem;margin-top:3px}
+.teacher-card .tnote{font-size:.86rem;margin-top:3px;font-style:italic}
+.teacher-card .treddit{font-size:.84rem;margin-top:3px;color:var(--muted)}
+.teacher-card .treddit a{color:inherit}
+.reddit-link{display:inline-block;font-size:.86rem;margin:2px 0 10px;color:var(--accent)}
 
 /* rules — checkmark list, like the video repo's comparison cards */
 .rules{list-style:none;margin-top:14px;display:grid;gap:10px}

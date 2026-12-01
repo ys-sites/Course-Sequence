@@ -64,11 +64,12 @@ path pre-loaded (or one-click "load recommended").
 - **Prereqs verified:** only suggest courses he is eligible to enrol in.
   Degree-counting IE courses first; full-time-only electives labelled as
   such and ranked last.
-- **Difficulty tags are first-pass estimates** (RMP difficulty + readable
-  sources). Reddit is blocked from this environment; see
-  `reddit-research-prompt.md` for the prompt he gives another AI to do the
-  Reddit research, and the `difficulty` field schema in `README.md` for
-  pasting results in.
+- **Difficulty tags:** 12 courses carry Reddit-sourced difficulty (Nov 30,
+  2026 research — see `data/reddit-notes.md`); the rest are first-pass
+  estimates (RMP difficulty + readable sources). Reddit is blocked from this
+  environment; see `reddit-research-prompt.md` for the prompt he gives
+  another AI to do the Reddit research, and the `difficulty` field schema in
+  `README.md` for pasting results in.
 
 ## After changing data
 
