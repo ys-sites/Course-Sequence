@@ -6,18 +6,37 @@ Live plan: he will link this repo to Vercel himself after the push.
 
 ## What it is
 
-A static site (no build step, no backend): `index.html` + `styles.css` +
-`app.js`, with data in `data/`. Open it by serving the folder
-(`python3 -m http.server`) or opening `index.html` directly. Deploy to
-Vercel as a static site (see `README.md`).
+A static site (no build step, no backend): `index.html` (overview) +
+`builder.html` (the builder, its own page) + `progress.html` (prerequisite /
+progress tree) + `styles.css` + `app.js` + `tree.js`, with data in `data/`.
+Open it by serving the folder (`python3 -m http.server`) or opening
+`index.html` directly. Deploy to Vercel as a static site (see `README.md`).
 
 The builder: a blank weekly grid (Mon–Fri) he fills by picking classes.
 Class bubbles → sections panel (every section, teacher face photo, RMP
-badge) → click a section to place it on the grid. Overlaps are allowed and
-both blocks stay visible. The right panel shows non-overlapping alternative
-sections for the selected class. Max 5 classes per semester, with a visible
-counter and a warning on a 6th. Each semester opens with the recommended
-path pre-loaded (or one-click "load recommended").
+badge, sort/filter by RMP rating) → click a section to place it on the grid.
+Clicking a teacher's face in a section card selects the section — it does
+NOT open Rate My Professors (that was the pop-up glitch: the face was an
+`<a>` inside the clickable card, so selecting a section also opened a new
+RMP tab). RMP opens only from the small "RMP ↗" link on the card.
+Overlaps are allowed and both blocks stay visible. The right panel shows
+non-overlapping alternative sections for the selected class. Max 5 classes
+per semester, with a visible counter and a warning on a 6th. Each semester
+offers three suggested plans (Balanced / Best teachers / Lightest load).
+Mon–Thu 5:00–8:00 PM is his personal unavailable time — a neutral
+"Unavailable" band on the grid, no label beyond that; evening sections are
+still offered and flagged.
+
+The progress tree (`progress.html`, `tree.js`): the whole degree as a
+left-to-right prerequisite tree from the PREREQ table in
+`data/build_catalog.py` (edges in `catalog.json` → `graph`). Colours:
+green = completed, orange = pending (currently taking), blue = available
+next semester (prereqs done), grey = not taken yet (prereqs not done).
+Click a node for details, hover highlights its full prerequisite chain,
+drag to pan, scroll to zoom, filter by state. It shares the completed-course
+state with the builder through localStorage
+(`course-sequence-progress-v1`): marking a course completed on either page
+removes it from future semesters in the builder.
 
 ## Data — the source of truth
 
@@ -51,6 +70,18 @@ path pre-loaded (or one-click "load recommended").
   `estimated: true`). Where a teacher/time is unverified, show "not yet
   known" / "Day/time not verified", never a guess.
 - **Best teacher:** the highest-RMP section is the recommended pick.
+  Ties prefer a section that does not overlap the 5–8 PM unavailable block.
+- **5:00–8:00 PM, Mon–Thu, is his personal unavailable time.** The grid
+  shows it as a neutral "Unavailable" band. Evening sections are still
+  offered, flagged "evening — overlaps your 5–8 PM block". No other label
+  on the site — never name the reason for the block.
+- **Completed-course tracking:** he marks courses completed as he
+  progresses (builder or progress tree, same localStorage key
+  `course-sequence-progress-v1`). Completed courses leave the builder
+  and count on the progress tree. Seeded from `context/courses-completed.md`.
+- **Progress-tree colours (his, confirmed Nov 30):** green = completed,
+  orange = pending (currently taking), blue = available next semester
+  (prereqs done), grey = not taken yet (prereqs not done).
 - **Online sections first** wherever they exist.
 - **Sole-teacher rule:** if a course has only one teacher, say so plainly;
   do not flag it as a problem.
@@ -74,8 +105,10 @@ path pre-loaded (or one-click "load recommended").
 2. `python3 scripts/build_data.py`
 3. `NODE_PATH=<path to a jsdom install> node /tmp/verify-site.js` (or an
    equivalent jsdom render check) — must be 0 failed. The test asserts the
-   builder interactions (place, overlap, alternatives, max 5, persistence)
-   and the merge-correction checks.
+   builder interactions (place, overlap, alternatives, max 5, persistence,
+   sort/filter, suggested plans, completed tracking, barrier band) and the
+   progress-tree states (54 nodes, seed counts, filter, node details), plus
+   the merge-correction checks.
 
 ## Privacy
 

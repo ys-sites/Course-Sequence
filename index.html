@@ -12,8 +12,8 @@
 <a class="announce" href="#rules">Fall 2027 and later times and teachers are estimates <strong>*</strong> — planning only, nothing is enrolled. Read the rules →</a>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#c5f04a"/><rect x="6" y="8.5" width="11" height="3.5" rx="1.75" fill="#09090b"/><rect x="6" y="14.25" width="20" height="3.5" rx="1.75" fill="#09090b"/><rect x="6" y="20" width="8" height="3.5" rx="1.75" fill="#09090b"/><rect x="19.5" y="5.5" width="2.5" height="21" rx="1.25" fill="#09090b"/><rect x="17.25" y="5.5" width="7" height="2.5" rx="1.25" fill="#09090b"/></svg>Course Sequence</a>
-  <nav class="menu" aria-label="Main"><a href="#builder">Builder</a><a href="#path">Path</a><a href="#teachers">Teachers</a><a href="#rules">Rules</a></nav>
-  <a class="btn brand sm" href="#builder">Open builder</a>
+  <nav class="menu" aria-label="Main"><a href="builder.html">Builder</a><a href="progress.html">Progress</a><a href="#path">Path</a><a href="#teachers">Teachers</a><a href="#rules">Rules</a></nav>
+  <a class="btn brand sm" href="builder.html">Open builder</a>
 </div></header>
 
 <main id="top" class="wrap">
@@ -28,7 +28,7 @@
         <div class="mini" aria-hidden="true"><div class="tr" style="top:12px"><b style="left:0%;width:22%;background:#2e6fb7"></b><b style="left:30%;width:18%;background:#148f77"></b><b style="left:60%;width:26%;background:#7d3c98"></b></div><div class="tr" style="top:32px"><b style="left:0%;width:14%;background:#b9770e"></b><b style="left:20%;width:30%;background:#2e6fb7"></b><b style="left:56%;width:20%;background:#c0392b"></b></div><div class="tr" style="top:52px"><b style="left:0%;width:34%;background:#148f77"></b><b style="left:40%;width:22%;background:#7d3c98"></b></div><div class="tr" style="top:72px"><b style="left:0%;width:100%;background:#e4e4e7"></b></div></div>
         <span class="kicker">Build your own schedule</span>
         <h2>Pick classes, place sections, play with it</h2>
-        <button class="btn brand" id="start-builder">Open the builder</button>
+        <a class="btn brand" href="builder.html">Open the builder</a>
       </div>
       <a class="path" href="#path" style="text-decoration:none;color:inherit">
         <div class="chipwall" aria-hidden="true"><span>Fall 2027</span><span>Winter 2028</span><span>Fall 2028</span><span>Winter 2029</span><span>Fall 2029</span><span>Winter 2030</span><span>Fall 2030</span><span>Winter 2031</span></div>
@@ -38,6 +38,7 @@
       </a>
     </div>
     <div class="numbers" id="hero-stats"></div>
+    <p class="muted" style="margin-top:20px">Already started? <a href="progress.html">See your progress tree →</a></p>
     <p class="proof">Built from the IE sequence &middot; 31 teachers in the guide &middot; planning only</p>
   </section>
 
@@ -47,7 +48,7 @@
     <ol class="three">
       <li><span>1</span><h3>Pick a semester</h3><p>Fall 2027 through Winter 2031. The last two are overflow, in case the 4-year path does not fit everything.</p></li>
       <li><span>2</span><h3>Click a class bubble</h3><p>Every class you are eligible for, with its workload colour. The panel shows all its sections — teacher face, rating, days and times.</p></li>
-      <li><span>3</span><h3>Place sections on the grid</h3><p>Overlaps stay visible side by side. The right panel shows the same class's sections that do not clash, so you can swap.</p></li>
+      <li><span>3</span><h3>Place sections on the grid</h3><p>The builder is its own page — overlaps stay visible side by side, and the right panel shows the same class's sections that do not clash, so you can swap.</p></li>
     </ol>
   </section>
 
@@ -56,48 +57,6 @@
     <p class="muted">Goal: finish in <strong>four years</strong> (through Winter 2030). Fall 2030 and Winter 2031 are overflow semesters in the picker, in case the 4-year path does not fit everything.</p>
     <ol class="timeline" id="timeline"></ol>
     <p class="muted" id="progress-line"></p>
-  </section>
-
-  <!-- ============ BUILDER ============ -->
-  <section class="panel" id="builder">
-    <h2>Schedule builder</h2>
-    <div class="semester-picker" id="semester-picker" role="tablist" aria-label="Semester"></div>
-
-    <div class="toolbar">
-      <span class="counter" id="class-counter">0/5 classes</span>
-      <span class="load-dots" id="load-dots" title="Workload balance of placed classes"></span>
-      <button class="btn sm brand" id="load-recommended">Load recommended</button>
-      <button class="btn sm ghost" id="clear-semester">Clear</button>
-    </div>
-    <p class="warning" id="max-warning" hidden>That would be a 6th class — max 5 per semester. Remove one first, or swap a section instead.</p>
-    <p class="muted" id="semester-note"></p>
-
-    <div class="builder-grid">
-      <!-- left: classes + sections -->
-      <div class="panel-col">
-        <h3>Classes you can take</h3>
-        <p class="muted small">Click a class to see its sections. Workload: <span class="dot green"></span> lighter <span class="dot yellow"></span> medium <span class="dot red"></span> heavy.</p>
-        <div class="search"><input data-filter=".bubble" placeholder="Search classes by code or title…" aria-label="Search classes"></div>
-        <div class="bubble-wall" id="bubble-wall"></div>
-        <div id="sections-panel"></div>
-      </div>
-
-      <!-- center: timetable -->
-      <div class="grid-col">
-        <h3 id="grid-title">Weekly timetable</h3>
-        <div class="timetable" id="timetable"></div>
-        <div id="online-bar"></div>
-        <p class="muted small">Click a block on the grid to select it. Click it again (or Remove) to take it off. Overlaps are allowed — both classes stay visible.</p>
-      </div>
-
-      <!-- right: alternatives -->
-      <div class="panel-col">
-        <h3>Alternatives</h3>
-        <p class="muted small">Other sections of the selected class that do <strong>not</strong> overlap anything on your grid. Click one to swap it in.</p>
-        <div id="alternatives-panel"><p class="muted">Select a class to see its non-overlapping sections here.</p></div>
-        <div id="placement-detail"></div>
-      </div>
-    </div>
   </section>
 
   <!-- ============ TEACHERS ============ -->
@@ -114,6 +73,8 @@
     <ul class="rules">
       <li><strong>Online first</strong> — online sections are picked wherever they exist. Only PHYS 205 (eConcordia) is a confirmed online lecture; every IE core course was in person in 2026–27.</li>
       <li><strong>Best teacher</strong> — the highest-rated teacher's section is the recommended pick for a course.</li>
+      <li><strong>5:00–8:00 PM is your personal unavailable time</strong> (Mon–Thu) — shown as an Unavailable band on the grid. Evening sections are still offered and flagged.</li>
+      <li><strong>Mark courses completed as you finish them</strong> — on the Progress page or in the builder. Completed courses leave the builder and count toward your progress.</li>
       <li><strong>One teacher only?</strong> The guide says so plainly — it is not flagged as a problem and the course is not avoided.</li>
       <li><strong>Max 5 classes per semester</strong>, with a balanced load — never all heavy classes in one term.</li>
       <li><strong>ENCS 282 needs the Engineering Writing Test passed</strong> (or ENCS 272 with C−). Confirm EWT status before counting on it.</li>
@@ -133,8 +94,8 @@
   <section>
     <div class="final">
       <h2 class="big">Ready to plan your degree?</h2>
-      <a class="btn brand" href="#builder">Open the builder</a>
-      <p>Planning only — nothing is enrolled or saved anywhere.</p>
+      <a class="btn brand" href="builder.html">Open the builder</a>
+      <p>Planning only — nothing is enrolled or saved anywhere. <a href="progress.html">See your progress tree →</a></p>
     </div>
   </section>
 </main>
@@ -142,7 +103,7 @@
 <footer class="foot"><div class="wrap">
   <div class="cols">
     <div><a class="logo" href="#top"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#c5f04a"/><rect x="6" y="8.5" width="11" height="3.5" rx="1.75" fill="#09090b"/><rect x="6" y="14.25" width="20" height="3.5" rx="1.75" fill="#09090b"/><rect x="6" y="20" width="8" height="3.5" rx="1.75" fill="#09090b"/><rect x="19.5" y="5.5" width="2.5" height="21" rx="1.25" fill="#09090b"/><rect x="17.25" y="5.5" width="7" height="2.5" rx="1.25" fill="#09090b"/></svg>Course Sequence</a><p style="margin-top:12px;max-width:300px">An interactive schedule builder for Concordia Industrial Engineering — build your own timetable, semester by semester, to graduation.</p></div>
-    <div><h4>Plan</h4><a href="#builder">Builder</a><a href="#path">4-year path</a><a href="#teachers">Teachers</a><a href="#rules">Rules</a></div>
+    <div><h4>Plan</h4><a href="builder.html">Builder</a><a href="progress.html">Progress tree</a><a href="#path">4-year path</a><a href="#teachers">Teachers</a><a href="#rules">Rules</a></div>
     <div><h4>Data</h4><a href="https://www.concordia.ca/content/dam/ginacody/miae/docs/undergraduate/sequences/INDU/September-Entry-Coop-Industrial.pdf" target="_blank" rel="noopener">IE sequence PDF</a><a href="https://www.ratemyprofessors.com" target="_blank" rel="noopener">Rate My Professors</a><a href="https://vsb.concordia.ca" target="_blank" rel="noopener">Visual Schedule Builder</a></div>
     <div><h4>Repo</h4><a href="https://github.com/ys-sites/Course-Sequence" target="_blank" rel="noopener">ys-sites/Course-Sequence</a><a href="reddit-research-prompt.md">Reddit research prompt</a><a href="#faq">FAQ</a></div>
   </div>
