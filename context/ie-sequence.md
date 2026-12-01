@@ -67,9 +67,8 @@ the path, not a data error; flag it if the plan changes.
 - **ENCS 282 needs the Engineering Writing Test passed**, or ENCS 272
   with C- or higher. If he has not passed the EWT, take ENCS 272 first and
   move ENCS 282 a term later.
-- **Co-op work terms** are milestones, not classes: Work Term 1 needs 30
-  program credits including ENCS 282. Milestones live in
-  `data/catalog.json` (`milestones`).
+- **Co-op work terms are left out of the plan** (his call, Nov 30 –
+  Dec 1, 2026): the builder, overview and progress tree show classes only.
 
 ## Electives he cares about
 

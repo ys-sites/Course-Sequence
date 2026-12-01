@@ -622,6 +622,21 @@ WINTER_ONLY = {"INDU 321", "INDU 342", "INDU 371", "INDU 372", "INDU 424",
 
 NOT_OFFERED = {"INDU 411", "INDU 498"}  # in the official table but n/a in every 2026-27 term
 
+# Progress-tree column floor (0 = first column) for courses gated by
+# permission or a credit count instead of prerequisite courses. Without a
+# floor they land in the first "no prerequisites" column next to the real
+# foundation courses. Column 3 = third-year IE core (INDU 311/320/324),
+# column 4 = the INDU elective column. Checked against the current
+# Concordia calendar on 2026-12-01 (INDU 498: "Permission of the Department
+# Chair is required." — no prerequisite courses).
+TREE_FLOOR = {
+    "INDU 498": (4, "No prerequisite courses, but needs Department Chair permission. It is a 400-level topics elective, so the tree shows it with the other INDU electives."),
+    "BSTA 478": (4, "No prerequisite courses, but needs JMSB permission. It is a 400-level elective, so the tree shows it with the other electives."),
+    "ENGR 412": (4, "Needs 75 program credits, a 3.00 CGPA and department permission, so the tree shows it with the final-year electives."),
+    "ENGR 411": (4, "Needs department permission on top of ENCS 282, so the tree shows it with the electives."),
+    "MANA 300": (3, "No prerequisite courses, but needs 60 credits (third year), so the tree shows it with the third-year courses."),
+}
+
 
 def build_graph(semesters):
     """Prerequisite graph for the progress tree page (progress.html).
@@ -661,6 +676,10 @@ def build_graph(semesters):
                        "prior": True, "status": None,
                        "scheduleNote": WINTER_2027_DETAILS.get(code),
                        "prereqText": ", ".join(sorted(prereqs)) or "None"}
+    for code, (floor, why) in TREE_FLOOR.items():
+        assert code in nodes, f"TREE_FLOOR names {code}, which is not a tree node"
+        nodes[code]["minDepth"] = floor
+        nodes[code]["placementNote"] = why
     edges = sorted({(p, code) for code, n in nodes.items()
                     for p in n["prereqs"] if p in nodes})
     return {"nodes": [nodes[k] for k in sorted(nodes)],

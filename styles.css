@@ -306,6 +306,7 @@ footer.foot{border-top:1px solid var(--line);margin-top:72px;padding:48px 0 56px
 .tree-viewport{position:absolute;top:0;left:0;transform-origin:0 0}
 #tree-edges{position:absolute;top:0;left:0;overflow:visible}
 #tree-nodes{position:relative}
+.tree-col-label{position:absolute;top:0;width:172px;font-size:.7rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#71717a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tree-edge{fill:none;stroke:#d1d5db;stroke-width:1.5}
 .tree-edge.hl{stroke:var(--text);stroke-width:2}
 .tree-edge.dim{opacity:.15}

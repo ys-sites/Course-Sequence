@@ -19,7 +19,8 @@
     locked: { label: 'Not taken yet — prereqs not done', cls: 'st-locked' }
   };
 
-  var NODE_W = 172, NODE_H = 56, COL_GAP = 44, ROW_GAP = 12;
+  var NODE_W = 172, NODE_H = 56, COL_GAP = 44, ROW_GAP = 12, HEADER_H = 30;
+  var colCount = 0;
 
   var nodes = {};
   var children = {};
@@ -91,6 +92,9 @@
       seen[code] = true;
       var ps = (parents[code] || []).filter(function (p) { return nodes[p]; });
       var v = ps.length ? 1 + Math.max.apply(null, ps.map(function (p) { return d(p, seen); })) : 0;
+      // Permission- / credit-gated courses (INDU 498, MANA 300, ...) have no
+      // prereq courses but are not foundation courses: keep them right.
+      v = Math.max(v, nodes[code].minDepth || 0);
       depth[code] = v;
       return v;
     }
@@ -107,7 +111,7 @@
     function place() {
       Object.keys(order).forEach(function (c) {
         order[c].forEach(function (code, i) {
-          pos[code] = { col: +c, row: i, x: (+c) * (NODE_W + COL_GAP), y: i * (NODE_H + ROW_GAP) };
+          pos[code] = { col: +c, row: i, x: (+c) * (NODE_W + COL_GAP), y: HEADER_H + i * (NODE_H + ROW_GAP) };
         });
       });
     }
@@ -132,8 +136,13 @@
     var maxCol = Math.max.apply(null, colKeys);
     var maxRows = 0;
     colKeys.forEach(function (c) { maxRows = Math.max(maxRows, order[c].length); });
+    colCount = maxCol + 1;
     contentW = (maxCol + 1) * NODE_W + maxCol * COL_GAP;
-    contentH = maxRows * NODE_H + (maxRows - 1) * ROW_GAP;
+    contentH = HEADER_H + maxRows * NODE_H + (maxRows - 1) * ROW_GAP;
+  }
+  function colLabel(c) {
+    if (c === 0) return 'Start here · no prerequisites';
+    return 'Step ' + (c + 1) + ' · after step ' + c;
   }
 
   /* ---------- render ---------- */
@@ -161,6 +170,11 @@
       });
     });
     host.innerHTML = '';
+    for (var c = 0; c < colCount; c++) {
+      var lab = el('div', 'tree-col-label', colLabel(c));
+      lab.style.left = (c * (NODE_W + COL_GAP)) + 'px';
+      host.appendChild(lab);
+    }
     Object.keys(nodes).forEach(function (code) {
       var n = nodes[code];
       var p = pos[code];
@@ -371,6 +385,7 @@
 
     host.appendChild(el('p', '', 'Offered: ' + (n.terms || []).join(', ')));
     host.appendChild(el('p', '', 'Prereq: ' + (n.prereqText || 'None')));
+    if (n.placementNote) host.appendChild(el('p', 'muted small', n.placementNote));
 
     var teachers = teacherNamesFor(code).sort(function (a, b) {
       var ra = rmpFor(a), rb = rmpFor(b);

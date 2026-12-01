@@ -63,7 +63,9 @@ window.PLAN_CATALOG = {
         ],
         "prior": false,
         "status": null,
-        "prereqText": "Permission from JMSB"
+        "prereqText": "Permission from JMSB",
+        "minDepth": 4,
+        "placementNote": "No prerequisite courses, but needs JMSB permission. It is a 400-level elective, so the tree shows it with the other electives."
       },
       {
         "code": "CHEM 205",
@@ -453,7 +455,9 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": false,
         "status": null,
-        "prereqText": "ENCS 282 + department permission"
+        "prereqText": "ENCS 282 + department permission",
+        "minDepth": 4,
+        "placementNote": "Needs department permission on top of ENCS 282, so the tree shows it with the electives."
       },
       {
         "code": "ENGR 412",
@@ -482,7 +486,9 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": false,
         "status": null,
-        "prereqText": "ENCS 282 + 75 program credits + CGPA 3.00 + department permission"
+        "prereqText": "ENCS 282 + 75 program credits + CGPA 3.00 + department permission",
+        "minDepth": 4,
+        "placementNote": "Needs 75 program credits, a 3.00 CGPA and department permission, so the tree shows it with the final-year electives."
       },
       {
         "code": "INDU 211",
@@ -1110,7 +1116,9 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": false,
         "status": "not offered",
-        "prereqText": "Permission of the Department is required."
+        "prereqText": "Permission of the Department is required.",
+        "minDepth": 4,
+        "placementNote": "No prerequisite courses, but needs Department Chair permission. It is a 400-level topics elective, so the tree shows it with the other INDU electives."
       },
       {
         "code": "MANA 300",
@@ -1139,7 +1147,9 @@ window.PLAN_CATALOG = {
         ],
         "prior": false,
         "status": null,
-        "prereqText": "60 credits + ADMI 201/202 or MANA 201 or instructor permission"
+        "prereqText": "60 credits + ADMI 201/202 or MANA 201 or instructor permission",
+        "minDepth": 3,
+        "placementNote": "No prerequisite courses, but needs 60 credits (third year), so the tree shows it with the third-year courses."
       },
       {
         "code": "MATH 203",
