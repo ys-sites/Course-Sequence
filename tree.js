@@ -20,7 +20,7 @@
   };
 
   var NODE_W = 172, NODE_H = 56, COL_GAP = 44, ROW_GAP = 12, HEADER_H = 30;
-  var ZONE_GAP = 84, ZONE_PAD = 14, GROUP_H = 46;
+  var ZONE_GAP = 84, ZONE_PAD = 14, GROUP_H = 72;
   var colCount = 0;
   var zone = null;  // electives zone box, right of the required-course tree
 
@@ -667,12 +667,6 @@
   function bindLocalDataControls() {
     var feedback = $('#data-feedback');
     function say(msg) { if (feedback) feedback.textContent = msg; }
-    var sav = $('#save-data');
-    if (sav) sav.addEventListener('click', function () {
-      var ok = store.saveNow();
-      var now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      say(ok ? ('Saved locally in this browser at ' + now + '.') : 'Browser storage is blocked — changes stay active until you leave.');
-    });
     var clrAll = $('#clear-all-courses');
     if (clrAll) clrAll.addEventListener('click', function () {
       if (!window.confirm('Clear all course statuses and saved schedules so you can start fresh from 0?')) return;

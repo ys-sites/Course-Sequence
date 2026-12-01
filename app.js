@@ -142,7 +142,8 @@
   function isCompleted(code) { return progress.completed.indexOf(code) !== -1; }
   function progressStatus(code) { return store.statusOf(code, progress, placements); }
   function allTrackedCodes() {
-    if (CAT && CAT.graph && CAT.graph.nodes) return CAT.graph.nodes.map(function (n) { return n.code; });
+    // Required courses only — electives are tracked in their own zone/credits.
+    if (CAT && CAT.graph && CAT.graph.nodes) return CAT.graph.nodes.filter(function (n) { return !n.electiveGroup; }).map(function (n) { return n.code; });
     var seen = {};
     CAT.semesters.forEach(function (s) { (s.courses || []).forEach(function (c) { if (c.code) seen[c.code] = true; }); });
     return Object.keys(seen);
@@ -519,7 +520,7 @@
     });
     var pl = $('#progress-line');
     if (pl) {
-      pl.textContent = counts.completed + ' of ' + tracked.length + ' courses completed · ' +
+      pl.textContent = counts.completed + ' of ' + tracked.length + ' required courses completed · ' +
         counts.taking + ' in progress · ' + counts.waitlisted + ' waitlisted.';
     }
     var bar = $('#progress-bar-fill');
@@ -608,8 +609,8 @@
       doneLine.innerHTML = '';
       var tracked = allTrackedCodes();
       doneLine.appendChild(document.createTextNode(
-        progress.completed.length + ' of ' + tracked.length + ' completed · ' +
-        progress.taking.length + ' in progress — '
+        tracked.filter(function (c) { return progress.completed.indexOf(c) !== -1; }).length + ' of ' + tracked.length + ' required courses completed · ' +
+        tracked.filter(function (c) { return progress.taking.indexOf(c) !== -1; }).length + ' in progress — '
       ));
       var pa = document.createElement('a');
       pa.href = 'progress.html'; pa.textContent = 'open progress tree →';
@@ -937,7 +938,6 @@
     var dayEnd = ends.length ? Math.max.apply(null, [21 * 60].concat(ends)) : 21 * 60;
 
     for (var h = dayStart / 60; h <= dayEnd / 60; h++) {
-      if (h % 2 && h * 60 !== dayEnd && h * 60 !== dayStart) continue;
       var s = el('span', '', (h % 12 === 0 ? 12 : h % 12) + (h < 12 ? ' AM' : ' PM'));
       s.style.top = ((h * 60 - dayStart) / (dayEnd - dayStart) * 100) + '%';
       times.appendChild(s);
@@ -1068,6 +1068,31 @@
   }
 
   /* ---------- builder: alternatives + detail ---------- */
+  function altCard(course, sec) {
+    var card = el('div', 'alt-card');
+    var head = el('div', 'section-head');
+    head.appendChild(teacherFaceHtml(sec.teacher || 'Not yet known', false));
+    var nb = el('div', '');
+    nb.appendChild(el('div', 'teacher-name', (sec.teacher || 'Not yet known') + (sec.estimated ? ' *' : '')));
+    var r2 = sectionRmp(sec);
+    nb.appendChild(el('div', 'teacher-sub', 'Section ' + (sec.section || sec.id) + ' · ' + (typeof r2 === 'number' ? ('RMP ' + r2.toFixed(1) + '/5') : 'Unrated')));
+    if (sec.teacher && sec.teacher !== 'Not yet known' && sec.teacher !== 'No fixed teacher') {
+      nb.appendChild(rmpLinkEl(sec.teacher));
+    }
+    head.appendChild(nb);
+    card.appendChild(head);
+    card.appendChild(el('div', 'section-meta', sectionTimeText(sec)));
+    var tags = el('div', 'tag-row');
+    if (sec.online) tags.appendChild(el('span', 'badge badge-online', 'Online'));
+    if (isEveningSection(sec)) tags.appendChild(el('span', 'badge badge-evening', 'Evening'));
+    if (!sec.online && !(sec.meetings && sec.meetings.length)) tags.appendChild(el('span', 'badge badge-est', 'Time TBA *'));
+    if (tags.childNodes.length) card.appendChild(tags);
+    makeInteractiveCard(card, function () { placeSection(course.code, sec.id); });
+    return card;
+  }
+
+  /* Right column: alternative teachers/sections for EVERY class on the
+     schedule (selected class first), not only the selected one. */
   function renderAlternatives() {
     var panel = $('#alternatives-panel');
     if (!panel) return;
@@ -1075,67 +1100,77 @@
     var sem = currentSemester();
     var detail = $('#placement-detail');
     if (detail) detail.innerHTML = '';
-    if (!state.selectedCourse) {
-      panel.appendChild(el('p', 'muted', 'Select a class to see its non-overlapping sections here.'));
+    var placedList = placedFor(sem.id);
+    var codes = placedList.map(function (p) { return p.course; });
+    if (state.selectedCourse) {
+      codes = codes.filter(function (c) { return c !== state.selectedCourse; });
+      codes.unshift(state.selectedCourse);
+    }
+    if (!codes.length) {
+      panel.appendChild(el('p', 'muted', 'Add classes to see the alternative teachers for each one.'));
       return;
     }
-    var course = findCourse(sem, state.selectedCourse);
-    if (!course) { panel.appendChild(el('p', 'muted', 'Class not found.')); return; }
-    if (course.status === 'not confirmed') {
-      panel.appendChild(el('p', 'muted', 'No sections to swap — this class is not confirmed. ' + (course.lead || '')));
-      return;
-    }
-    if (course.status === 'not offered') {
-      panel.appendChild(el('p', 'muted', 'No sections to swap — this class is not offered in 2026-27. ' + (course.note || '')));
-      return;
-    }
-
-    var placed = placedFor(sem.id).filter(function (p) { return p.course === course.code; })[0];
-    var alts = (course.sections || []).filter(function (sec) {
-      if (placed && placed.sectionId === sec.id) return false;
-      return !sectionOverlapsGrid(sec, sem.id, course.code);
-    });
-    if (!alts.length) {
-      panel.appendChild(el('p', 'muted', (course.sections || []).length === 1 ? 'Only one section is listed for this course.' : 'Every other timed section overlaps your schedule.'));
-    }
-    alts = sortCandidateSections(alts);
-    alts.forEach(function (sec) {
-      var card = el('div', 'alt-card');
-      var head = el('div', 'section-head');
-      head.appendChild(teacherFaceHtml(sec.teacher || 'Not yet known', false));
-      var nb = el('div', '');
-      nb.appendChild(el('div', 'teacher-name', (sec.teacher || 'Not yet known') + (sec.estimated ? ' *' : '')));
-      var r2 = sectionRmp(sec);
-      nb.appendChild(el('div', 'teacher-sub', 'Section ' + (sec.section || sec.id) + ' · ' + (typeof r2 === 'number' ? ('RMP ' + r2.toFixed(1) + '/5') : 'Unrated')));
-      if (sec.teacher && sec.teacher !== 'Not yet known' && sec.teacher !== 'No fixed teacher') {
-        nb.appendChild(rmpLinkEl(sec.teacher));
+    codes.forEach(function (code) {
+      var course = findCourse(sem, code);
+      if (!course) return;
+      var placed = placedList.filter(function (p) { return p.course === code; })[0];
+      var current = placed ? findSection(course, placed.sectionId) : null;
+      var box = el('details', 'alt-group' + (code === state.selectedCourse ? ' active' : ''));
+      box.open = true;
+      box.dataset.course = code;
+      var sum = el('summary', '');
+      var top = el('div', 'alt-group-top');
+      top.appendChild(el('strong', '', code + ' · ' + course.title));
+      var countEl = el('span', 'alt-count', '');
+      top.appendChild(countEl);
+      sum.appendChild(top);
+      if (current) {
+        var cr = sectionRmp(current);
+        sum.appendChild(el('span', 'alt-current', 'Now: ' + (current.teacher || 'Not yet known') +
+          (typeof cr === 'number' ? ' (RMP ' + cr.toFixed(1) + ')' : '') + ' · ' + sectionTimeText(current)));
+      } else {
+        sum.appendChild(el('span', 'alt-current', 'Not on your schedule yet — pick a section below.'));
       }
-      head.appendChild(nb);
-      card.appendChild(head);
-      card.appendChild(el('div', 'section-meta', sectionTimeText(sec)));
-      var tags = el('div', 'tag-row');
-      if (sec.online) tags.appendChild(el('span', 'badge badge-online', 'Online'));
-      if (isEveningSection(sec)) tags.appendChild(el('span', 'badge badge-evening', 'Evening'));
-      if (!sec.online && !(sec.meetings && sec.meetings.length)) tags.appendChild(el('span', 'badge badge-est', 'Time TBA *'));
-      if (tags.childNodes.length) card.appendChild(tags);
-      makeInteractiveCard(card, function () { placeSection(course.code, sec.id); });
-      panel.appendChild(card);
-    });
+      box.appendChild(sum);
+      var body = el('div', 'alt-group-body');
+      box.appendChild(body);
+      panel.appendChild(box);
 
-    if (placed && detail) {
-      var sec = findSection(course, placed.sectionId);
-      if (sec) {
-        var d = el('div', 'detail-card');
-        d.appendChild(el('h4', '', course.code + ' — on your schedule'));
-        d.appendChild(el('div', '', 'Section ' + (sec.section || sec.id) + ' · ' + (sec.teacher || 'Not yet known')));
-        d.appendChild(el('div', 'muted small', sectionTimeText(sec)));
-        var rm = el('button', 'link-btn', 'Remove from schedule');
+      if (course.status === 'not confirmed') {
+        countEl.textContent = '—';
+        body.appendChild(el('p', 'alt-note', 'No sections — this class is not confirmed. ' + (course.lead || '')));
+        return;
+      }
+      if (course.status === 'not offered') {
+        countEl.textContent = '—';
+        body.appendChild(el('p', 'alt-note', 'No sections — not offered in 2026-27. ' + (course.note || '')));
+        return;
+      }
+      if (current && /nazemi/i.test(current.teacher || '') && code === 'ENGR 233') {
+        body.appendChild(el('p', 'alt-keep', 'You are keeping Alireza Nazemi for ENGR 233 — other sections are shown for reference only.'));
+      }
+      var others = (course.sections || []).filter(function (sec) { return !(placed && placed.sectionId === sec.id); });
+      var alts = sortCandidateSections(others.filter(function (sec) { return !sectionOverlapsGrid(sec, sem.id, course.code); }));
+      var clash = others.length - alts.length;
+      countEl.textContent = alts.length + (alts.length === 1 ? ' option' : ' options');
+      if (!(course.sections || []).length) {
+        body.appendChild(el('p', 'alt-note', 'No sections listed for this class.'));
+      } else if (!others.length) {
+        body.appendChild(el('p', 'alt-note', 'Only one section is listed — no other teacher to switch to.'));
+      } else if (!alts.length) {
+        body.appendChild(el('p', 'alt-note', 'Every other section overlaps your schedule.'));
+      }
+      alts.forEach(function (sec) { body.appendChild(altCard(course, sec)); });
+      if (alts.length && clash) {
+        body.appendChild(el('p', 'alt-note', clash + ' more section' + (clash === 1 ? '' : 's') + ' hidden — they overlap your schedule.'));
+      }
+      if (placed) {
+        var rm = el('button', 'link-btn', 'Remove ' + code + ' from schedule');
         rm.type = 'button';
         rm.addEventListener('click', function () { removePlacement(course.code); });
-        d.appendChild(rm);
-        detail.appendChild(d);
+        body.appendChild(rm);
       }
-    }
+    });
   }
 
   /* ---------- rating filter helpers & teacher directory (index.html) ---------- */
@@ -1282,12 +1317,6 @@
   function bindLocalDataControls() {
     var feedback = $('#data-feedback');
     function say(msg) { if (feedback) feedback.textContent = msg; }
-    var sav = $('#save-data');
-    if (sav) sav.addEventListener('click', function () {
-      var ok = store.saveNow();
-      var now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      say(ok ? ('Saved locally in this browser at ' + now + '.') : 'Browser storage is blocked — changes stay active until you leave.');
-    });
     var clrAll = $('#clear-all-courses');
     if (clrAll) clrAll.addEventListener('click', function () {
       if (!window.confirm('Clear all course statuses and saved schedules so you can start fresh from 0?')) return;

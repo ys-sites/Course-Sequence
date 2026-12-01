@@ -17,7 +17,7 @@
   <a class="btn brand sm" href="progress.html">See progress</a>
 </div></header>
 
-<main id="top" class="wrap">
+<main id="top" class="wrap wrap-wide">
   <!-- ============ BUILDER ============ -->
   <section class="panel" id="builder">
     <h2>Schedule builder</h2>
@@ -56,24 +56,24 @@
       <div class="grid-col">
         <h3 id="grid-title" tabindex="-1">Weekly timetable</h3>
         <p id="schedule-count" class="muted small" aria-live="polite"></p>
-        <div id="schedule-roster" aria-label="Selected courses"></div>
         <div class="timetable" id="timetable" tabindex="0" role="region" aria-label="Weekly timetable, scroll horizontally on small screens"></div>
+        <h3 class="roster-title">Your classes this term</h3>
+        <div id="schedule-roster" aria-label="Selected courses"></div>
         <p class="muted small" style="margin-top:10px">* Meeting times and instructors are estimates for future terms. Check the <a href="https://www.concordia.ca/students/registration.html" target="_blank" rel="noopener">Concordia class schedule</a> for published sections, labs and tutorials.</p>
       </div>
 
       <!-- right: alternatives -->
       <div class="panel-col">
-        <h3>Alternatives</h3>
-        <p class="muted small">Other sections of the selected class that do not overlap your timetable. Click one to swap it in.</p>
-        <div id="alternatives-panel"><p class="muted">Select a class to see its non-overlapping sections here.</p></div>
+        <h3>Alternative teachers</h3>
+        <p class="muted small">For every class on your schedule: the other sections (teacher + time) that fit without overlapping. Click one to swap it in.</p>
+        <div id="alternatives-panel"><p class="muted">Add classes to see the alternative teachers for each one.</p></div>
         <div id="placement-detail"></div>
       </div>
     </div>
 
     <div class="local-data-bar" aria-label="Browser-local data controls">
-      <span class="muted small">Changes auto-save locally in this browser (no account needed).</span>
+      <span class="muted small">Every change saves automatically in this browser (no account needed).</span>
       <div class="local-data-actions">
-        <button type="button" class="btn sm brand" id="save-data">Save locally</button>
         <button type="button" class="btn sm ghost" id="clear-all-courses">Clear all courses</button>
         <button type="button" class="btn sm ghost" id="export-data">Export backup</button>
         <label class="btn sm ghost file-btn">Import backup<input type="file" id="import-data" accept="application/json,.json" hidden></label>
