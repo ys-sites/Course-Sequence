@@ -520,14 +520,24 @@ PRIOR = {
     "PHYS 205": ("Electricity and Magnetism", 3, "Winter 2027", ["MATH 203", "PHYS 204"]),
 }
 
-# Starting progress state (his verified record, Nov 30, 2026). The site
-# seeds localStorage from this on first run; he updates it himself as he
+# Starting progress state (verified Nov 30, 2026). The site seeds
+# localStorage from this on first run; he updates it himself as he
 # progresses (tree page or builder). Same state drives both pages.
 PROGRESS_SEED = {
     "completed": ["MATH 203", "MATH 204", "MATH 205", "CHEM 205", "PHYS 204"],
-    "taking": ["MIAE 215", "MIAE 221", "ENGR 213", "INDU 211",
-               "ACCO 220", "ENGR 201", "ENGR 233", "ENGR 245"],
+    "taking": ["MIAE 215", "MIAE 221", "ENGR 213", "INDU 211"],
+    "planned": ["ACCO 220", "ENGR 201", "ENGR 233", "ENGR 245"],
     "waitlisted": ["PHYS 205"],
+}
+
+# Verified Winter 2027 enrolled/waitlisted meeting & room details shown on the
+# Progress tree when clicking one of those courses.
+WINTER_2027_DETAILS = {
+    "ACCO 220": "Enrolled (Winter 2027): Wed 5:45–8:15 PM, MB 3.210 · Yijing Jiang",
+    "ENGR 201": "Enrolled (Winter 2027): Online lecture + TUT Wed 4:15–5:05 PM, MB 5.255",
+    "ENGR 233": "Enrolled (Winter 2027): LEC Tue/Thu 8:45–10:00 AM, H 110 (Alireza Nazemi) + TUT Mon 8:20–10:00 AM",
+    "ENGR 245": "Enrolled (Winter 2027): LEC Tue/Thu 1:15–2:30 PM, H 435 (Rajamohan Ganesan) + TUT Tue 11:45 AM–12:35 PM",
+    "PHYS 205": "Waitlisted (Winter 2027): Online (eConcordia), waitlist position 50",
 }
 
 # prereq: code -> ([must-be-done-before], [before-or-same-term])
@@ -613,11 +623,14 @@ def build_graph(semesters):
             # mark where it was taken.
             nodes[code]["terms"] = [term]
             nodes[code]["prior"] = True
+            if code in WINTER_2027_DETAILS:
+                nodes[code]["scheduleNote"] = WINTER_2027_DETAILS[code]
             continue
         nodes[code] = {"code": code, "title": title, "credits": credits,
                        "difficulty": None, "terms": [term],
                        "prereqs": sorted(prereqs), "teachers": [],
                        "prior": True, "status": None,
+                       "scheduleNote": WINTER_2027_DETAILS.get(code),
                        "prereqText": ", ".join(sorted(prereqs)) or "None"}
     edges = sorted({(p, code) for code, n in nodes.items()
                     for p in n["prereqs"] if p in nodes})

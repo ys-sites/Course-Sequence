@@ -20,6 +20,7 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": true,
         "status": null,
+        "scheduleNote": "Enrolled (Winter 2027): Wed 5:45–8:15 PM, MB 3.210 · Yijing Jiang",
         "prereqText": "None"
       },
       {
@@ -66,6 +67,7 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": true,
         "status": null,
+        "scheduleNote": null,
         "prereqText": "None"
       },
       {
@@ -113,6 +115,7 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": true,
         "status": null,
+        "scheduleNote": "Enrolled (Winter 2027): Online lecture + TUT Wed 4:15–5:05 PM, MB 5.255",
         "prereqText": "None"
       },
       {
@@ -154,6 +157,7 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": true,
         "status": null,
+        "scheduleNote": null,
         "prereqText": "MATH 205"
       },
       {
@@ -171,6 +175,7 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": true,
         "status": null,
+        "scheduleNote": "Enrolled (Winter 2027): LEC Tue/Thu 8:45–10:00 AM, H 110 (Alireza Nazemi) + TUT Mon 8:20–10:00 AM",
         "prereqText": "MATH 204, MATH 205"
       },
       {
@@ -188,6 +193,7 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": true,
         "status": null,
+        "scheduleNote": "Enrolled (Winter 2027): LEC Tue/Thu 1:15–2:30 PM, H 435 (Rajamohan Ganesan) + TUT Tue 11:45 AM–12:35 PM",
         "prereqText": "ENGR 213, PHYS 204"
       },
       {
@@ -450,6 +456,7 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": true,
         "status": null,
+        "scheduleNote": null,
         "prereqText": "None"
       },
       {
@@ -1108,6 +1115,7 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": true,
         "status": null,
+        "scheduleNote": null,
         "prereqText": "None"
       },
       {
@@ -1122,6 +1130,7 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": true,
         "status": null,
+        "scheduleNote": null,
         "prereqText": "None"
       },
       {
@@ -1136,6 +1145,7 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": true,
         "status": null,
+        "scheduleNote": null,
         "prereqText": "None"
       },
       {
@@ -1178,6 +1188,7 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": true,
         "status": null,
+        "scheduleNote": null,
         "prereqText": "MATH 204"
       },
       {
@@ -1194,6 +1205,7 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": true,
         "status": null,
+        "scheduleNote": null,
         "prereqText": "CHEM 205"
       },
       {
@@ -1353,6 +1365,7 @@ window.PLAN_CATALOG = {
         "teachers": [],
         "prior": true,
         "status": null,
+        "scheduleNote": null,
         "prereqText": "None"
       },
       {
@@ -1381,7 +1394,8 @@ window.PLAN_CATALOG = {
         ],
         "prior": true,
         "status": null,
-        "prereqText": "MATH 203 + PHYS 204"
+        "prereqText": "MATH 203 + PHYS 204",
+        "scheduleNote": "Waitlisted (Winter 2027): Online (eConcordia), waitlist position 50"
       }
     ],
     "edges": [
@@ -1642,7 +1656,9 @@ window.PLAN_CATALOG = {
         "MIAE 215",
         "MIAE 221",
         "ENGR 213",
-        "INDU 211",
+        "INDU 211"
+      ],
+      "planned": [
         "ACCO 220",
         "ENGR 201",
         "ENGR 233",

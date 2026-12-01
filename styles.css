@@ -107,6 +107,7 @@ h2.big{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.035em;line-height:1.08}
 .timeline li{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88rem}
 .timeline li.done{background:#dcfce7;border-color:#86efac}
 .timeline li.work{background:#ffedd5;border-color:#fdba74}
+.timeline li.planned-term{background:#ede9fe;border-color:#c4b5fd;color:#4c1d95}
 .timeline li.overflow{opacity:.65}
 
 /* builder */
@@ -431,6 +432,7 @@ footer.foot{border-top:1px solid var(--line);margin-top:72px;padding:48px 0 56px
 .tree-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tree-search input{margin-top:0;padding:6px 10px;font-size:.86rem;border-radius:9px;width:190px}
 .detail-terms{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.detail-schedule-note{margin:6px 0;padding:8px 10px;border-radius:8px;background:#f4f4f5;border:1px solid var(--line);font-size:.84rem;color:var(--text)}
 .detail-teachers{margin:6px 0;font-size:.88rem;line-height:1.5}
 .rmp-inline{color:var(--accent);text-decoration:none}
 .rmp-inline:hover{text-decoration:underline}

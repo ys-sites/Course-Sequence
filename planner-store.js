@@ -16,7 +16,8 @@
   var PROGRESS_BACKUP = 'course-sequence-progress-backup';
   var PLACEMENTS_KEY = 'course-sequence-placements-v1';
   var PLACEMENTS_BACKUP = 'course-sequence-placements-backup';
-  var VERSION = 2;
+  var VERSION = 3;
+  var WINTER_2027_ENROLLED = ['ACCO 220', 'ENGR 201', 'ENGR 233', 'ENGR 245'];
 
   /* Renamed section IDs keep saved schedules intact across catalog updates. */
   var SECTION_ALIASES = {
@@ -108,6 +109,20 @@
       newerBuildDetected = true;
     } else if (v < VERSION) {
       safeSet(PROGRESS_BACKUP, raw);
+      if (v < 3) {
+        /* v2 -> v3: Winter 2027 enrolled courses move from In progress (taking)
+           into Going to take (planned), keeping Fall 2026 as In progress. */
+        var oldTaking = uniqStrings(parsed.taking);
+        var oldPlanned = uniqStrings(parsed.planned);
+        var moved = [];
+        WINTER_2027_ENROLLED.forEach(function (code) {
+          if (oldTaking.indexOf(code) !== -1) moved.push(code);
+        });
+        if (moved.length) {
+          parsed.taking = oldTaking.filter(function (c) { return moved.indexOf(c) === -1; });
+          parsed.planned = uniqStrings(oldPlanned.concat(moved));
+        }
+      }
       parsed.v = VERSION;
     }
     var out = Object.assign({}, parsed);

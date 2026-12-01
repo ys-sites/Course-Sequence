@@ -319,6 +319,9 @@
     var st = nodeState[code];
     host.appendChild(el('h3', '', code + ' — ' + n.title));
     host.appendChild(el('p', 'muted small', n.credits + ' cr · ' + STATES[st].label));
+    if (n.scheduleNote) {
+      host.appendChild(el('p', 'detail-schedule-note', n.scheduleNote));
+    }
     host.appendChild(store.statusControl(code, progress, schedules, refreshLocal));
 
     var terms = store.scheduledTermsOf(code, schedules);

@@ -471,8 +471,9 @@
     });
 
     var tl = $('#timeline'); tl.innerHTML = '';
-    tl.appendChild(el('li', 'done', 'Fall 2026 ✓ done'));
-    tl.appendChild(el('li', 'done', 'Winter 2027 · in progress'));
+    tl.appendChild(el('li', 'done', 'Before Concordia ✓ 5 done'));
+    tl.appendChild(el('li', 'work', 'Fall 2026 · in progress (4)'));
+    tl.appendChild(el('li', 'planned-term', 'Winter 2027 · enrolled (4 + PHYS 205 waitlist #50)'));
     CAT.semesters.forEach(function (s) {
       var li = el('li', s.overflow ? 'overflow' : '');
       var a = el('a', 'tl-link', s.label + (s.overflow ? ' (overflow)' : ''));
