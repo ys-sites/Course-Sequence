@@ -11,7 +11,6 @@
   var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
   var DAY_NAMES = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday' };
   var DAY_START = 8 * 60, DAY_END = 20 * 60, GRID_H = 600; // 8:00–20:00
-  var MOSQUE_START = 17 * 60 + 30, MOSQUE_END = 20 * 60;
   var PALETTE = ['#2e6fb7', '#7d3c98', '#148f77', '#b9770e', '#c0392b', '#1a5276', '#6c3483', '#117a65', '#935116', '#2c3e50'];
   var LS_KEY = 'course-sequence-placements-v1';
 
@@ -188,13 +187,12 @@
     renderAll();
   }
   function bestSection(course) {
-    // Highest RMP wins (best teacher over mosque, per his rule); tie-break: no mosque clash.
+    // Highest RMP wins.
     var secs = (course.sections || []).slice();
     secs.sort(function (a, b) {
       var ra = (typeof a.rmp === 'number') ? a.rmp : -1;
       var rb = (typeof b.rmp === 'number') ? b.rmp : -1;
-      if (rb !== ra) return rb - ra;
-      return (a.mosqueClash ? 1 : 0) - (b.mosqueClash ? 1 : 0);
+      return rb - ra;
     });
     return secs[0] || null;
   }
@@ -417,7 +415,6 @@
       var tags = el('div', '');
       if (sec.online) tags.appendChild(el('span', 'badge badge-online', 'Online'));
       if (sec.estimated) tags.appendChild(el('span', 'badge badge-est', 'estimated *'));
-      if (sec.mosqueClash) tags.appendChild(el('span', 'badge badge-clash', 'clashes with mosque'));
       if (placed && placed.sectionId === sec.id) tags.appendChild(el('span', 'badge rmp-good', 'on your grid ✓'));
       card.appendChild(tags);
       if (sec.note) card.appendChild(el('div', 'section-note', sec.note));
@@ -456,12 +453,6 @@
         line.style.top = ((h * 60 - DAY_START) / (DAY_END - DAY_START) * 100) + '%';
         col.appendChild(line);
       }
-      if (day !== 'Fri') {
-        var band = el('div', 'mosque-band', 'Mosque');
-        band.style.top = ((MOSQUE_START - DAY_START) / (DAY_END - DAY_START) * 100) + '%';
-        band.style.height = ((MOSQUE_END - MOSQUE_START) / (DAY_END - DAY_START) * 100) + '%';
-        col.appendChild(band);
-      }
       // blocks for this day, with overlap lanes
       var blocks = placed.filter(function (g) { return g.meeting.day === day; });
       blocks.sort(function (a, b) { return toMin(a.meeting.start) - toMin(b.meeting.start) || toMin(a.meeting.end) - toMin(b.meeting.end); });
@@ -492,7 +483,6 @@
         b.style.background = colorFor(g.course);
         b.appendChild(el('span', 't', g.course + (m.kind !== 'LEC' ? ' ' + m.kind : '')));
         b.appendChild(el('span', 'm', g.section.teacher + ' · ' + fmtTime(m.start) + '–' + fmtTime(m.end)));
-        if (g.section.mosqueClash) b.appendChild(el('span', 'badge badge-clash', 'clashes with mosque'));
         b.title = g.course + ' — ' + g.section.teacher + ', ' + fmtTime(m.start) + '–' + fmtTime(m.end) + '. Click to select, click Remove to take it off.';
         b.addEventListener('click', function () {
           state.selectedCourse = g.course;
@@ -517,7 +507,6 @@
       bar.appendChild(el('strong', '', o.course.code + ' · ' + o.section.teacher + ' '));
       bar.appendChild(el('span', 'badge badge-online', 'Online'));
       bar.appendChild(document.createTextNode(' — no scheduled times'));
-      if (o.section.mosqueClash) bar.appendChild(el('span', 'badge badge-clash', 'clashes with mosque'));
       ob.appendChild(bar);
     });
     /* Placed sections with no verified meeting times (incl. the capstone
@@ -580,7 +569,6 @@
       head.appendChild(nb);
       card.appendChild(head);
       card.appendChild(el('div', 'section-meta', sectionTimeText(sec)));
-      if (sec.mosqueClash) card.appendChild(el('span', 'badge badge-clash', 'clashes with mosque'));
       card.addEventListener('click', function () { placeSection(course.code, sec.id); });
       panel.appendChild(card);
     });

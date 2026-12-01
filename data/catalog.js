@@ -113,7 +113,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Lab time is the 2026-27 pattern (Wed 10:45 AM-1:45 PM) — verify when the timetable publishes."
             },
             {
@@ -124,7 +123,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Sabih taught section M in Winter 2027; day/time not verified — check when the timetable publishes."
             }
           ],
@@ -164,8 +162,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
-              "note": "Ends 5:30 PM, exactly when mosque classes start — tight edge, no overlap."
+              "note": "Ends 5:30 PM."
             },
             {
               "id": "ENGR202-SS",
@@ -184,8 +181,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": true,
-              "note": "Evening section — clashes with mosque."
+              "note": "Evening section."
             },
             {
               "id": "ENGR202-R",
@@ -195,7 +191,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Section exists in the 2026-27 pattern; day/time not verified — check when the timetable publishes."
             },
             {
@@ -206,7 +201,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Section exists in the 2026-27 pattern; day/time not verified — check when the timetable publishes."
             }
           ],
@@ -248,7 +242,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Section V per the Winter 2027 pattern. The schedule named this section's teacher 'Nguyen' — almost certainly a confusion with Hoi Dick Ng; his own RMP page (4.8, 23 ratings, ENGR 251 reviews) was found Nov 30, 2026 — the old Nguyen profile (2.5) was NOT transferred."
             },
             {
@@ -259,7 +252,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Section exists in the 2026-27 pattern; day/time not verified — check when the timetable publishes."
             },
             {
@@ -270,7 +262,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Section exists in the 2026-27 pattern; day/time not verified — check when the timetable publishes."
             },
             {
@@ -281,7 +272,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Kadem is a confirmed ENGR 251 teacher (Concordia faculty page; Fall 2020 Module III); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -321,8 +311,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
-              "note": "In Winter 2027 every tutorial was a Tue/Thu evening (mosque clash) — check tutorial times when the timetable opens."
+              "note": "In Winter 2027 every tutorial was a Tue/Thu evening — check tutorial times when the timetable opens."
             },
             {
               "id": "ENGR301-R",
@@ -342,7 +331,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Winter 2027 section R teacher was reported as Dziedzic, but no public source confirms it — do not treat as fact."
             },
             {
@@ -353,7 +341,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Nasiri is a confirmed ENGR 301 teacher (syllabus Fall 2015; faculty page/CV lists ENGR 301, 2014–present); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -364,7 +351,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Han is a confirmed ENGR 301 teacher (Concordia faculty page; Winter 2022 outline); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -375,7 +361,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Hanna is a confirmed ENGR 301 teacher (Concordia faculty page); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -386,7 +371,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Tardy is a confirmed ENGR 301 teacher (Concordia faculty page); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -427,7 +411,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": ""
             },
             {
@@ -438,7 +421,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Esmail is a confirmed ENGR 311 teacher (Concordia faculty page; AITS coordinator Fall 2022); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -449,7 +431,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Paradis is a confirmed ENGR 311 teacher (Concordia faculty page); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -490,7 +471,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Section letter not published yet — estimated slot; Rivaz has also taught ENGR 371."
             },
             {
@@ -501,7 +481,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Kantor's Concordia faculty page lists ENGR 371 among his current courses; section and day/time not verified — check when the timetable publishes."
             },
             {
@@ -512,7 +491,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Rivaz is a confirmed ENGR 371 teacher (outlines Winter 2024, Winter 2022, Fall 2021 and earlier); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -523,7 +501,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Eskandarian is a confirmed ENGR 371 teacher (outline Fall 2024, Section S); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -554,7 +531,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Taught section F in 2026-27; day/time not verified for 2027-28."
             },
             {
@@ -565,7 +541,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Wuthrich is a confirmed ENGR 391 teacher (eConcordia outline Fall 2026); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -576,7 +551,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Karimfazli is a confirmed ENGR 391 teacher (outline Fall 2018; faculty page); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -607,7 +581,6 @@ window.PLAN_CATALOG = {
               "online": true,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Online (eConcordia) section — no scheduled times. Only here if the Winter 2027 waitlist (position 50) does not convert."
             },
             {
@@ -628,7 +601,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "In person, Loyola campus; waitlist was full 30/30 in Winter 2027. Teacher not found publicly."
             }
           ],
@@ -669,7 +641,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Longman taught ENCS 282 in Winter 2026 (Jan 2026 slides). Teacher rotates every term; confirm EWT status before counting on it."
             },
             {
@@ -690,7 +661,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "MacMillan is a Centre for Engineering in Society lecturer whose teaching list includes ENCS 282. Teacher rotates every term; confirm EWT status before counting on it."
             },
             {
@@ -701,7 +671,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Atallah is a confirmed ENCS 282 teacher (outline Summer 2023; assignment sheets 2024); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -712,7 +681,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Follett-Campbell is a confirmed ENCS 282 teacher (outline Summer 2024); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -723,7 +691,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Ozek Gunyel is a confirmed ENCS 282 teacher (outline Fall 2025); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -734,7 +701,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Uludag is a confirmed ENCS 282 teacher (outline, Section Z); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -745,7 +711,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Silas is a confirmed ENCS 282 teacher (outline 2022; ENCS 282 coursepack author; Teaching Excellence Award winner); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -756,7 +721,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Gomaa is a confirmed ENCS 282 teacher (Concordia faculty page); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -797,7 +761,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated — verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -853,7 +816,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "RMP page found Nov 30, 2026 (2.0, 4 ratings). Winter + Summer 1 only."
             },
             {
@@ -864,7 +826,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Schettini is a confirmed INDU 323 teacher (his CV lists Winter INDU 323; course slides Feb–Mar 2025); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -913,7 +874,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Section letter not published yet — estimated slots."
             },
             {
@@ -924,7 +884,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Joshi is a confirmed MIAE 313 teacher (outlines Winter 2022; course coordinator); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -935,7 +894,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Eskandarian is a confirmed MIAE 313 teacher (outline Winter 2023, section X); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -946,7 +904,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Gomaa is a confirmed MIAE 313 teacher (Concordia faculty page; course notes name him instructor); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -987,7 +944,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Section V per the Winter 2027 pattern. The schedule named this section's teacher 'Nguyen' — almost certainly a confusion with Hoi Dick Ng; his own RMP page (4.8, 23 ratings, ENGR 251 reviews) was found Nov 30, 2026 — the old Nguyen profile (2.5) was NOT transferred."
             },
             {
@@ -998,7 +954,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Section exists in the 2026-27 pattern; day/time not verified — check when the timetable publishes."
             },
             {
@@ -1009,7 +964,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Section exists in the 2026-27 pattern; day/time not verified — check when the timetable publishes."
             },
             {
@@ -1020,7 +974,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Kadem is a confirmed ENGR 251 teacher (Concordia faculty page; Fall 2020 Module III); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -1060,8 +1013,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
-              "note": "In Winter 2027 every tutorial was a Tue/Thu evening (mosque clash) — check tutorial times when the timetable opens."
+              "note": "In Winter 2027 every tutorial was a Tue/Thu evening — check tutorial times when the timetable opens."
             },
             {
               "id": "ENGR301-R",
@@ -1081,7 +1033,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Winter 2027 section R teacher was reported as Dziedzic, but no public source confirms it — do not treat as fact."
             },
             {
@@ -1092,7 +1043,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Nasiri is a confirmed ENGR 301 teacher (syllabus Fall 2015; faculty page/CV lists ENGR 301, 2014–present); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1103,7 +1053,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Han is a confirmed ENGR 301 teacher (Concordia faculty page; Winter 2022 outline); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1114,7 +1063,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Hanna is a confirmed ENGR 301 teacher (Concordia faculty page); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1125,7 +1073,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Tardy is a confirmed ENGR 301 teacher (Concordia faculty page); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -1156,7 +1103,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Taught section F in 2026-27; day/time not verified for 2027-28."
             },
             {
@@ -1167,7 +1113,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Wuthrich is a confirmed ENGR 391 teacher (eConcordia outline Fall 2026); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1178,7 +1123,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Karimfazli is a confirmed ENGR 391 teacher (outline Fall 2018; faculty page); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -1219,7 +1163,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Longman taught ENCS 282 in Winter 2026 (Jan 2026 slides). Teacher rotates every term; confirm EWT status before counting on it."
             },
             {
@@ -1240,7 +1183,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "MacMillan is a Centre for Engineering in Society lecturer whose teaching list includes ENCS 282. Teacher rotates every term; confirm EWT status before counting on it."
             },
             {
@@ -1251,7 +1193,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Atallah is a confirmed ENCS 282 teacher (outline Summer 2023; assignment sheets 2024); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1262,7 +1203,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Follett-Campbell is a confirmed ENCS 282 teacher (outline Summer 2024); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1273,7 +1213,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Ozek Gunyel is a confirmed ENCS 282 teacher (outline Fall 2025); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1284,7 +1223,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Uludag is a confirmed ENCS 282 teacher (outline, Section Z); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1295,7 +1233,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Silas is a confirmed ENCS 282 teacher (outline 2022; ENCS 282 coursepack author; Teaching Excellence Award winner); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1306,7 +1243,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Gomaa is a confirmed ENCS 282 teacher (Concordia faculty page); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -1347,7 +1283,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor — not 100% confirmed as instructor of record) (his CV, updated Sep 2026); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -1368,7 +1303,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor — not 100% confirmed as instructor of record); section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -1409,7 +1343,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Chen's RMP page carries INDU 371 ratings (Jan 2022); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -1430,7 +1363,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Chen's RMP page carries INDU 371 ratings; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -1471,7 +1403,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Chen's RMP page carries INDU 372 ratings (2022-2023); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -1492,7 +1423,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Chen's RMP page carries INDU 372 ratings; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -1533,7 +1463,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated — verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -1589,7 +1518,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Portaro taught MIAE 311 in Fall 2023 (Fri 2:45-5:30 PM lecture) and Fall 2025 (RMP rating Jan 2026); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -1610,7 +1538,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Portaro taught MIAE 311 in Fall 2023 and Fall 2025; section times are estimated — verify when the timetable publishes."
             },
             {
@@ -1621,7 +1548,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Rembacz is a confirmed MIAE 311 teacher (outline Summer 2022); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1632,7 +1558,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Packirisamy is a confirmed MIAE 311 teacher (outline Fall 2022, section TT); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -1672,7 +1597,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Estimated slot — take with MIAE 311. No publicly named lab instructor found."
             },
             {
@@ -1692,7 +1616,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Estimated slot — take with MIAE 311. No publicly named lab instructor found."
             }
           ],
@@ -1733,7 +1656,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Kaushal taught MIAE 380 in 2022-23 and 2023-24 (course outlines); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -1754,7 +1676,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Kaushal taught MIAE 380 in 2022-23 and 2023-24; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -1795,7 +1716,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor — not 100% confirmed as instructor of record) (his CV, updated Sep 2026); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -1816,7 +1736,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor — not 100% confirmed as instructor of record); section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -1847,7 +1766,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Taught section F in 2026-27; day/time not verified for 2027-28."
             },
             {
@@ -1858,7 +1776,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Wuthrich is a confirmed ENGR 391 teacher (eConcordia outline Fall 2026); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1869,7 +1786,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Karimfazli is a confirmed ENGR 391 teacher (outline Fall 2018; faculty page); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -1900,7 +1816,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Graham is a confirmed ENGR 392 teacher (Concordia faculty page: Winter 2021–Winter 2023; CV 2022–2025); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1911,7 +1826,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Horner is a confirmed ENGR 392 teacher (outline Winter 2024, Section RR); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1922,7 +1836,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Aramaki is a confirmed ENGR 392 teacher (outline Fall 2021); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -1943,7 +1856,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Estimated slot — teacher not published yet; verify when the timetable publishes."
             }
           ],
@@ -1985,7 +1897,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Akgunduz's Concordia page lists INDU 311 as a current course (Fall, Mon-Wed 1:15-2:30 PM); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -2006,7 +1917,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Akgunduz's Concordia page lists INDU 311 as a current course; section times are estimated — verify when the timetable publishes."
             },
             {
@@ -2027,7 +1937,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Akgunduz's Concordia page lists INDU 311 as a current course; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -2068,7 +1977,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Demirli's faculty page lists INDU 320 Production Engineering (Fall 2022 outline, Tue-Thu 11:45 AM-1:00 PM); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -2089,7 +1997,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Demirli's faculty page lists INDU 320; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -2146,8 +2053,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": true,
-              "note": "Lecture ends 5:30 PM, but the lab (6:45-8:35 PM) and tutorial (5:45-6:35 PM) are evenings and clash with mosque classes. Times from the Fall 2022 pattern — verify."
+              "note": "Lecture ends 5:30 PM; the lab (6:45-8:35 PM) and tutorial (5:45-6:35 PM) are evenings. Times from the Fall 2022 pattern — verify."
             }
           ],
           "coreq": null
@@ -2187,7 +2093,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Tardy's Concordia teaching list includes INDU 330 Engineering Management; section times are estimated — verify when the timetable publishes."
             },
             {
@@ -2208,7 +2113,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Tardy's Concordia teaching list includes INDU 330; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -2249,7 +2153,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Gouw's teaching page: INDU 412 Fall 2025-26, Tue-Thu 2:45-4:00 PM; section times are estimated — verify when the timetable publishes."
             },
             {
@@ -2270,7 +2173,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Gouw's teaching page: INDU 412 Fall 2025-26, Tue-Thu 2:45-4:00 PM; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -2310,8 +2212,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": true,
-              "note": "Evening section per the Winter 2027 pattern — clashes with mosque. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
+              "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
             },
             {
               "id": "MANA300-B",
@@ -2331,7 +2232,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Estimated daytime slot — verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -2372,7 +2272,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated — verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -2412,7 +2311,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             },
             {
@@ -2432,7 +2330,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
@@ -2487,7 +2384,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Chen's RMP page carries INDU 371 ratings (Jan 2022); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -2508,7 +2404,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Chen's RMP page carries INDU 371 ratings; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -2549,7 +2444,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Chen's RMP page carries INDU 372 ratings (2022-2023); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -2570,7 +2464,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Chen's RMP page carries INDU 372 ratings; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -2611,7 +2504,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Kaushal taught MIAE 380 in 2022-23 and 2023-24 (course outlines); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -2632,7 +2524,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Kaushal taught MIAE 380 in 2022-23 and 2023-24; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -2673,7 +2564,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor — not 100% confirmed as instructor of record) (his CV, updated Sep 2026); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -2694,7 +2584,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor — not 100% confirmed as instructor of record); section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -2725,7 +2614,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Taught section F in 2026-27; day/time not verified for 2027-28."
             },
             {
@@ -2736,7 +2624,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Wuthrich is a confirmed ENGR 391 teacher (eConcordia outline Fall 2026); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -2747,7 +2634,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Karimfazli is a confirmed ENGR 391 teacher (outline Fall 2018; faculty page); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -2778,7 +2664,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Graham is a confirmed ENGR 392 teacher (Concordia faculty page: Winter 2021–Winter 2023; CV 2022–2025); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -2789,7 +2674,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Horner is a confirmed ENGR 392 teacher (outline Winter 2024, Section RR); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -2800,7 +2684,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Aramaki is a confirmed ENGR 392 teacher (outline Fall 2021); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -2821,7 +2704,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Estimated slot — teacher not published yet; verify when the timetable publishes."
             }
           ],
@@ -2863,7 +2745,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Azami's RMP page carries INDU 424 ratings (2024-2025, both 5.0); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -2884,7 +2765,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Azami's RMP page carries INDU 424 ratings; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -2925,7 +2805,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Kuzgunkaya's Concordia teaching list includes INDU 466 / INDU 6151 Decision Models in Service Sector; section assignment estimated — verify when the timetable publishes."
             },
             {
@@ -2946,7 +2825,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Kandakoglu taught INDU 466 in Winter 2023 (course slides); section assignment estimated — verify when the timetable publishes."
             }
           ],
@@ -2986,8 +2864,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": true,
-              "note": "Evening section per the Winter 2027 pattern — clashes with mosque. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
+              "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
             },
             {
               "id": "MANA300-B",
@@ -3007,7 +2884,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Estimated daytime slot — verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -3048,7 +2924,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated — verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -3088,7 +2963,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             },
             {
@@ -3108,7 +2982,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
@@ -3149,7 +3022,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — research under a faculty supervisor (example: Susan Liscouët-Hanke). Needs 75 credits, CGPA 3.00+ and department permission."
             },
             {
@@ -3170,7 +3042,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — research under a faculty supervisor. Needs 75 credits, CGPA 3.00+ and department permission."
             }
           ],
@@ -3243,8 +3114,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": true,
-              "note": "Lecture ends 5:30 PM, but the lab (6:45-8:35 PM) and tutorial (5:45-6:35 PM) are evenings and clash with mosque classes. Times from the Fall 2022 pattern — verify."
+              "note": "Lecture ends 5:30 PM; the lab (6:45-8:35 PM) and tutorial (5:45-6:35 PM) are evenings. Times from the Fall 2022 pattern — verify."
             }
           ],
           "coreq": null
@@ -3284,7 +3154,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Tardy's Concordia teaching list includes INDU 330 Engineering Management; section times are estimated — verify when the timetable publishes."
             },
             {
@@ -3305,7 +3174,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Tardy's Concordia teaching list includes INDU 330; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -3336,7 +3204,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Schiffauerova is a confirmed INDU 421 teacher (Fall 2013 outline, Wed/Fri 8:45-10:00 AM); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -3347,7 +3214,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Akgunduz is a confirmed INDU 421 teacher (his ENCS 'Courses Taught Before' list); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -3358,8 +3224,7 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
-              "note": "Kandakoglu's lecture slides are the INDU 421 course slides; AITS pattern is a single Wed-Fri 8:45-10:00 AM section with labs, some Mon/Tue evenings 5:45-7:45 PM (mosque clash) — section letter and day/time not verified — check when the timetable publishes."
+              "note": "Kandakoglu's lecture slides are the INDU 421 course slides; AITS pattern is a single Wed-Fri 8:45-10:00 AM section with labs, some Mon/Tue evenings 5:45-7:45 PM — section letter and day/time not verified — check when the timetable publishes."
             }
           ],
           "coreq": "INDU 311"
@@ -3399,7 +3264,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Kuzgunkaya's Concordia teaching list includes INDU 423 Inventory Control (Fall 2021 outline, Wed-Fri 10:15-11:30 AM); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -3420,7 +3284,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Kuzgunkaya's Concordia teaching list includes INDU 423; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -3451,7 +3314,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — students work under individual faculty supervisors (Kaushal is Chair of the Capstone Design Committee, listed as coordinator contact; confirm supervisor when enrolling). No fixed lecture time — project work. Fall enrolment; continuation through Winter 2030; final report + presentation at end of Winter 2030."
             },
             {
@@ -3462,7 +3324,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Winter continuation of the Fall enrolment — no new registration; project/lab time continues; final report + presentation at end of Winter 2030. Capstone coordinator: Kaushal (Chair, Capstone Design Committee)."
             }
           ],
@@ -3503,7 +3364,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Voiculescu named as professor on a Fall 2024 INDU 410 assignment; section times are estimated — verify when the timetable publishes."
             },
             {
@@ -3524,7 +3384,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Voiculescu named as professor on a Fall 2024 INDU 410 assignment; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -3564,8 +3423,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": true,
-              "note": "Evening section per the AITS Fall 2021-22 and Fall 2022-23 pattern (Tue 5:45-8:15 PM) — clashes with mosque. No named instructor found publicly; the listed coordinator, Akif Asil Bulgak, is retired — verify when the timetable publishes."
+              "note": "Evening section per the AITS Fall 2021-22 and Fall 2022-23 pattern (Tue 5:45-8:15 PM). No named instructor found publicly; the listed coordinator, Akif Asil Bulgak, is retired — verify when the timetable publishes."
             }
           ],
           "coreq": null
@@ -3605,7 +3463,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Demirli's faculty page lists INDU 321 Lean Manufacturing; section times are estimated — verify when the timetable publishes."
             },
             {
@@ -3626,7 +3483,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Demirli's faculty page lists INDU 321; section times are estimated — verify when the timetable publishes."
             },
             {
@@ -3637,7 +3493,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -3678,7 +3533,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor — not 100% confirmed as instructor of record) (his CV, updated Sep 2026); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -3699,7 +3553,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor — not 100% confirmed as instructor of record); section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -3730,7 +3583,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Graham is a confirmed ENGR 392 teacher (Concordia faculty page: Winter 2021–Winter 2023; CV 2022–2025); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -3741,7 +3593,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Horner is a confirmed ENGR 392 teacher (outline Winter 2024, Section RR); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -3752,7 +3603,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Aramaki is a confirmed ENGR 392 teacher (outline Fall 2021); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -3773,7 +3623,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Estimated slot — teacher not published yet; verify when the timetable publishes."
             }
           ],
@@ -3814,8 +3663,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": true,
-              "note": "Evening section per the Winter 2027 pattern — clashes with mosque. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
+              "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
             },
             {
               "id": "MANA300-B",
@@ -3835,7 +3683,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Estimated daytime slot — verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -3876,7 +3723,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated — verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -3916,7 +3762,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             },
             {
@@ -3936,7 +3781,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
@@ -3977,7 +3821,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — research under a faculty supervisor (example: Susan Liscouët-Hanke). Needs 75 credits, CGPA 3.00+ and department permission."
             },
             {
@@ -3998,7 +3841,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — research under a faculty supervisor. Needs 75 credits, CGPA 3.00+ and department permission."
             }
           ],
@@ -4045,7 +3887,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — students work under individual faculty supervisors (Kaushal is Chair of the Capstone Design Committee, listed as coordinator contact; confirm supervisor when enrolling). No fixed lecture time — project work. Fall enrolment; continuation through Winter 2030; final report + presentation at end of Winter 2030."
             },
             {
@@ -4056,7 +3897,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Winter continuation of the Fall enrolment — no new registration; project/lab time continues; final report + presentation at end of Winter 2030. Capstone coordinator: Kaushal (Chair, Capstone Design Committee)."
             }
           ],
@@ -4097,7 +3937,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Contardo's INDU 342 lecture slides (Logistics Network Models); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -4118,7 +3957,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Contardo's INDU 342 lecture slides; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -4159,7 +3997,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Azami's RMP page carries INDU 424 ratings (2024-2025, both 5.0); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -4180,7 +4017,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Azami's RMP page carries INDU 424 ratings; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -4221,7 +4057,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Kazemi Zanjani's teaching page lists INDU 441 Introduction to Six Sigma (Winter); Winter 2024 outline confirms; section times are estimated — verify when the timetable publishes."
             },
             {
@@ -4242,7 +4077,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Kazemi Zanjani's teaching page lists INDU 441; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -4283,7 +4117,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Kuzgunkaya's Concordia teaching list includes INDU 466 / INDU 6151 Decision Models in Service Sector; section assignment estimated — verify when the timetable publishes."
             },
             {
@@ -4304,7 +4137,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Kandakoglu taught INDU 466 in Winter 2023 (course slides); section assignment estimated — verify when the timetable publishes."
             }
           ],
@@ -4345,7 +4177,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Terekhov developed INDU 480 and regularly teaches it; her Concordia page notes she is currently on leave — verify she is teaching it when the timetable publishes. Section times are estimated."
             },
             {
@@ -4366,7 +4197,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Terekhov developed INDU 480 and regularly teaches it; her Concordia page notes she is currently on leave — verify she is teaching it when the timetable publishes. Section times are estimated."
             }
           ],
@@ -4406,7 +4236,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Doulabi is the Winter 2027 pattern teacher (Wed 2:45-5:30 PM) and the only teacher found publicly, but no public page, outline, or schedule names him as the INDU 431 instructor — plausible, not directly confirmed. RMP 2.7 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
             }
           ],
@@ -4447,7 +4276,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor — not 100% confirmed as instructor of record) (his CV, updated Sep 2026); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -4468,7 +4296,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor — not 100% confirmed as instructor of record); section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -4499,7 +4326,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Graham is a confirmed ENGR 392 teacher (Concordia faculty page: Winter 2021–Winter 2023; CV 2022–2025); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -4510,7 +4336,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Horner is a confirmed ENGR 392 teacher (outline Winter 2024, Section RR); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -4521,7 +4346,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Aramaki is a confirmed ENGR 392 teacher (outline Fall 2021); section letter and day/time not verified — check when the timetable publishes."
             },
             {
@@ -4542,7 +4366,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Estimated slot — teacher not published yet; verify when the timetable publishes."
             }
           ],
@@ -4583,8 +4406,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": true,
-              "note": "Evening section per the Winter 2027 pattern — clashes with mosque. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
+              "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
             },
             {
               "id": "MANA300-B",
@@ -4604,7 +4426,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Estimated daytime slot — verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -4645,7 +4466,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated — verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -4685,7 +4505,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             },
             {
@@ -4705,7 +4524,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
@@ -4746,7 +4564,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — research under a faculty supervisor (example: Susan Liscouët-Hanke). Needs 75 credits, CGPA 3.00+ and department permission."
             },
             {
@@ -4767,7 +4584,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — research under a faculty supervisor. Needs 75 credits, CGPA 3.00+ and department permission."
             }
           ],
@@ -4822,7 +4638,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Voiculescu named as professor on a Fall 2024 INDU 410 assignment; section times are estimated — verify when the timetable publishes."
             },
             {
@@ -4843,7 +4658,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Voiculescu named as professor on a Fall 2024 INDU 410 assignment; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -4883,8 +4697,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": true,
-              "note": "Evening section per the AITS Fall 2021-22 and Fall 2022-23 pattern (Tue 5:45-8:15 PM) — clashes with mosque. No named instructor found publicly; the listed coordinator, Akif Asil Bulgak, is retired — verify when the timetable publishes."
+              "note": "Evening section per the AITS Fall 2021-22 and Fall 2022-23 pattern (Tue 5:45-8:15 PM). No named instructor found publicly; the listed coordinator, Akif Asil Bulgak, is retired — verify when the timetable publishes."
             }
           ],
           "coreq": null
@@ -4924,7 +4737,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Demirli's faculty page lists INDU 321 Lean Manufacturing; section times are estimated — verify when the timetable publishes."
             },
             {
@@ -4945,7 +4757,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Demirli's faculty page lists INDU 321; section times are estimated — verify when the timetable publishes."
             },
             {
@@ -4956,7 +4767,6 @@ window.PLAN_CATALOG = {
               "online": false,
               "meetings": [],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list); section letter and day/time not verified — check when the timetable publishes."
             }
           ],
@@ -4996,8 +4806,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": true,
-              "note": "Evening section per the Winter 2027 pattern — clashes with mosque. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
+              "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
             },
             {
               "id": "MANA300-B",
@@ -5017,7 +4826,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Estimated daytime slot — verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -5058,7 +4866,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated — verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -5098,7 +4905,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             },
             {
@@ -5118,7 +4924,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
@@ -5159,7 +4964,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — research under a faculty supervisor (example: Susan Liscouët-Hanke). Needs 75 credits, CGPA 3.00+ and department permission."
             },
             {
@@ -5180,7 +4984,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — research under a faculty supervisor. Needs 75 credits, CGPA 3.00+ and department permission."
             }
           ],
@@ -5235,7 +5038,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Azami's RMP page carries INDU 424 ratings (2024-2025, both 5.0); section times are estimated — verify when the timetable publishes."
             },
             {
@@ -5256,7 +5058,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Azami's RMP page carries INDU 424 ratings; section times are estimated — verify when the timetable publishes."
             }
           ],
@@ -5297,7 +5098,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Kuzgunkaya's Concordia teaching list includes INDU 466 / INDU 6151 Decision Models in Service Sector; section assignment estimated — verify when the timetable publishes."
             },
             {
@@ -5318,7 +5118,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Kandakoglu taught INDU 466 in Winter 2023 (course slides); section assignment estimated — verify when the timetable publishes."
             }
           ],
@@ -5359,7 +5158,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Terekhov developed INDU 480 and regularly teaches it; her Concordia page notes she is currently on leave — verify she is teaching it when the timetable publishes. Section times are estimated."
             },
             {
@@ -5380,7 +5178,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Only teacher for this course — Terekhov developed INDU 480 and regularly teaches it; her Concordia page notes she is currently on leave — verify she is teaching it when the timetable publishes. Section times are estimated."
             }
           ],
@@ -5420,7 +5217,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Doulabi is the Winter 2027 pattern teacher (Wed 2:45-5:30 PM) and the only teacher found publicly, but no public page, outline, or schedule names him as the INDU 431 instructor — plausible, not directly confirmed. RMP 2.7 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
             }
           ],
@@ -5460,8 +5256,7 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": true,
-              "note": "Evening section per the Winter 2027 pattern — clashes with mosque. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
+              "note": "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."
             },
             {
               "id": "MANA300-B",
@@ -5481,7 +5276,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Estimated daytime slot — verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -5522,7 +5316,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "Dzieciolowski's Concordia teaching list includes BSTA 478/678 Data Mining Techniques; section assignment estimated — verify when the timetable publishes. Needs JMSB permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree."
             }
           ],
@@ -5562,7 +5355,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             },
             {
@@ -5582,7 +5374,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
@@ -5623,7 +5414,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — research under a faculty supervisor (example: Susan Liscouët-Hanke). Needs 75 credits, CGPA 3.00+ and department permission."
             },
             {
@@ -5644,7 +5434,6 @@ window.PLAN_CATALOG = {
                 }
               ],
               "estimated": true,
-              "mosqueClash": false,
               "note": "No fixed teacher — research under a faculty supervisor. Needs 75 credits, CGPA 3.00+ and department permission."
             }
           ],

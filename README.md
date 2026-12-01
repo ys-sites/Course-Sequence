@@ -35,8 +35,7 @@ saved, or sent anywhere — planning only.
 - **Load recommended** fills the semester with the system's balanced path (max 5 classes,
   difficulty spread out). **Clear** empties the grid.
 - **Counter** shows `n/5 classes` — a 6th class is refused with a warning.
-- **Best teacher over mosque**: if the best teacher's section clashes with mosque time
-  (Mon–Thu 5:30–8:00 PM), it is still offered and flagged with a red badge.
+- **Best teacher**: the highest-rated teacher's section is the recommended pick.
 - **Workload colours**: green = lighter, yellow = medium, red = heavy. Each class has a
   `difficulty` field (`level` easy/medium/hard + score 1–5 + why + source). 12 courses
   now carry Reddit-sourced difficulty (Nov 30, 2026 research — each links to its

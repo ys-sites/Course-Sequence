@@ -32,9 +32,6 @@
 - Every section's teacher is listed — all teachers per course, not just
   the best. If a course has only one teacher, the site says so plainly
   (sole-teacher rule, not a problem).
-- **Best teacher over mosque:** if the best teacher's section clashes
-  with mosque (Mon–Thu 5:30–8:00 PM), the site still offers it and flags
-  the clash visibly.
 
 ## Known teacher-name cautions
 

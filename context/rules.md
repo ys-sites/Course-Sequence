@@ -16,15 +16,10 @@ quoted. They override any convenience.
 - Degree-counting IE courses first. Full-time-only electives labelled
   honestly as full-time only and ranked last.
 - Easy and less work is preferred for fillers.
-- **Never interfere with Masjid Makkah classes** (Mon–Thu 5:30–8:00 PM;
-  Monday 1:00–2:30 PM is free for classes).
-
 ## Builder / site rules (set Nov 30, 2026)
 
 - **ONLINE sections first** wherever they exist.
-- **BEST TEACHER OVER MOSQUE:** if the best teacher's section clashes
-  with mosque, pick the best teacher anyway and FLAG the clash visibly.
-  Never silently drop a best teacher because of mosque.
+- **Best teacher:** the highest-RMP section is the recommended pick.
 - **Max 5 classes per semester**, visible counter ("3/5 classes") and a
   clear warning on a 6th.
 - **Every term 12+ credits** (bursary floor).

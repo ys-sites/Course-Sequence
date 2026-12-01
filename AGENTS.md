@@ -50,10 +50,7 @@ path pre-loaded (or one-click "load recommended").
   published — every estimate is marked `*` (sections carry
   `estimated: true`). Where a teacher/time is unverified, show "not yet
   known" / "Day/time not verified", never a guess.
-- **Best teacher over mosque:** if the best teacher's section clashes with
-  mosque (Mon–Thu 5:30–8:00 PM), offer it anyway and FLAG the clash
-  visibly. Never silently drop a best teacher because of mosque. Monday
-  1:00–2:30 PM is free for classes.
+- **Best teacher:** the highest-RMP section is the recommended pick.
 - **Online sections first** wherever they exist.
 - **Sole-teacher rule:** if a course has only one teacher, say so plainly;
   do not flag it as a problem.

@@ -42,13 +42,10 @@ def M(kind, days, s, e):
 
 
 def SEC(code, letter, teacher, rmp, meetings, note="", online=False):
-    clash = (not online) and any(
-        d in ("Mon", "Tue", "Wed", "Thu") and m["end"] > "17:30"
-        for m in meetings for d in m["days"])
     return {"id": f"{code.replace(' ', '')}-{letter}", "section": letter,
             "teacher": teacher, "rmp": rmp, "online": online,
             "meetings": meetings, "estimated": True,
-            "mosqueClash": clash, "note": note}
+            "note": note}
 
 
 # Difficulty scores (1=easiest, 5=hardest). First-pass estimates from RMP
@@ -161,9 +158,9 @@ CAT = {
  "ENGR 202": C("ENGR 202", "Sustainable Development and Environmental Stewardship", 1.5, "core",
    "None", "easy", "Light 1.5-credit course, mostly readings", [
      SEC("ENGR 202", "Q", "Ivan Kantor", 3.8, [M("LEC", ["Thu"], "16:15", "17:30")],
-         "Ends 5:30 PM, exactly when mosque classes start — tight edge, no overlap."),
+         "Ends 5:30 PM."),
      SEC("ENGR 202", "SS", "Ivan Kantor", 3.8, [M("LEC", ["Wed"], "17:45", "19:00")],
-         "Evening section — clashes with mosque."),
+         "Evening section."),
      SEC("ENGR 202", "R", NYK, None, [], NV),
      SEC("ENGR 202", "TT", NYK, None, [], NV)],
    note="Other confirmed ENGR 202 teachers: Jaehoon Hwang, Alireza Haghighatmamaghani, Radu Zmeureanu — section assignments unknown; sections R and TT are the real 2026-27 sections whose teachers are not published."),
@@ -185,7 +182,7 @@ CAT = {
  "ENGR 301": C("ENGR 301", "Engineering Management Principles and Economics", 3, "core",
    "None", "medium", "Reports + group work", [
      SEC("ENGR 301", "SS", "Ketra Schmitt", 2.6, [M("LEC", ["Wed"], "14:45", "17:30")],
-         "In Winter 2027 every tutorial was a Tue/Thu evening (mosque clash) — check tutorial times when the timetable opens."),
+         "In Winter 2027 every tutorial was a Tue/Thu evening — check tutorial times when the timetable opens."),
      SEC("ENGR 301", "R", NYK, None, [M("LEC", ["Tue", "Thu"], "16:15", "17:30")],
          "Winter 2027 section R teacher was reported as Dziedzic, but no public source confirms it — do not treat as fact."),
      SEC("ENGR 301", "NASIRI", "Fuzhan Nasiri", None, [], "Nasiri is a confirmed ENGR 301 teacher (syllabus Fall 2015; faculty page/CV lists ENGR 301, 2014–present); section letter and day/time not verified — check when the timetable publishes."),
@@ -302,7 +299,7 @@ CAT = {
          [M("LEC", ["Tue", "Thu"], "16:15", "17:30"),
           M("LAB", ["Thu"], "18:45", "20:35"),
           M("TUT", ["Thu"], "17:45", "18:35")],
-         "Lecture ends 5:30 PM, but the lab (6:45-8:35 PM) and tutorial (5:45-6:35 PM) are evenings and clash with mosque classes. Times from the Fall 2022 pattern — verify.")]),
+         "Lecture ends 5:30 PM; the lab (6:45-8:35 PM) and tutorial (5:45-6:35 PM) are evenings. Times from the Fall 2022 pattern — verify.")]),
  "INDU 330": C("INDU 330", "Engineering Management", 3, "core",
    "ENCS 282", "medium", "Management reports + group work", [
      SEC("INDU 330", "A", "François Tardy", None, [M("LEC", ["Mon", "Wed"], "13:15", "14:30")],
@@ -345,7 +342,7 @@ CAT = {
    "INDU 320", "medium", "Facilities design project with CAD", [
      SEC("INDU 421", "SCHIFFAUEROVA", "Andrea Schiffauerova", None, [], "Schiffauerova is a confirmed INDU 421 teacher (Fall 2013 outline, Wed/Fri 8:45-10:00 AM); section letter and day/time not verified — check when the timetable publishes."),
      SEC("INDU 421", "AKGUNDUZ", "Ali Akgunduz", 2.9, [], "Akgunduz is a confirmed INDU 421 teacher (his ENCS 'Courses Taught Before' list); section letter and day/time not verified — check when the timetable publishes."),
-     SEC("INDU 421", "KANDAKOGLU", "Makbule Kandakoglu", 4.0, [], "Kandakoglu's lecture slides are the INDU 421 course slides; AITS pattern is a single Wed-Fri 8:45-10:00 AM section with labs, some Mon/Tue evenings 5:45-7:45 PM (mosque clash) — section letter and day/time not verified — check when the timetable publishes.")],
+     SEC("INDU 421", "KANDAKOGLU", "Makbule Kandakoglu", 4.0, [], "Kandakoglu's lecture slides are the INDU 421 course slides; AITS pattern is a single Wed-Fri 8:45-10:00 AM section with labs, some Mon/Tue evenings 5:45-7:45 PM — section letter and day/time not verified — check when the timetable publishes.")],
    coreq="INDU 311"),
  "INDU 423": C("INDU 423", "Inventory Control", 3.5, "core",
    "INDU 320", "medium", "Inventory control; Excel/Access models", [
@@ -379,7 +376,7 @@ CAT = {
  "INDU 475": C("INDU 475", "Advanced Concepts in Quality Improvement", 3, "elective",
    "INDU 372", "medium", "Advanced quality improvement; Minitab labs", [
      SEC("INDU 475", "X", NYK, None, [M("LEC", ["Tue"], "17:45", "20:15")],
-         "Evening section per the AITS Fall 2021-22 and Fall 2022-23 pattern (Tue 5:45-8:15 PM) — clashes with mosque. No named instructor found publicly; the listed coordinator, Akif Asil Bulgak, is retired — verify when the timetable publishes.")]),
+         "Evening section per the AITS Fall 2021-22 and Fall 2022-23 pattern (Tue 5:45-8:15 PM). No named instructor found publicly; the listed coordinator, Akif Asil Bulgak, is retired — verify when the timetable publishes.")]),
  "INDU 480": C("INDU 480", "Cases in Industrial Engineering", 3, "elective",
    "INDU 311 + INDU 324", "medium", "Case-method course — the closest thing to a case-competition class in the IE program; case discussions + reports", [
      SEC("INDU 480", "A", "Daria Terekhov", 3.8, [M("LEC", ["Mon", "Wed"], "14:45", "16:00")],
@@ -403,7 +400,7 @@ CAT = {
    "60 credits + ADMI 201/202 or MANA 201 or instructor permission", "medium",
    "Entrepreneurship: business-plan project", [
      SEC("MANA 300", "A", "Alexander Nejinski", 4.1, [M("LEC", ["Thu"], "17:45", "20:15")],
-         "Evening section per the Winter 2027 pattern — clashes with mosque. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."),
+         "Evening section per the Winter 2027 pattern. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree. RMP 4.1 per the Nov 29, 2026 check — profile URL not re-verified Nov 30."),
      SEC("MANA 300", "B", NYK, None, [M("LEC", ["Mon", "Wed"], "16:15", "17:30")],
          "Estimated daytime slot — verify; the Winter 2027 section was a Thursday evening. Needs 60 credits + ADMI 201/202 or MANA 201 or instructor permission. Counts as a *-marked (JMSB) elective — at most one *-marked elective in the degree.")]),
  "BSTA 478": C("BSTA 478", "Data Mining Techniques", 3, "elective",
@@ -631,12 +628,6 @@ def verify(d):
                             errs.append(f"{sid}: {c['code']} {s['id']} bad day {day}")
                     if not (mins(mt["start"]) < mins(mt["end"])):
                         errs.append(f"{sid}: {c['code']} {s['id']} bad time range")
-                # mosqueClash consistency
-                expect = (not s["online"]) and any(
-                    day in ("Mon", "Tue", "Wed", "Thu") and mt["end"] > "17:30"
-                    for mt in s["meetings"] for day in mt["days"])
-                if s["mosqueClash"] != expect:
-                    errs.append(f"{sid}: {c['code']} {s['id']} mosqueClash {s['mosqueClash']} != computed {expect}")
                 if not s["meetings"] and not s["online"]:
                     if "not verified" not in s["note"] and "continuation" not in s["note"].lower():
                         errs.append(f"{sid}: {c['code']} {s['id']} in-person section with no meetings and no explanation")
