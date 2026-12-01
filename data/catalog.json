@@ -32,7 +32,13 @@
         "prior": true,
         "status": null,
         "prereqText": "None",
-        "scheduleNote": "Enrolled (Winter 2027): Wed 5:45\u20138:15 PM, MB 3.210 \u00b7 Yijing Jiang"
+        "scheduleNote": "Enrolled (Winter 2027): Wed 5:45\u20138:15 PM, MB 3.210 \u00b7 Yijing Jiang",
+        "about": {
+          "description": "This course provides an introduction to accounting principles underlying the preparation of financial reports with an emphasis on the relationship between accounting information and production decisions. It examines the relationship between costs, production volume, and profit, as well as the practical benefits of standard costs for planning and control purposes. The role of accounting information in various manufacturing decisions is also highlighted.",
+          "components": "Lecture",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-40-department-of-accountancy/department-of-accountancy-courses.html#3945",
+          "calendarTitle": "Financial and Managerial Accounting"
+        }
       },
       {
         "code": "BANA 478",
@@ -64,6 +70,12 @@
         "prior": false,
         "status": null,
         "prereqText": "Permission from JMSB (JMSB calendar: BANA 450 or equivalent)",
+        "about": {
+          "description": "The course covers essential ideas and techniques for extracting information from large amounts of data. It discusses both supervised and unsupervised methods, and covers topics such as dimension reduction, classification and regression trees, K-nearest neighbours, neural networks, association rules, collaborative filtering, cluster analysis, ensemble methods, boosting and bagging. Illustrations of the concepts and methods are given, and students gain practical experience in data mining with the use of popular data mining software.",
+          "components": "Lecture; Workshop",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-50-department-of-supply-chain-and-business-technology-management/department-of-supply-chain-and-business-technology-management-courses.html#69149",
+          "calendarTitle": "Data Mining for Business Analytics"
+        },
         "electiveGroup": "other",
         "gateNote": "No prerequisite courses for IE students \u2014 needs JMSB permission (official IE table). Other IE Elective: at most one from that list."
       },
@@ -79,6 +91,12 @@
         "status": null,
         "prereqText": "Permission from JMSB (official 2026-27 IE table)",
         "gateNote": "No prerequisite courses for IE students \u2014 needs JMSB permission. Not placeable in the builder (no published sections). Other IE Elective: at most one from that list.",
+        "about": {
+          "description": "This course covers the theory, tools, and techniques associated with the management of projects including the use of project management software. Cases from various business contexts are used to illustrate essential steps in setting up project plans, scheduling work, monitoring progress, and exercising control to achieve desired results. The course integrates the Project Management Body of Knowledge with the Project Management Institute\u2019s certification requirements. Students are introduced to project management agile methods.",
+          "components": "Lecture",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-50-department-of-supply-chain-and-business-technology-management/department-of-supply-chain-and-business-technology-management-courses.html#4034",
+          "calendarTitle": "Project Management"
+        },
         "electiveGroup": "other"
       },
       {
@@ -94,7 +112,13 @@
         "prior": true,
         "status": null,
         "scheduleNote": null,
-        "prereqText": "None"
+        "prereqText": "None",
+        "about": {
+          "description": "This is a general chemistry course for science and engineering students. Topics include quantitative tools (measurements, precision, and accuracy), substances (formulas/names, composition, solutions, electrolytes, and properties of gases), chemical reactions (precipitation, acid-base, oxidation-reduction, and stoichiometry and analysis), properties of atoms (the quantum model, electron configurations, and periodic trends), and properties of molecules (orbitals and bonding, Lewis structures, and polarity).",
+          "components": "Lecture; Tutorial; Laboratory",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-31-faculty-of-arts-and-science/section-31-050-department-of-chemistry-and-biochemistry/department-of-chemistry-and-biochemistry-courses.html#2624",
+          "calendarTitle": "General Chemistry I"
+        }
       },
       {
         "code": "ENCS 282",
@@ -127,7 +151,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "Engineering Writing Test passed, or ENCS 272 with C- or higher"
+        "prereqText": "Engineering Writing Test passed, or ENCS 272 with C- or higher",
+        "about": {
+          "description": "Technical writing form and style. Technical and scientific papers, abstracts, reports. Library research and referencing methods for engineers and computer scientists. Technical communication using information technology: document processing software, computer\u2011assisted presentation, analysis and design of web presentation, choice and use of appropriate tools. Students will prepare an individual major report and make an oral presentation",
+          "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-and-computer-science-courses.html#3482",
+          "calendarTitle": "Technical Writing and Communication"
+        }
       },
       {
         "code": "ENGR 201",
@@ -153,7 +183,13 @@
         "prior": true,
         "status": null,
         "prereqText": "None",
-        "scheduleNote": "Enrolled (Winter 2027): Online lecture + TUT Wed 4:15\u20135:05 PM, MB 5.255"
+        "scheduleNote": "Enrolled (Winter 2027): Online lecture + TUT Wed 4:15\u20135:05 PM, MB 5.255",
+        "about": {
+          "description": "Health and safety issues for engineering projects: Quebec and Canadian legislation; safe work practices; general laboratory safety common to all engineering disciplines, and specific laboratory safety pertaining to particular engineering disciplines. Review of the legal framework in Quebec, particularly the Professional Code and the Engineers Act, as well as professional ethics.",
+          "components": "Lecture 1.5 hours per week; Tutorial 1 hour per week, alternate weeks",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3525",
+          "calendarTitle": "Professional Practice and Responsibility"
+        }
       },
       {
         "code": "ENGR 202",
@@ -178,7 +214,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "None"
+        "prereqText": "None",
+        "about": {
+          "description": "Introduction to the concept of sustainable development and the approaches for achieving it. Relationships with economic, social, and technological development. Methods for evaluating sustainability of engineering projects, including utilization of relevant databases and software. Impact of engineering design and industrial development on the environment. Case studies.",
+          "components": "Lecture 1.5 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3526",
+          "calendarTitle": "Sustainable Development and Environmental Stewardship"
+        }
       },
       {
         "code": "ENGR 213",
@@ -195,7 +237,13 @@
         "prior": true,
         "status": null,
         "scheduleNote": null,
-        "prereqText": "MATH 205"
+        "prereqText": "MATH 205",
+        "about": {
+          "description": "This course introduces Engineering students to the theory and application of ordinary differential equations. Definition and terminology, initial\u2011value problems, separable differential equations, linear equations, exact equations, solutions by substitution, linear models, orthogonal trajectories, complex numbers, form of complex numbers: powers and roots, theory: linear equations, homogeneous linear equations with constant coefficients, undetermined coefficients, variation of parameters, Cauchy\u2011Euler equation, reduction of order, linear models: initial value, review of power series, power series solutions, theory, homogeneous linear systems, solution by diagonalization, non\u2011homogeneous linear systems. Eigenvalues and eigenvectors.",
+          "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3530",
+          "calendarTitle": "Applied Ordinary Differential Equations"
+        }
       },
       {
         "code": "ENGR 233",
@@ -224,7 +272,13 @@
         "prior": true,
         "status": null,
         "prereqText": "MATH 204 + MATH 205",
-        "scheduleNote": "Enrolled (Winter 2027): LEC Tue/Thu 8:45\u201310:00 AM, H 110 (Alireza Nazemi) + TUT Mon 8:20\u201310:00 AM"
+        "scheduleNote": "Enrolled (Winter 2027): LEC Tue/Thu 8:45\u201310:00 AM, H 110 (Alireza Nazemi) + TUT Mon 8:20\u201310:00 AM",
+        "about": {
+          "description": "This course introduces Engineering students to the theory and application of advanced calculus. Functions of several variables, partial derivatives, total and exact differentials, approximations with differentials. Tangent plane and normal line to a surface, directional derivatives, gradient. Double and triple integrals. Polar, cylindrical, and spherical coordinates. Change of variables in double and triple integrals. Vector differential calculus; divergence, curl, curvature, line integrals, Green\u2019s theorem, surface integrals, divergence theorem, applications of divergence theorem, Stokes\u2019 theorem.",
+          "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3531",
+          "calendarTitle": "Applied Advanced Calculus"
+        }
       },
       {
         "code": "ENGR 245",
@@ -253,7 +307,13 @@
         "prior": true,
         "status": null,
         "prereqText": "PHYS 204 (co-req ENGR 213)",
-        "scheduleNote": "Enrolled (Winter 2027): LEC Tue/Thu 1:15\u20132:30 PM, H 435 (Rajamohan Ganesan) + TUT Tue 11:45 AM\u201312:35 PM"
+        "scheduleNote": "Enrolled (Winter 2027): LEC Tue/Thu 1:15\u20132:30 PM, H 435 (Rajamohan Ganesan) + TUT Tue 11:45 AM\u201312:35 PM",
+        "about": {
+          "description": "This course covers the following topics: forces in a plane and in space, moments of forces, rigid bodies in equilibrium, and free\u2011body diagram; centroids and centres of gravity; distributed forces and moments of inertia; principle of virtual work; kinematics of particles and rigid bodies; forces and accelerations; work and energy; kinetics of particles and rigid bodies.",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3537",
+          "calendarTitle": "Mechanical Analysis"
+        }
       },
       {
         "code": "ENGR 251",
@@ -282,7 +342,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "MATH 203"
+        "prereqText": "MATH 203",
+        "about": {
+          "description": "Basic principles of thermodynamics and their application to various systems composed of pure substances and their homogeneous non\u2011reactive mixtures. Simple power production and utilization cycles.",
+          "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3539",
+          "calendarTitle": "Thermodynamics I"
+        }
       },
       {
         "code": "ENGR 301",
@@ -312,7 +378,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "None"
+        "prereqText": "None",
+        "about": {
+          "description": "Introduction to project delivery systems. Principles of project management; role and activity of a manager; enterprise organizational charts; cost estimating; planning and control. Company finances; interest and time value of money; discounted cash flow; evaluation of projects in private and public sectors; depreciation methods; business tax regulations; decision tree; sensitivity analysis.",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3542",
+          "calendarTitle": "Engineering Management Principles and Economics"
+        }
       },
       {
         "code": "ENGR 311",
@@ -342,7 +414,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "ENGR 213 + ENGR 233"
+        "prereqText": "ENGR 213 + ENGR 233",
+        "about": {
+          "description": "This course covers the following topics: the Laplace transforms and their application to the solution of ordinary differential equations; Fourier series; elements of partial differential equations; Fourier method of separation of variables for the solution of partial differential equations; the one-dimensional transient heat conduction parabolic equation; the one-dimensional wave hyperbolic equation; the two-dimensional Laplace elliptic equation.",
+          "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3545",
+          "calendarTitle": "Transform Calculus and Partial Differential Equations"
+        }
       },
       {
         "code": "ENGR 371",
@@ -373,7 +451,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "ENGR 213 + ENGR 233"
+        "prereqText": "ENGR 213 + ENGR 233",
+        "about": {
+          "description": "This course starts out with axioms of probability theory, events, conditional probability and Bayes theorem. Next, random variables are introduced. Here, mathematical expectation, discrete and continuous probability density functions are covered. In statistics sampling distributions, interval estimation and hypothesis testing are introduced. The course includes applications to engineering problems.",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3548",
+          "calendarTitle": "Probability and Statistics in Engineering"
+        }
       },
       {
         "code": "ENGR 391",
@@ -407,7 +491,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "ENGR 213 + ENGR 233 + (COMP 248 or COEN 243 or MECH 215 or MIAE 215 or BCEE 231)"
+        "prereqText": "ENGR 213 + ENGR 233 + (COMP 248 or COEN 243 or MECH 215 or MIAE 215 or BCEE 231)",
+        "about": {
+          "description": "This course focuses on roots of algebraic and transcendental equations; function approximation; solution of simultaneous algebraic equations; interpolation; regression; introduction to machine learning; numerical differentiation; numerical integration; numerical solutions of ordinary differential equations and partial differential equations; reliability; conditioning; error analysis. Implementation using GNU Octave/MATLAB.",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3550",
+          "calendarTitle": "Numerical Methods in Engineering"
+        }
       },
       {
         "code": "ENGR 392",
@@ -439,7 +529,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "ENCS 282 + ENGR 201 + ENGR 202"
+        "prereqText": "ENCS 282 + ENGR 201 + ENGR 202",
+        "about": {
+          "description": "Social history of technology and of science including the industrial revolution and modern times. Engineering and scientific creativity, social and environmental problems created by uncontrolled technology, appropriate technology.",
+          "components": "Lecture 3 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3553",
+          "calendarTitle": "Impact of Technology on Society"
+        }
       },
       {
         "code": "ENGR 411",
@@ -470,6 +566,12 @@
         "prior": false,
         "status": null,
         "prereqText": "ENCS 282 + department permission",
+        "about": {
+          "description": "Students must submit a report on a topic related to the students\u2019 discipline and approved by the Department. The report must present a review of a current engineering problem, a proposal for a design project, or a current engineering practice.",
+          "components": "Lecture",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3554",
+          "calendarTitle": "Special Technical Report"
+        },
         "electiveGroup": "other",
         "gateNote": "Needs ENCS 282 + department permission. Other IE Elective: at most one from that list."
       },
@@ -501,6 +603,12 @@
         "prior": false,
         "status": null,
         "prereqText": "ENCS 282 + 75 program credits + CGPA 3.00 + department permission",
+        "about": {
+          "description": "Students work on a research project in their area of concentration, selected in consultation with and conducted under the supervision of a faculty member of the Department. The student\u2019s work must culminate in a final report, as well as an oral presentation. Students planning to register for this course should consult with the Department prior to term of planned registration. Intended for students with potential interest in graduate programs.",
+          "components": "Research",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3555",
+          "calendarTitle": "Honours Research Project"
+        },
         "electiveGroup": "other",
         "gateNote": "Needs ENCS 282, 75 program credits, a 3.00 CGPA and department permission. Other IE Elective: at most one from that list."
       },
@@ -517,7 +625,13 @@
         "prior": true,
         "status": null,
         "scheduleNote": null,
-        "prereqText": "None"
+        "prereqText": "None",
+        "about": {
+          "description": "History of industrial engineering. Role of industrial engineers. Types of manufacturing and production systems. Material flow systems. Job design and work measurement. Introduction to solution methodologies for problems which relate to the design and operation of integrated production systems of humans, machines, information, and materials.",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4101",
+          "calendarTitle": "Introduction to Production and Manufacturing Systems"
+        }
       },
       {
         "code": "INDU 311",
@@ -544,7 +658,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "ENGR 371"
+        "prereqText": "ENGR 371",
+        "about": {
+          "description": "Modelling techniques in simulation; application of discrete simulation techniques to model industrial systems; random number generation and testing; design of simulation experiments using different simulation languages; output data analysis.",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 2 hours per week, alternate weeks",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4105",
+          "calendarTitle": "Simulation of Industrial Systems"
+        }
       },
       {
         "code": "INDU 320",
@@ -571,7 +691,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "INDU 323"
+        "prereqText": "INDU 323",
+        "about": {
+          "description": "The systems approach to production. Interrelationships among the component blocks of the system: forecasting, aggregate planning, production, material and capacity planning, operations scheduling. An overview of integrated production planning and control including MRP II, Just in Time manufacturing (JIT).",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4108",
+          "calendarTitle": "Production Engineering"
+        }
       },
       {
         "code": "INDU 321",
@@ -600,7 +726,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "INDU 320"
+        "prereqText": "INDU 320",
+        "about": {
+          "description": "Lean fundamentals; lean manufacturing; lean engineering; lean principles, tools and techniques, practices, and implementation; five S\u2019s, process analysis/spaghetti charts, value engineering; value stream mapping; standardized work/ standard times; set\u2011up reduction/line balancing; unit manufacturing; cell layout/cellular manufacturing; total productive maintenance; anban; lean supply chain management; transition\u2011to\u2011lean roadmap; people/organizational issues in the lean enterprise; Six Sigma;TOM; agile manufacturing.",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4109",
+          "calendarTitle": "Lean Manufacturing"
+        }
       },
       {
         "code": "INDU 323",
@@ -631,7 +763,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "ENGR 213 + ENGR 233 + INDU 211 + MIAE 215"
+        "prereqText": "ENGR 213 + ENGR 233 + INDU 211 + MIAE 215",
+        "about": {
+          "description": "This course is an introduction to deterministic mathematical models with emphasis on linear programming. Applications to production, logistics, and service systems. Computer solution of optimization problems. \u200b",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 2 hours per week, alternate weeks",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4111",
+          "calendarTitle": "Operations Research I"
+        }
       },
       {
         "code": "INDU 324",
@@ -659,7 +797,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "INDU 323"
+        "prereqText": "INDU 323",
+        "about": {
+          "description": "Integer programming (IP), including modelling and enumerative algorithms for solving IP problems; post\u2011optimality analysis. Network flows, dynamic programming and non\u2011linear programming. Applications in the design and operation of industrial systems.",
+          "components": "Lecture 3 hours per week; Tutorial 2 hours per week; Laboratory 2 hours per week, alternate weeks",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4128",
+          "calendarTitle": "Operations Research II"
+        }
       },
       {
         "code": "INDU 330",
@@ -688,7 +832,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "ENCS 282"
+        "prereqText": "ENCS 282",
+        "about": {
+          "description": "Organizational structures, their growth and change. Motivation, leadership, and group behaviour. Design of alternatives for improving organizational performance and effectiveness. Planning, organization and management of engineering projects. Management for total quality.",
+          "components": "Lecture 3 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4134",
+          "calendarTitle": "Engineering Management"
+        }
       },
       {
         "code": "INDU 342",
@@ -715,7 +865,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "INDU 324"
+        "prereqText": "INDU 324",
+        "about": {
+          "description": "Overview of transportation systems; airlines, railways, ocean liners, cargo, energy transportation and pipelines. Supply chain characterization. Site location. Distribution planning. Vehicle routing. Fleet scheduling. Crew scheduling. Demand management. Replenishment management. Revenue management. Geographic information systems. Real\u2011time network control issues. Project.",
+          "components": "Lecture 3 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4135",
+          "calendarTitle": "Logistics Network Models"
+        }
       },
       {
         "code": "INDU 371",
@@ -743,7 +899,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "ENGR 371"
+        "prereqText": "ENGR 371",
+        "about": {
+          "description": "Overview of probability theory; probability distributions; exponential model and Poisson process; discrete\u2011time and continuous\u2011time Markov chains; classification of states; birth and death processes; queuing theory. Application to industrial engineering problems.",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4137",
+          "calendarTitle": "Stochastic Models in Industrial Engineering"
+        }
       },
       {
         "code": "INDU 372",
@@ -770,7 +932,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "ENGR 371"
+        "prereqText": "ENGR 371",
+        "about": {
+          "description": "Importance of quality; total quality management; statistical concepts relevant to process control; control charts for variables and attributes; sampling plans. Introduction to reliability models and acceptance testing; issues of standardization.",
+          "components": "Lecture 3 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4138",
+          "calendarTitle": "Quality Control and Reliability"
+        }
       },
       {
         "code": "INDU 410",
@@ -800,6 +968,12 @@
         "prior": false,
         "status": null,
         "prereqText": "MECH 311 or MIAE 311",
+        "about": {
+          "description": "This course focuses on the following topics: engineering design for the control of workplace hazards; occupational injuries and diseases; codes and standards; Workplace Hazardous Materials Information Systems (WHMIS); hazard evaluation and control; design criteria; risk assessment; safety in the manufacturing environment; applications in ventilation, air cleaning, noise and vibration.",
+          "components": "Lecture 3 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4139",
+          "calendarTitle": "Safety Engineering"
+        },
         "electiveGroup": "indu"
       },
       {
@@ -827,6 +1001,12 @@
         "prior": false,
         "status": "not offered",
         "prereqText": "MECH 311 or MIAE 311",
+        "about": {
+          "description": "This course focuses on concepts and benefits of computer integrated manufacturing (CIM); design for manufacturing; computer\u2011aided design, process planning, manufacturing (computer numerical control parts programming), and inspection; robots in CIM; production planning and scheduling in CIM; system integration.",
+          "components": "Lecture 3 hours per week; Laboratory 2 hours per week, alternate weeks",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4141",
+          "calendarTitle": "Computer Integrated Manufacturing"
+        },
         "electiveGroup": "indu"
       },
       {
@@ -854,7 +1034,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "ENGR 371"
+        "prereqText": "ENGR 371",
+        "about": {
+          "description": "Elements of anatomy, physiology, and psychology; engineering anthropometry; human capacities and limitations; manual material handling; design of workplaces; human\u2011machines system design; design of controls and displays; shift work. Applications to a manufacturing environment.",
+          "components": "Lecture 3 hours per week; Laboratory 2 hours per week, alternate weeks",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4143",
+          "calendarTitle": "Human Factors Engineering"
+        }
       },
       {
         "code": "INDU 421",
@@ -884,7 +1070,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "INDU 320"
+        "prereqText": "INDU 320",
+        "about": {
+          "description": "An introduction to planning and design of production and manufacturing. Facility layout and location. Material handling systems and equipment specifications. Computer\u2011aided facilities planning.",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 2 hours per week, alternate weeks",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4145",
+          "calendarTitle": "Facilities Design and Material Handling Systems"
+        }
       },
       {
         "code": "INDU 423",
@@ -911,7 +1103,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "INDU 320"
+        "prereqText": "INDU 320",
+        "about": {
+          "description": "This course provides the fundamentals of inventory control and management within a company and its impact on the supply chain. The implications of inventory control decisions on production, distribution and logistics operations are emphasized. The methods of reducing inventory holding costs while providing an effective product availability are covered. The topics covered include an introduction to role of inventories and associated costs in a firm, optimal lot sizing and safety stock decisions, coordinated replenishment of items; perishable inventories, supply chain management.",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 2 hours per week, alternate weeks",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4148",
+          "calendarTitle": "Inventory Control"
+        }
       },
       {
         "code": "INDU 424",
@@ -941,6 +1139,12 @@
         "prior": false,
         "status": null,
         "prereqText": "INDU 320",
+        "about": {
+          "description": "This course covers the essential principles and techniques for the design and applications of Enterprise Resource Planning (ERP) systems. ERP has become an integral part of medium- to large-size companies in today\u2019s competitive world of business. ERP systems integrate different functions across various departments of a company in one system to meet all business process requirements quicker, more accurately and efficiently. The course describes the requirements of ERP systems followed by the introduction of ERP modules on Materials Management, Production Planning, Sales and Distribution, and Financial Accounting and Controlling. Various applications are illustrated using SAP ERP.",
+          "components": "Lecture 3 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#45707",
+          "calendarTitle": "Introduction to Enterprise Resource Planning"
+        },
         "electiveGroup": "indu"
       },
       {
@@ -970,6 +1174,12 @@
         "prior": false,
         "status": null,
         "prereqText": "INDU 324 (per Concordia calendar check Nov 29, 2026; the sequence PDF lists no prerequisite \u2014 confirm)",
+        "about": {
+          "description": "Topics include mathematical modelling and optimization methods in health\u2011care problems, health\u2011care staff planning and scheduling, operating room management, appointment scheduling in clinics, production and delivery of radio\u2011pharmaceuticals, resource allocation and capacity planning in hospitals, ambulance redeployment and dispatching, routing and scheduling of caregivers in home\u2011health industries, health\u2011care facility location, inventory management of blood products, kidney exchange optimization and optimization in radiation therapy (IMRT and VMAT). A project is required.",
+          "components": "Lecture 3 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4151",
+          "calendarTitle": "Quantitative Methods in Health\u2011care Systems"
+        },
         "electiveGroup": "indu"
       },
       {
@@ -998,6 +1208,12 @@
         "prior": false,
         "status": null,
         "prereqText": "INDU 372",
+        "about": {
+          "description": "Overview of the Six Sigma concepts and tools. Six Sigma deployment practices: Define, Measure, Analyze, Improve and Control phases (DMAIC). Project development, and the DMAIC problem\u2011solving approach. Project.",
+          "components": "Lecture 3 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4153",
+          "calendarTitle": "Introduction to Six Sigma"
+        },
         "electiveGroup": "indu"
       },
       {
@@ -1030,6 +1246,12 @@
         "prior": false,
         "status": null,
         "prereqText": "ENGR 371 + INDU 320",
+        "about": {
+          "description": "Introduction to service strategy and operations. Service demand forecasting and development of new services. Service facility location and layout planning. Applications of decision models in service operations and service quality control. Cost analysis, queuing models, risk management and resource allocation models for service decisions. Service outsourcing and supply chain issues. Efficiency and effectiveness issues in different service sectors such as emergency force deployment, municipal resource allocation and health care. Case studies using operations research, operations management, and statistical techniques.",
+          "components": "Lecture 3 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4159",
+          "calendarTitle": "Decision Models in Service Sector"
+        },
         "electiveGroup": "indu"
       },
       {
@@ -1058,6 +1280,12 @@
         "prior": false,
         "status": null,
         "prereqText": "INDU 372",
+        "about": {
+          "description": "Statistical experimental design issues such as randomized blocks, factorial designs at two levels, applications on factorial designs, building models, Taguchi methods.",
+          "components": "Lecture 3 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4162",
+          "calendarTitle": "Advanced Concepts in Quality Improvement"
+        },
         "electiveGroup": "indu"
       },
       {
@@ -1087,6 +1315,12 @@
         "prior": false,
         "status": null,
         "prereqText": "INDU 311 + INDU 324",
+        "about": {
+          "description": "This course uses the case teaching method to train industrial engineering students to analyze real\u2011 world situations using the tools of operations research. Students assume the roles of engineering consultants working together to solve a problem posed by the client in each case. As a consequence, students obtain experience dealing with all steps involved in solving a real problem, from identification of stakeholders, problem formulation and identification of data requirements, to model implementation and analysis of results. Students are required to participate in class discussions of the case and to present their solutions in either report or presentation form.",
+          "components": "Lecture 3 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4167",
+          "calendarTitle": "Cases in Industrial Engineering"
+        },
         "electiveGroup": "indu"
       },
       {
@@ -1115,7 +1349,13 @@
         "teachers": [],
         "prior": false,
         "status": null,
-        "prereqText": "ENGR 301 + MIAE 380 + 75 program credits"
+        "prereqText": "ENGR 301 + MIAE 380 + 75 program credits",
+        "about": {
+          "description": "This course includes a supervised design, simulation or experimental capstone design project including a preliminary project proposal with complete project plan and a technical report at the end of the fall term, and a final report by the group and individual oral presentation at the end of the winter term.",
+          "components": "Lecture 1 hour per week, one term; Laboratory Equivalent time, 5 hours per week, two terms",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4169",
+          "calendarTitle": "Capstone Industrial Engineering Design Project"
+        }
       },
       {
         "code": "INDU 498",
@@ -1139,6 +1379,12 @@
         "prior": false,
         "status": "not offered",
         "prereqText": "Permission of the Department is required.",
+        "about": {
+          "description": "This course may be offered in a given year upon the authorization of the Mechanical, Industrial and Aerospace Engineering Department. The course content may vary from offering to offering and will be chosen to complement the elective courses available in the Industrial Engineering program.",
+          "components": "Lecture 3 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4172",
+          "calendarTitle": "Topics in Industrial Engineering"
+        },
         "electiveGroup": "indu",
         "gateNote": "No prerequisite courses \u2014 needs Department Chair permission (calendar). Not offered in any 2026-27 term."
       },
@@ -1170,6 +1416,12 @@
         "prior": false,
         "status": null,
         "prereqText": "Permission of the Department is required. (official 2026-27 IE table)",
+        "about": {
+          "description": "This final\u2011year course offers students the opportunity to learn how to capitalize on their domain\u2011specific knowledge and recognize opportunities for self-employment or new venture creation. The course presumes that students have already developed an interest in entrepreneurial careers within their respective fields of study. The first phase of the course reviews fundamental concepts and issues in entrepreneurship and related business fields. The second phase introduces students to the elements of business planning in the context of entrepreneurial projects, followed by the third phase where students formulate their own business plans.",
+          "components": "Lecture",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-90-department-of-management/department-of-management-courses.html#3896",
+          "calendarTitle": "Entrepreneurship: Launching Your Business"
+        },
         "electiveGroup": "other",
         "gateNote": "No prerequisite courses for IE students \u2014 needs department permission (official IE table). Other IE Elective: at most one from that list."
       },
@@ -1186,7 +1438,13 @@
         "prior": true,
         "status": null,
         "scheduleNote": null,
-        "prereqText": "None"
+        "prereqText": "None",
+        "about": {
+          "description": "This course is the first of two connected calculus courses (followed by MATH 205\u0001\u0001 This course focuses on an overview of functions and limits; derivative as rate of change, differentiation of elementary functions (power, exponential, logarithmic, trigonometric); differentiation rules (product, quotient, and chain rules); implicit differentiation; higher derivatives; approximations using linearization and the differential. Applications include related rates; optimization, analysis of functions (determining maxima, minima and inflection points) and graphing.",
+          "components": "Lecture; Tutorial",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-31-faculty-of-arts-and-science/section-31-200-department-of-mathematics-and-statistics/department-of-mathematics-and-statistics-courses.html#2590",
+          "calendarTitle": "Differential and Integral Calculus I"
+        }
       },
       {
         "code": "MATH 204",
@@ -1201,7 +1459,13 @@
         "prior": true,
         "status": null,
         "scheduleNote": null,
-        "prereqText": "None"
+        "prereqText": "None",
+        "about": {
+          "description": "This is an introductory course in elementary linear algebra. In this course, students learn algebra and geometry of vectors, dot and cross products, lines and planes. A key objective is learning methods to solve systems of linear equations, which are reformulated with matrix multiplication, matrix inversion, and determinants. Finally, these methods are clarified through linear transformations.",
+          "components": "Lecture; Tutorial",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-31-faculty-of-arts-and-science/section-31-200-department-of-mathematics-and-statistics/department-of-mathematics-and-statistics-courses.html#2592",
+          "calendarTitle": "Vectors and Matrices"
+        }
       },
       {
         "code": "MATH 205",
@@ -1216,7 +1480,13 @@
         "prior": true,
         "status": null,
         "scheduleNote": null,
-        "prereqText": "None"
+        "prereqText": "None",
+        "about": {
+          "description": "This course is the second of two connected courses on differential and integral calculus (preceded by MATH 203\u0001\u0001 In this course, students learn about definite integrals and antiderivatives, the fundamental theorem of calculus, indefinite integrals and techniques of integration (substitutions, integration by parts, partial fractions, trigonometric functions), improper integrals, applications of integration (area between curves, volumes of solids of revolurion); infinite sequences and series: tests for convergence; power series, Taylor and Maclaurin series.",
+          "components": "Lecture; Tutorial",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-31-faculty-of-arts-and-science/section-31-200-department-of-mathematics-and-statistics/department-of-mathematics-and-statistics-courses.html#2594",
+          "calendarTitle": "Differential and Integral Calculus II"
+        }
       },
       {
         "code": "MIAE 211",
@@ -1242,7 +1512,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "None"
+        "prereqText": "None",
+        "about": {
+          "description": "This course is an introduction to graphic language and design \u2014 means and techniques. The following topics are covered: the third and the first angle projections; orthographic projection of points, lines, planes and solids; principal and auxiliary views; views in a given direction; sectional views; intersection of lines, planes and solids; development of surfaces; drafting prac tices; dimensioning, fits and tolerancing; computer \u2011 aided drawing and solid modelling; working drawings \u2014 detail and assembly drawing; design practice; machine elements representation.",
+          "components": "Lecture 3 hours per week; Tutorial 2 hours per week \u2014 includes learning of a CAD software; Laboratory 2 hours per week, alternate weeks.",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4282",
+          "calendarTitle": "Mechanical Engineering Drawing"
+        }
       },
       {
         "code": "MIAE 215",
@@ -1259,7 +1535,13 @@
         "prior": true,
         "status": null,
         "scheduleNote": null,
-        "prereqText": "MATH 204"
+        "prereqText": "MATH 204",
+        "about": {
+          "description": "This course focuses on writing programs using assignment and sequences; variables and types; operators and expressions; conditional and repetitive statements; input and output; file access; functions; program structure and organization; pointers and dynamic memory allocation; introduction to classes and objects\u0001 The course introduces Python programming for machine learning and includes mechanical and industrial engineering applications. \u200b \u200b \u200b \u200b",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 1 hour per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4287",
+          "calendarTitle": "Programming for Mechanical, Industrial and Aerospace Engineers"
+        }
       },
       {
         "code": "MIAE 221",
@@ -1276,7 +1558,13 @@
         "prior": true,
         "status": null,
         "scheduleNote": null,
-        "prereqText": "CHEM 205"
+        "prereqText": "CHEM 205",
+        "about": {
+          "description": "This course focuses on relationships between properties and internal structure, atomic bonding; molecular, crystalline and amorphous structures, crystalline imperfections and mechanisms of structural change; microstructures and their development from phase diagrams; structures and mechanical properties of polymers and ceramics; thermal and optical properties of materials.",
+          "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4292",
+          "calendarTitle": "Materials Science"
+        }
       },
       {
         "code": "MIAE 311",
@@ -1305,7 +1593,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "MIAE 313"
+        "prereqText": "MIAE 313",
+        "about": {
+          "description": "This course focuses on the fundamentals of manufacturing processes and their limitations, metrology, machine shop practice, safety and health considerations, forming, conventional machining and casting processes, welding and joining, plastic production, and non-conventional machining techniques; sustainable technologies.",
+          "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4293",
+          "calendarTitle": "Manufacturing Processes"
+        }
       },
       {
         "code": "MIAE 312",
@@ -1330,7 +1624,13 @@
         "teachers": [],
         "prior": false,
         "status": null,
-        "prereqText": "None"
+        "prereqText": "None",
+        "about": {
+          "description": "This laboratory includes instruction and practice on conventional and advanced machine tools and a manufacturing project.",
+          "components": "Laboratory Equivalent to 4 hours per week, alternate weeks",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#22104",
+          "calendarTitle": "Engineering Design and Manufacturing Processes Lab"
+        }
       },
       {
         "code": "MIAE 313",
@@ -1360,7 +1660,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "MECH 211 or MIAE 211"
+        "prereqText": "MECH 211 or MIAE 211",
+        "about": {
+          "description": "This course is an introduction to engineering design and design process. The following topics are covered: problem definition, solution formulation, model development and collaboration aspects of design process; the use of drawings and other graphical methods in the process of engineering design; industrial standards and specifications, design of fits, linear and geometrical tolerances. Design projects based on design philosophies will involve design and selection of many standard machine components like mechanical drives, cams, clutches, couplings, brakes, seals, fasteners, springs, and bearings. Drawing representation of standard components is also covered. Design projects are an integral part of this course.",
+          "components": "Lecture 3 hours per week; Tutorial 2 hours per week; Laboratory 12 hours total",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4295",
+          "calendarTitle": "Machine Drawing and Design"
+        }
       },
       {
         "code": "MIAE 380",
@@ -1389,7 +1695,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "ENCS 282 + (MECH 211 or MIAE 211)"
+        "prereqText": "ENCS 282 + (MECH 211 or MIAE 211)",
+        "about": {
+          "description": "This course focuses on development processes and organizations, product planning, identifying customer needs, product specifications, concept generation, concept selection, concept testing, product architecture, industrial design, design for manufacturing, prototyping robust design, patents and intellectual property.",
+          "components": "Lecture 3 hours per week",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4297",
+          "calendarTitle": "Product Design and Development"
+        }
       },
       {
         "code": "MIAE 383",
@@ -1421,7 +1733,13 @@
         ],
         "prior": false,
         "status": null,
-        "prereqText": "ENGR 371 + (MIAE 215 or COEN 243)"
+        "prereqText": "ENGR 371 + (MIAE 215 or COEN 243)",
+        "about": {
+          "description": "This course introduces machine learning (ML) methods with a focus on mechanical, industrial, and aerospace engineering (MIAE) applications. Topics include data analytics (data handling, cleaning, outlier detection, domain-driven feature extraction), supervised learning (regression, classification, ensembles), unsupervised learning (clustering, dimensionality reduction), and advanced topics (e.g., neural networks, reinforcement learning for decision-making, and generative artificial intelligence (AI) for design). Ethical and safety considerations in high-risk fields are explored. Emphasis is placed on ML in critical systems and MIAE-centric use cases, such as rotating machinery vibration, flight anomaly detection, flow control, predictive maintenance, manufacturing quality inspection, thermo-fluid systems, digital twins, and data-driven design of components.",
+          "components": "Lecture 3 hours per week; Laboratory 12 hours total",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#70567",
+          "calendarTitle": "Applied Machine Learning in Mechanical, Industrial and Aerospace Engineering"
+        }
       },
       {
         "code": "PHYS 204",
@@ -1436,7 +1754,13 @@
         "prior": true,
         "status": null,
         "scheduleNote": null,
-        "prereqText": "None"
+        "prereqText": "None",
+        "about": {
+          "description": "Kinematics, Newton\u2019s laws of motion. Statics, dynamics. Conservation of momentum and energy. Rotational motion. Periodic motion.",
+          "components": "Lecture",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-31-faculty-of-arts-and-science/section-31-230-department-of-physics/department-of-physics-courses.html#1995",
+          "calendarTitle": "Mechanics"
+        }
       },
       {
         "code": "PHYS 205",
@@ -1465,7 +1789,13 @@
         "prior": true,
         "status": null,
         "prereqText": "MATH 203 + PHYS 204",
-        "scheduleNote": "Waitlisted (Winter 2027): Online (eConcordia), waitlist position 50"
+        "scheduleNote": "Waitlisted (Winter 2027): Online (eConcordia), waitlist position 50",
+        "about": {
+          "description": "Electrical charge and Coulomb\u2019s law. Electrical field and potential. Capacity, steady state, and transient currents. Electromagnetic induction and alternating currents.",
+          "components": "Lecture",
+          "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-31-faculty-of-arts-and-science/section-31-230-department-of-physics/department-of-physics-courses.html#1996",
+          "calendarTitle": "Electricity and Magnetism"
+        }
       }
     ],
     "edges": [
@@ -1915,7 +2245,13 @@
               "note": "Winter 2027 enrolled \u00b7 Room MB 3.210."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course provides an introduction to accounting principles underlying the preparation of financial reports with an emphasis on the relationship between accounting information and production decisions. It examines the relationship between costs, production volume, and profit, as well as the practical benefits of standard costs for planning and control purposes. The role of accounting information in various manufacturing decisions is also highlighted.",
+            "components": "Lecture",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-40-department-of-accountancy/department-of-accountancy-courses.html#3945",
+            "calendarTitle": "Financial and Managerial Accounting"
+          }
         },
         {
           "code": "ENGR 201",
@@ -1954,7 +2290,13 @@
               "note": "Winter 2027 enrolled \u00b7 Lecture online (TBA) + tutorial Wed 4:15-5:05 PM, Room MB 5.255."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Health and safety issues for engineering projects: Quebec and Canadian legislation; safe work practices; general laboratory safety common to all engineering disciplines, and specific laboratory safety pertaining to particular engineering disciplines. Review of the legal framework in Quebec, particularly the Professional Code and the Engineers Act, as well as professional ethics.",
+            "components": "Lecture 1.5 hours per week; Tutorial 1 hour per week, alternate weeks",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3525",
+            "calendarTitle": "Professional Practice and Responsibility"
+          }
         },
         {
           "code": "ENGR 233",
@@ -2002,7 +2344,13 @@
               "note": "Winter 2027 enrolled \u00b7 Room H 110. Keep Alireza Nazemi."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course introduces Engineering students to the theory and application of advanced calculus. Functions of several variables, partial derivatives, total and exact differentials, approximations with differentials. Tangent plane and normal line to a surface, directional derivatives, gradient. Double and triple integrals. Polar, cylindrical, and spherical coordinates. Change of variables in double and triple integrals. Vector differential calculus; divergence, curl, curvature, line integrals, Green\u2019s theorem, surface integrals, divergence theorem, applications of divergence theorem, Stokes\u2019 theorem.",
+            "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3531",
+            "calendarTitle": "Applied Advanced Calculus"
+          }
         },
         {
           "code": "ENGR 245",
@@ -2050,7 +2398,13 @@
               "note": "Winter 2027 enrolled \u00b7 Room H 435."
             }
           ],
-          "coreq": "ENGR 213"
+          "coreq": "ENGR 213",
+          "about": {
+            "description": "This course covers the following topics: forces in a plane and in space, moments of forces, rigid bodies in equilibrium, and free\u2011body diagram; centroids and centres of gravity; distributed forces and moments of inertia; principle of virtual work; kinematics of particles and rigid bodies; forces and accelerations; work and energy; kinetics of particles and rigid bodies.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3537",
+            "calendarTitle": "Mechanical Analysis"
+          }
         },
         {
           "code": "PHYS 205",
@@ -2100,7 +2454,13 @@
               "note": "In person, Loyola campus; waitlist was full 30/30 in Winter 2027. Teacher not found publicly."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Electrical charge and Coulomb\u2019s law. Electrical field and potential. Capacity, steady state, and transient currents. Electromagnetic induction and alternating currents.",
+            "components": "Lecture",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-31-faculty-of-arts-and-science/section-31-230-department-of-physics/department-of-physics-courses.html#1996",
+            "calendarTitle": "Electricity and Magnetism"
+          }
         }
       ]
     },
@@ -2181,7 +2541,13 @@
               "note": "Sabih taught section M in Winter 2027; day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course is an introduction to graphic language and design \u2014 means and techniques. The following topics are covered: the third and the first angle projections; orthographic projection of points, lines, planes and solids; principal and auxiliary views; views in a given direction; sectional views; intersection of lines, planes and solids; development of surfaces; drafting prac tices; dimensioning, fits and tolerancing; computer \u2011 aided drawing and solid modelling; working drawings \u2014 detail and assembly drawing; design practice; machine elements representation.",
+            "components": "Lecture 3 hours per week; Tutorial 2 hours per week \u2014 includes learning of a CAD software; Laboratory 2 hours per week, alternate weeks.",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4282",
+            "calendarTitle": "Mechanical Engineering Drawing"
+          }
         },
         {
           "code": "ENGR 202",
@@ -2260,7 +2626,13 @@
             }
           ],
           "coreq": null,
-          "note": "Other confirmed ENGR 202 teachers: Jaehoon Hwang, Alireza Haghighatmamaghani, Radu Zmeureanu \u2014 section assignments unknown; sections R and TT are the real 2026-27 sections whose teachers are not published."
+          "note": "Other confirmed ENGR 202 teachers: Jaehoon Hwang, Alireza Haghighatmamaghani, Radu Zmeureanu \u2014 section assignments unknown; sections R and TT are the real 2026-27 sections whose teachers are not published.",
+          "about": {
+            "description": "Introduction to the concept of sustainable development and the approaches for achieving it. Relationships with economic, social, and technological development. Methods for evaluating sustainability of engineering projects, including utilization of relevant databases and software. Impact of engineering design and industrial development on the environment. Case studies.",
+            "components": "Lecture 1.5 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3526",
+            "calendarTitle": "Sustainable Development and Environmental Stewardship"
+          }
         },
         {
           "code": "ENGR 251",
@@ -2330,7 +2702,13 @@
               "note": "Kadem is a confirmed ENGR 251 teacher (Concordia faculty page; Fall 2020 Module III); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Basic principles of thermodynamics and their application to various systems composed of pure substances and their homogeneous non\u2011reactive mixtures. Simple power production and utilization cycles.",
+            "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3539",
+            "calendarTitle": "Thermodynamics I"
+          }
         },
         {
           "code": "ENGR 301",
@@ -2429,7 +2807,13 @@
               "note": "Tardy is a confirmed ENGR 301 teacher (Concordia faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Introduction to project delivery systems. Principles of project management; role and activity of a manager; enterprise organizational charts; cost estimating; planning and control. Company finances; interest and time value of money; discounted cash flow; evaluation of projects in private and public sectors; depreciation methods; business tax regulations; decision tree; sensitivity analysis.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3542",
+            "calendarTitle": "Engineering Management Principles and Economics"
+          }
         },
         {
           "code": "ENGR 311",
@@ -2489,7 +2873,13 @@
               "note": "Paradis is a confirmed ENGR 311 teacher (Concordia faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course covers the following topics: the Laplace transforms and their application to the solution of ordinary differential equations; Fourier series; elements of partial differential equations; Fourier method of separation of variables for the solution of partial differential equations; the one-dimensional transient heat conduction parabolic equation; the one-dimensional wave hyperbolic equation; the two-dimensional Laplace elliptic equation.",
+            "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3545",
+            "calendarTitle": "Transform Calculus and Partial Differential Equations"
+          }
         },
         {
           "code": "ENGR 371",
@@ -2559,7 +2949,13 @@
               "note": "Eskandarian is a confirmed ENGR 371 teacher (outline Fall 2024, Section S); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course starts out with axioms of probability theory, events, conditional probability and Bayes theorem. Next, random variables are introduced. Here, mathematical expectation, discrete and continuous probability density functions are covered. In statistics sampling distributions, interval estimation and hypothesis testing are introduced. The course includes applications to engineering problems.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3548",
+            "calendarTitle": "Probability and Statistics in Engineering"
+          }
         },
         {
           "code": "ENGR 391",
@@ -2609,7 +3005,13 @@
               "note": "Karimfazli is a confirmed ENGR 391 teacher (outline Fall 2018; faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course focuses on roots of algebraic and transcendental equations; function approximation; solution of simultaneous algebraic equations; interpolation; regression; introduction to machine learning; numerical differentiation; numerical integration; numerical solutions of ordinary differential equations and partial differential equations; reliability; conditioning; error analysis. Implementation using GNU Octave/MATLAB.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3550",
+            "calendarTitle": "Numerical Methods in Engineering"
+          }
         },
         {
           "code": "ENCS 282",
@@ -2729,7 +3131,13 @@
               "note": "Gomaa is a confirmed ENCS 282 teacher (Concordia faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Technical writing form and style. Technical and scientific papers, abstracts, reports. Library research and referencing methods for engineers and computer scientists. Technical communication using information technology: document processing software, computer\u2011assisted presentation, analysis and design of web presentation, choice and use of appropriate tools. Students will prepare an individual major report and make an oral presentation",
+            "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-and-computer-science-courses.html#3482",
+            "calendarTitle": "Technical Writing and Communication"
+          }
         },
         {
           "code": "BANA 478",
@@ -2769,7 +3177,13 @@
               "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "The course covers essential ideas and techniques for extracting information from large amounts of data. It discusses both supervised and unsupervised methods, and covers topics such as dimension reduction, classification and regression trees, K-nearest neighbours, neural networks, association rules, collaborative filtering, cluster analysis, ensemble methods, boosting and bagging. Illustrations of the concepts and methods are given, and students gain practical experience in data mining with the use of popular data mining software.",
+            "components": "Lecture; Workshop",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-50-department-of-supply-chain-and-business-technology-management/department-of-supply-chain-and-business-technology-management-courses.html#69149",
+            "calendarTitle": "Data Mining for Business Analytics"
+          }
         }
       ]
     },
@@ -2834,7 +3248,13 @@
               "note": "Schettini is a confirmed INDU 323 teacher (his CV lists Winter INDU 323; course slides Feb\u2013Mar 2025); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course is an introduction to deterministic mathematical models with emphasis on linear programming. Applications to production, logistics, and service systems. Computer solution of optimization problems. \u200b",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 2 hours per week, alternate weeks",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4111",
+            "calendarTitle": "Operations Research I"
+          }
         },
         {
           "code": "MIAE 313",
@@ -2912,7 +3332,13 @@
               "note": "Gomaa is a confirmed MIAE 313 teacher (Concordia faculty page; course notes name him instructor); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course is an introduction to engineering design and design process. The following topics are covered: problem definition, solution formulation, model development and collaboration aspects of design process; the use of drawings and other graphical methods in the process of engineering design; industrial standards and specifications, design of fits, linear and geometrical tolerances. Design projects based on design philosophies will involve design and selection of many standard machine components like mechanical drives, cams, clutches, couplings, brakes, seals, fasteners, springs, and bearings. Drawing representation of standard components is also covered. Design projects are an integral part of this course.",
+            "components": "Lecture 3 hours per week; Tutorial 2 hours per week; Laboratory 12 hours total",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4295",
+            "calendarTitle": "Machine Drawing and Design"
+          }
         },
         {
           "code": "ENGR 301",
@@ -3011,7 +3437,13 @@
               "note": "Tardy is a confirmed ENGR 301 teacher (Concordia faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Introduction to project delivery systems. Principles of project management; role and activity of a manager; enterprise organizational charts; cost estimating; planning and control. Company finances; interest and time value of money; discounted cash flow; evaluation of projects in private and public sectors; depreciation methods; business tax regulations; decision tree; sensitivity analysis.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3542",
+            "calendarTitle": "Engineering Management Principles and Economics"
+          }
         },
         {
           "code": "ENGR 391",
@@ -3061,7 +3493,13 @@
               "note": "Karimfazli is a confirmed ENGR 391 teacher (outline Fall 2018; faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course focuses on roots of algebraic and transcendental equations; function approximation; solution of simultaneous algebraic equations; interpolation; regression; introduction to machine learning; numerical differentiation; numerical integration; numerical solutions of ordinary differential equations and partial differential equations; reliability; conditioning; error analysis. Implementation using GNU Octave/MATLAB.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3550",
+            "calendarTitle": "Numerical Methods in Engineering"
+          }
         },
         {
           "code": "ENCS 282",
@@ -3181,7 +3619,13 @@
               "note": "Gomaa is a confirmed ENCS 282 teacher (Concordia faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Technical writing form and style. Technical and scientific papers, abstracts, reports. Library research and referencing methods for engineers and computer scientists. Technical communication using information technology: document processing software, computer\u2011assisted presentation, analysis and design of web presentation, choice and use of appropriate tools. Students will prepare an individual major report and make an oral presentation",
+            "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-and-computer-science-courses.html#3482",
+            "calendarTitle": "Technical Writing and Communication"
+          }
         },
         {
           "code": "MIAE 383",
@@ -3241,7 +3685,13 @@
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record); section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course introduces machine learning (ML) methods with a focus on mechanical, industrial, and aerospace engineering (MIAE) applications. Topics include data analytics (data handling, cleaning, outlier detection, domain-driven feature extraction), supervised learning (regression, classification, ensembles), unsupervised learning (clustering, dimensionality reduction), and advanced topics (e.g., neural networks, reinforcement learning for decision-making, and generative artificial intelligence (AI) for design). Ethical and safety considerations in high-risk fields are explored. Emphasis is placed on ML in critical systems and MIAE-centric use cases, such as rotating machinery vibration, flight anomaly detection, flow control, predictive maintenance, manufacturing quality inspection, thermo-fluid systems, digital twins, and data-driven design of components.",
+            "components": "Lecture 3 hours per week; Laboratory 12 hours total",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#70567",
+            "calendarTitle": "Applied Machine Learning in Mechanical, Industrial and Aerospace Engineering"
+          }
         },
         {
           "code": "INDU 371",
@@ -3301,7 +3751,13 @@
               "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 371 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Overview of probability theory; probability distributions; exponential model and Poisson process; discrete\u2011time and continuous\u2011time Markov chains; classification of states; birth and death processes; queuing theory. Application to industrial engineering problems.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4137",
+            "calendarTitle": "Stochastic Models in Industrial Engineering"
+          }
         },
         {
           "code": "INDU 372",
@@ -3361,7 +3817,13 @@
               "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 372 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Importance of quality; total quality management; statistical concepts relevant to process control; control charts for variables and attributes; sampling plans. Introduction to reliability models and acceptance testing; issues of standardization.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4138",
+            "calendarTitle": "Quality Control and Reliability"
+          }
         },
         {
           "code": "BANA 478",
@@ -3401,7 +3863,13 @@
               "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "The course covers essential ideas and techniques for extracting information from large amounts of data. It discusses both supervised and unsupervised methods, and covers topics such as dimension reduction, classification and regression trees, K-nearest neighbours, neural networks, association rules, collaborative filtering, cluster analysis, ensemble methods, boosting and bagging. Illustrations of the concepts and methods are given, and students gain practical experience in data mining with the use of popular data mining software.",
+            "components": "Lecture; Workshop",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-50-department-of-supply-chain-and-business-technology-management/department-of-supply-chain-and-business-technology-management-courses.html#69149",
+            "calendarTitle": "Data Mining for Business Analytics"
+          }
         }
       ]
     },
@@ -3496,7 +3964,13 @@
               "note": "Packirisamy is a confirmed MIAE 311 teacher (outline Fall 2022, section TT); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course focuses on the fundamentals of manufacturing processes and their limitations, metrology, machine shop practice, safety and health considerations, forming, conventional machining and casting processes, welding and joining, plastic production, and non-conventional machining techniques; sustainable technologies.",
+            "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4293",
+            "calendarTitle": "Manufacturing Processes"
+          }
         },
         {
           "code": "MIAE 312",
@@ -3554,7 +4028,13 @@
               "note": "Estimated slot \u2014 take with MIAE 311. No publicly named lab instructor found."
             }
           ],
-          "coreq": "MIAE 311"
+          "coreq": "MIAE 311",
+          "about": {
+            "description": "This laboratory includes instruction and practice on conventional and advanced machine tools and a manufacturing project.",
+            "components": "Laboratory Equivalent to 4 hours per week, alternate weeks",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#22104",
+            "calendarTitle": "Engineering Design and Manufacturing Processes Lab"
+          }
         },
         {
           "code": "MIAE 380",
@@ -3614,7 +4094,13 @@
               "note": "Only teacher for this course \u2014 Kaushal taught MIAE 380 in 2022-23 and 2023-24; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course focuses on development processes and organizations, product planning, identifying customer needs, product specifications, concept generation, concept selection, concept testing, product architecture, industrial design, design for manufacturing, prototyping robust design, patents and intellectual property.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4297",
+            "calendarTitle": "Product Design and Development"
+          }
         },
         {
           "code": "MIAE 383",
@@ -3674,7 +4160,13 @@
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record); section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course introduces machine learning (ML) methods with a focus on mechanical, industrial, and aerospace engineering (MIAE) applications. Topics include data analytics (data handling, cleaning, outlier detection, domain-driven feature extraction), supervised learning (regression, classification, ensembles), unsupervised learning (clustering, dimensionality reduction), and advanced topics (e.g., neural networks, reinforcement learning for decision-making, and generative artificial intelligence (AI) for design). Ethical and safety considerations in high-risk fields are explored. Emphasis is placed on ML in critical systems and MIAE-centric use cases, such as rotating machinery vibration, flight anomaly detection, flow control, predictive maintenance, manufacturing quality inspection, thermo-fluid systems, digital twins, and data-driven design of components.",
+            "components": "Lecture 3 hours per week; Laboratory 12 hours total",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#70567",
+            "calendarTitle": "Applied Machine Learning in Mechanical, Industrial and Aerospace Engineering"
+          }
         },
         {
           "code": "ENGR 391",
@@ -3724,7 +4216,13 @@
               "note": "Karimfazli is a confirmed ENGR 391 teacher (outline Fall 2018; faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course focuses on roots of algebraic and transcendental equations; function approximation; solution of simultaneous algebraic equations; interpolation; regression; introduction to machine learning; numerical differentiation; numerical integration; numerical solutions of ordinary differential equations and partial differential equations; reliability; conditioning; error analysis. Implementation using GNU Octave/MATLAB.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3550",
+            "calendarTitle": "Numerical Methods in Engineering"
+          }
         },
         {
           "code": "ENGR 392",
@@ -3795,7 +4293,13 @@
             }
           ],
           "coreq": null,
-          "note": "Past ENGR 392 teachers include Pamela Tudge (Fall 2025) and Govind Gopakumar (developed the course, taught 2010-2011)."
+          "note": "Past ENGR 392 teachers include Pamela Tudge (Fall 2025) and Govind Gopakumar (developed the course, taught 2010-2011).",
+          "about": {
+            "description": "Social history of technology and of science including the industrial revolution and modern times. Engineering and scientific creativity, social and environmental problems created by uncontrolled technology, appropriate technology.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3553",
+            "calendarTitle": "Impact of Technology on Society"
+          }
         },
         {
           "code": "INDU 311",
@@ -3875,7 +4379,13 @@
               "note": "Only teacher for this course \u2014 Akgunduz's Concordia page lists INDU 311 as a current course; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Modelling techniques in simulation; application of discrete simulation techniques to model industrial systems; random number generation and testing; design of simulation experiments using different simulation languages; output data analysis.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 2 hours per week, alternate weeks",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4105",
+            "calendarTitle": "Simulation of Industrial Systems"
+          }
         },
         {
           "code": "INDU 320",
@@ -3935,7 +4445,13 @@
               "note": "Only teacher for this course \u2014 Demirli's faculty page lists INDU 320; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "The systems approach to production. Interrelationships among the component blocks of the system: forecasting, aggregate planning, production, material and capacity planning, operations scheduling. An overview of integrated production planning and control including MRP II, Just in Time manufacturing (JIT).",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4108",
+            "calendarTitle": "Production Engineering"
+          }
         },
         {
           "code": "INDU 324",
@@ -3991,7 +4507,13 @@
               "note": "Lecture ends 5:30 PM; the lab (6:45-8:35 PM) and tutorial (5:45-6:35 PM) are evenings. Times from the Fall 2022 pattern \u2014 verify."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Integer programming (IP), including modelling and enumerative algorithms for solving IP problems; post\u2011optimality analysis. Network flows, dynamic programming and non\u2011linear programming. Applications in the design and operation of industrial systems.",
+            "components": "Lecture 3 hours per week; Tutorial 2 hours per week; Laboratory 2 hours per week, alternate weeks",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4128",
+            "calendarTitle": "Operations Research II"
+          }
         },
         {
           "code": "INDU 330",
@@ -4051,7 +4573,13 @@
               "note": "Only teacher for this course \u2014 Tardy's Concordia teaching list includes INDU 330; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": "ENGR 301"
+          "coreq": "ENGR 301",
+          "about": {
+            "description": "Organizational structures, their growth and change. Motivation, leadership, and group behaviour. Design of alternatives for improving organizational performance and effectiveness. Planning, organization and management of engineering projects. Management for total quality.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4134",
+            "calendarTitle": "Engineering Management"
+          }
         },
         {
           "code": "INDU 412",
@@ -4111,7 +4639,13 @@
               "note": "Only teacher for this course \u2014 Gouw's teaching page: INDU 412 Fall 2025-26, Tue-Thu 2:45-4:00 PM; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Elements of anatomy, physiology, and psychology; engineering anthropometry; human capacities and limitations; manual material handling; design of workplaces; human\u2011machines system design; design of controls and displays; shift work. Applications to a manufacturing environment.",
+            "components": "Lecture 3 hours per week; Laboratory 2 hours per week, alternate weeks",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4143",
+            "calendarTitle": "Human Factors Engineering"
+          }
         },
         {
           "code": "INDU 475",
@@ -4150,7 +4684,13 @@
               "note": "Evening section per the AITS Fall 2021-22 and Fall 2022-23 pattern (Tue 5:45-8:15 PM). No named instructor found publicly; the listed coordinator, Akif Asil Bulgak, is retired \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Statistical experimental design issues such as randomized blocks, factorial designs at two levels, applications on factorial designs, building models, Taguchi methods.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4162",
+            "calendarTitle": "Advanced Concepts in Quality Improvement"
+          }
         },
         {
           "code": "MANA 300",
@@ -4209,7 +4749,13 @@
               "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This final\u2011year course offers students the opportunity to learn how to capitalize on their domain\u2011specific knowledge and recognize opportunities for self-employment or new venture creation. The course presumes that students have already developed an interest in entrepreneurial careers within their respective fields of study. The first phase of the course reviews fundamental concepts and issues in entrepreneurship and related business fields. The second phase introduces students to the elements of business planning in the context of entrepreneurial projects, followed by the third phase where students formulate their own business plans.",
+            "components": "Lecture",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-90-department-of-management/department-of-management-courses.html#3896",
+            "calendarTitle": "Entrepreneurship: Launching Your Business"
+          }
         },
         {
           "code": "BANA 478",
@@ -4249,7 +4795,13 @@
               "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "The course covers essential ideas and techniques for extracting information from large amounts of data. It discusses both supervised and unsupervised methods, and covers topics such as dimension reduction, classification and regression trees, K-nearest neighbours, neural networks, association rules, collaborative filtering, cluster analysis, ensemble methods, boosting and bagging. Illustrations of the concepts and methods are given, and students gain practical experience in data mining with the use of popular data mining software.",
+            "components": "Lecture; Workshop",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-50-department-of-supply-chain-and-business-technology-management/department-of-supply-chain-and-business-technology-management-courses.html#69149",
+            "calendarTitle": "Data Mining for Business Analytics"
+          }
         },
         {
           "code": "ENGR 411",
@@ -4307,7 +4859,13 @@
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Students must submit a report on a topic related to the students\u2019 discipline and approved by the Department. The report must present a review of a current engineering problem, a proposal for a design project, or a current engineering practice.",
+            "components": "Lecture",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3554",
+            "calendarTitle": "Special Technical Report"
+          }
         }
       ]
     },
@@ -4382,7 +4940,13 @@
               "note": "Only teacher for this course \u2014 Chen's RMP page carries INDU 371 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Overview of probability theory; probability distributions; exponential model and Poisson process; discrete\u2011time and continuous\u2011time Markov chains; classification of states; birth and death processes; queuing theory. Application to industrial engineering problems.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4137",
+            "calendarTitle": "Stochastic Models in Industrial Engineering"
+          }
         },
         {
           "code": "INDU 321",
@@ -4462,7 +5026,13 @@
               "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list cites Tue/Thu 8:45-10:00 AM); section letter and future times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Lean fundamentals; lean manufacturing; lean engineering; lean principles, tools and techniques, practices, and implementation; five S\u2019s, process analysis/spaghetti charts, value engineering; value stream mapping; standardized work/ standard times; set\u2011up reduction/line balancing; unit manufacturing; cell layout/cellular manufacturing; total productive maintenance; anban; lean supply chain management; transition\u2011to\u2011lean roadmap; people/organizational issues in the lean enterprise; Six Sigma;TOM; agile manufacturing.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4109",
+            "calendarTitle": "Lean Manufacturing"
+          }
         },
         {
           "code": "MIAE 380",
@@ -4522,7 +5092,13 @@
               "note": "Only teacher for this course \u2014 Kaushal taught MIAE 380 in 2022-23 and 2023-24; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course focuses on development processes and organizations, product planning, identifying customer needs, product specifications, concept generation, concept selection, concept testing, product architecture, industrial design, design for manufacturing, prototyping robust design, patents and intellectual property.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4297",
+            "calendarTitle": "Product Design and Development"
+          }
         },
         {
           "code": "MIAE 383",
@@ -4582,7 +5158,13 @@
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record); section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course introduces machine learning (ML) methods with a focus on mechanical, industrial, and aerospace engineering (MIAE) applications. Topics include data analytics (data handling, cleaning, outlier detection, domain-driven feature extraction), supervised learning (regression, classification, ensembles), unsupervised learning (clustering, dimensionality reduction), and advanced topics (e.g., neural networks, reinforcement learning for decision-making, and generative artificial intelligence (AI) for design). Ethical and safety considerations in high-risk fields are explored. Emphasis is placed on ML in critical systems and MIAE-centric use cases, such as rotating machinery vibration, flight anomaly detection, flow control, predictive maintenance, manufacturing quality inspection, thermo-fluid systems, digital twins, and data-driven design of components.",
+            "components": "Lecture 3 hours per week; Laboratory 12 hours total",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#70567",
+            "calendarTitle": "Applied Machine Learning in Mechanical, Industrial and Aerospace Engineering"
+          }
         },
         {
           "code": "ENGR 391",
@@ -4632,7 +5214,13 @@
               "note": "Karimfazli is a confirmed ENGR 391 teacher (outline Fall 2018; faculty page); section letter and day/time not verified \u2014 check when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course focuses on roots of algebraic and transcendental equations; function approximation; solution of simultaneous algebraic equations; interpolation; regression; introduction to machine learning; numerical differentiation; numerical integration; numerical solutions of ordinary differential equations and partial differential equations; reliability; conditioning; error analysis. Implementation using GNU Octave/MATLAB.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3550",
+            "calendarTitle": "Numerical Methods in Engineering"
+          }
         },
         {
           "code": "ENGR 392",
@@ -4703,7 +5291,13 @@
             }
           ],
           "coreq": null,
-          "note": "Past ENGR 392 teachers include Pamela Tudge (Fall 2025) and Govind Gopakumar (developed the course, taught 2010-2011)."
+          "note": "Past ENGR 392 teachers include Pamela Tudge (Fall 2025) and Govind Gopakumar (developed the course, taught 2010-2011).",
+          "about": {
+            "description": "Social history of technology and of science including the industrial revolution and modern times. Engineering and scientific creativity, social and environmental problems created by uncontrolled technology, appropriate technology.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3553",
+            "calendarTitle": "Impact of Technology on Society"
+          }
         },
         {
           "code": "INDU 424",
@@ -4763,7 +5357,13 @@
               "note": "Only teacher for this course \u2014 Azami's RMP page carries INDU 424 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course covers the essential principles and techniques for the design and applications of Enterprise Resource Planning (ERP) systems. ERP has become an integral part of medium- to large-size companies in today\u2019s competitive world of business. ERP systems integrate different functions across various departments of a company in one system to meet all business process requirements quicker, more accurately and efficiently. The course describes the requirements of ERP systems followed by the introduction of ERP modules on Materials Management, Production Planning, Sales and Distribution, and Financial Accounting and Controlling. Various applications are illustrated using SAP ERP.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#45707",
+            "calendarTitle": "Introduction to Enterprise Resource Planning"
+          }
         },
         {
           "code": "INDU 441",
@@ -4823,7 +5423,13 @@
               "note": "Only teacher for this course \u2014 Kazemi Zanjani's teaching page lists INDU 441; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Overview of the Six Sigma concepts and tools. Six Sigma deployment practices: Define, Measure, Analyze, Improve and Control phases (DMAIC). Project development, and the DMAIC problem\u2011solving approach. Project.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4153",
+            "calendarTitle": "Introduction to Six Sigma"
+          }
         },
         {
           "code": "INDU 466",
@@ -4883,7 +5489,13 @@
               "note": "Kandakoglu taught INDU 466 in Winter 2023 (course slides); section assignment estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Introduction to service strategy and operations. Service demand forecasting and development of new services. Service facility location and layout planning. Applications of decision models in service operations and service quality control. Cost analysis, queuing models, risk management and resource allocation models for service decisions. Service outsourcing and supply chain issues. Efficiency and effectiveness issues in different service sectors such as emergency force deployment, municipal resource allocation and health care. Case studies using operations research, operations management, and statistical techniques.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4159",
+            "calendarTitle": "Decision Models in Service Sector"
+          }
         },
         {
           "code": "MANA 300",
@@ -4942,7 +5554,13 @@
               "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This final\u2011year course offers students the opportunity to learn how to capitalize on their domain\u2011specific knowledge and recognize opportunities for self-employment or new venture creation. The course presumes that students have already developed an interest in entrepreneurial careers within their respective fields of study. The first phase of the course reviews fundamental concepts and issues in entrepreneurship and related business fields. The second phase introduces students to the elements of business planning in the context of entrepreneurial projects, followed by the third phase where students formulate their own business plans.",
+            "components": "Lecture",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-90-department-of-management/department-of-management-courses.html#3896",
+            "calendarTitle": "Entrepreneurship: Launching Your Business"
+          }
         },
         {
           "code": "BANA 478",
@@ -4982,7 +5600,13 @@
               "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "The course covers essential ideas and techniques for extracting information from large amounts of data. It discusses both supervised and unsupervised methods, and covers topics such as dimension reduction, classification and regression trees, K-nearest neighbours, neural networks, association rules, collaborative filtering, cluster analysis, ensemble methods, boosting and bagging. Illustrations of the concepts and methods are given, and students gain practical experience in data mining with the use of popular data mining software.",
+            "components": "Lecture; Workshop",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-50-department-of-supply-chain-and-business-technology-management/department-of-supply-chain-and-business-technology-management-courses.html#69149",
+            "calendarTitle": "Data Mining for Business Analytics"
+          }
         },
         {
           "code": "ENGR 411",
@@ -5040,7 +5664,13 @@
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Students must submit a report on a topic related to the students\u2019 discipline and approved by the Department. The report must present a review of a current engineering problem, a proposal for a design project, or a current engineering practice.",
+            "components": "Lecture",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3554",
+            "calendarTitle": "Special Technical Report"
+          }
         },
         {
           "code": "ENGR 412",
@@ -5101,7 +5731,13 @@
             }
           ],
           "coreq": null,
-          "note": "Credits conflict: the official 2026-27 table says 1.00 cr; the calendar (per teacher-list.md) says 3 cr \u2014 confirm with Sabrina before counting it."
+          "note": "Credits conflict: the official 2026-27 table says 1.00 cr; the calendar (per teacher-list.md) says 3 cr \u2014 confirm with Sabrina before counting it.",
+          "about": {
+            "description": "Students work on a research project in their area of concentration, selected in consultation with and conducted under the supervision of a faculty member of the Department. The student\u2019s work must culminate in a final report, as well as an oral presentation. Students planning to register for this course should consult with the Department prior to term of planned registration. Intended for students with potential interest in graduate programs.",
+            "components": "Research",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3555",
+            "calendarTitle": "Honours Research Project"
+          }
         }
       ]
     },
@@ -5172,7 +5808,13 @@
               "note": "Lecture ends 5:30 PM; the lab (6:45-8:35 PM) and tutorial (5:45-6:35 PM) are evenings. Times from the Fall 2022 pattern \u2014 verify."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Integer programming (IP), including modelling and enumerative algorithms for solving IP problems; post\u2011optimality analysis. Network flows, dynamic programming and non\u2011linear programming. Applications in the design and operation of industrial systems.",
+            "components": "Lecture 3 hours per week; Tutorial 2 hours per week; Laboratory 2 hours per week, alternate weeks",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4128",
+            "calendarTitle": "Operations Research II"
+          }
         },
         {
           "code": "INDU 330",
@@ -5232,7 +5874,13 @@
               "note": "Only teacher for this course \u2014 Tardy's Concordia teaching list includes INDU 330; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": "ENGR 301"
+          "coreq": "ENGR 301",
+          "about": {
+            "description": "Organizational structures, their growth and change. Motivation, leadership, and group behaviour. Design of alternatives for improving organizational performance and effectiveness. Planning, organization and management of engineering projects. Management for total quality.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4134",
+            "calendarTitle": "Engineering Management"
+          }
         },
         {
           "code": "INDU 421",
@@ -5312,7 +5960,13 @@
               "note": "Akgunduz is a confirmed INDU 421 teacher (his ENCS 'Courses Taught Before' list cites Wed/Fri 8:45-10:00 AM); section letter and future times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": "INDU 311"
+          "coreq": "INDU 311",
+          "about": {
+            "description": "An introduction to planning and design of production and manufacturing. Facility layout and location. Material handling systems and equipment specifications. Computer\u2011aided facilities planning.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 2 hours per week, alternate weeks",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4145",
+            "calendarTitle": "Facilities Design and Material Handling Systems"
+          }
         },
         {
           "code": "INDU 423",
@@ -5372,7 +6026,13 @@
               "note": "Only teacher for this course \u2014 Kuzgunkaya's Concordia teaching list includes INDU 423; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course provides the fundamentals of inventory control and management within a company and its impact on the supply chain. The implications of inventory control decisions on production, distribution and logistics operations are emphasized. The methods of reducing inventory holding costs while providing an effective product availability are covered. The topics covered include an introduction to role of inventories and associated costs in a firm, optimal lot sizing and safety stock decisions, coordinated replenishment of items; perishable inventories, supply chain management.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 2 hours per week, alternate weeks",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4148",
+            "calendarTitle": "Inventory Control"
+          }
         },
         {
           "code": "INDU 490",
@@ -5402,7 +6062,13 @@
               "note": "No fixed teacher \u2014 students work under individual faculty supervisors (Kaushal is Chair of the Capstone Design Committee, listed as coordinator contact; confirm supervisor when enrolling). No fixed lecture time \u2014 project work. Fall enrolment; continuation through Winter 2030; final report + presentation at end of Winter 2030."
             }
           ],
-          "coreq": "INDU 421"
+          "coreq": "INDU 421",
+          "about": {
+            "description": "This course includes a supervised design, simulation or experimental capstone design project including a preliminary project proposal with complete project plan and a technical report at the end of the fall term, and a final report by the group and individual oral presentation at the end of the winter term.",
+            "components": "Lecture 1 hour per week, one term; Laboratory Equivalent time, 5 hours per week, two terms",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4169",
+            "calendarTitle": "Capstone Industrial Engineering Design Project"
+          }
         },
         {
           "code": "INDU 410",
@@ -5462,7 +6128,13 @@
               "note": "Only teacher for this course \u2014 Voiculescu named as professor on a Fall 2024 INDU 410 assignment; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": "MIAE 312"
+          "coreq": "MIAE 312",
+          "about": {
+            "description": "This course focuses on the following topics: engineering design for the control of workplace hazards; occupational injuries and diseases; codes and standards; Workplace Hazardous Materials Information Systems (WHMIS); hazard evaluation and control; design criteria; risk assessment; safety in the manufacturing environment; applications in ventilation, air cleaning, noise and vibration.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4139",
+            "calendarTitle": "Safety Engineering"
+          }
         },
         {
           "code": "INDU 475",
@@ -5501,7 +6173,13 @@
               "note": "Evening section per the AITS Fall 2021-22 and Fall 2022-23 pattern (Tue 5:45-8:15 PM). No named instructor found publicly; the listed coordinator, Akif Asil Bulgak, is retired \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Statistical experimental design issues such as randomized blocks, factorial designs at two levels, applications on factorial designs, building models, Taguchi methods.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4162",
+            "calendarTitle": "Advanced Concepts in Quality Improvement"
+          }
         },
         {
           "code": "MIAE 383",
@@ -5561,7 +6239,13 @@
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record); section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course introduces machine learning (ML) methods with a focus on mechanical, industrial, and aerospace engineering (MIAE) applications. Topics include data analytics (data handling, cleaning, outlier detection, domain-driven feature extraction), supervised learning (regression, classification, ensembles), unsupervised learning (clustering, dimensionality reduction), and advanced topics (e.g., neural networks, reinforcement learning for decision-making, and generative artificial intelligence (AI) for design). Ethical and safety considerations in high-risk fields are explored. Emphasis is placed on ML in critical systems and MIAE-centric use cases, such as rotating machinery vibration, flight anomaly detection, flow control, predictive maintenance, manufacturing quality inspection, thermo-fluid systems, digital twins, and data-driven design of components.",
+            "components": "Lecture 3 hours per week; Laboratory 12 hours total",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#70567",
+            "calendarTitle": "Applied Machine Learning in Mechanical, Industrial and Aerospace Engineering"
+          }
         },
         {
           "code": "MANA 300",
@@ -5620,7 +6304,13 @@
               "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This final\u2011year course offers students the opportunity to learn how to capitalize on their domain\u2011specific knowledge and recognize opportunities for self-employment or new venture creation. The course presumes that students have already developed an interest in entrepreneurial careers within their respective fields of study. The first phase of the course reviews fundamental concepts and issues in entrepreneurship and related business fields. The second phase introduces students to the elements of business planning in the context of entrepreneurial projects, followed by the third phase where students formulate their own business plans.",
+            "components": "Lecture",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-90-department-of-management/department-of-management-courses.html#3896",
+            "calendarTitle": "Entrepreneurship: Launching Your Business"
+          }
         },
         {
           "code": "BANA 478",
@@ -5660,7 +6350,13 @@
               "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "The course covers essential ideas and techniques for extracting information from large amounts of data. It discusses both supervised and unsupervised methods, and covers topics such as dimension reduction, classification and regression trees, K-nearest neighbours, neural networks, association rules, collaborative filtering, cluster analysis, ensemble methods, boosting and bagging. Illustrations of the concepts and methods are given, and students gain practical experience in data mining with the use of popular data mining software.",
+            "components": "Lecture; Workshop",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-50-department-of-supply-chain-and-business-technology-management/department-of-supply-chain-and-business-technology-management-courses.html#69149",
+            "calendarTitle": "Data Mining for Business Analytics"
+          }
         },
         {
           "code": "ENGR 411",
@@ -5718,7 +6414,13 @@
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Students must submit a report on a topic related to the students\u2019 discipline and approved by the Department. The report must present a review of a current engineering problem, a proposal for a design project, or a current engineering practice.",
+            "components": "Lecture",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3554",
+            "calendarTitle": "Special Technical Report"
+          }
         },
         {
           "code": "ENGR 412",
@@ -5779,7 +6481,13 @@
             }
           ],
           "coreq": null,
-          "note": "Credits conflict: the official 2026-27 table says 1.00 cr; the calendar (per teacher-list.md) says 3 cr \u2014 confirm with Sabrina before counting it."
+          "note": "Credits conflict: the official 2026-27 table says 1.00 cr; the calendar (per teacher-list.md) says 3 cr \u2014 confirm with Sabrina before counting it.",
+          "about": {
+            "description": "Students work on a research project in their area of concentration, selected in consultation with and conducted under the supervision of a faculty member of the Department. The student\u2019s work must culminate in a final report, as well as an oral presentation. Students planning to register for this course should consult with the Department prior to term of planned registration. Intended for students with potential interest in graduate programs.",
+            "components": "Research",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3555",
+            "calendarTitle": "Honours Research Project"
+          }
         }
       ]
     },
@@ -5824,7 +6532,13 @@
               "note": "Winter continuation of the Fall enrolment \u2014 no new registration; project/lab time continues; final report + presentation at end of Winter 2030. Capstone coordinator: Kaushal (Chair, Capstone Design Committee)."
             }
           ],
-          "coreq": "INDU 421"
+          "coreq": "INDU 421",
+          "about": {
+            "description": "This course includes a supervised design, simulation or experimental capstone design project including a preliminary project proposal with complete project plan and a technical report at the end of the fall term, and a final report by the group and individual oral presentation at the end of the winter term.",
+            "components": "Lecture 1 hour per week, one term; Laboratory Equivalent time, 5 hours per week, two terms",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4169",
+            "calendarTitle": "Capstone Industrial Engineering Design Project"
+          }
         },
         {
           "code": "INDU 342",
@@ -5884,7 +6598,13 @@
               "note": "Only teacher for this course \u2014 Contardo's INDU 342 lecture slides; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Overview of transportation systems; airlines, railways, ocean liners, cargo, energy transportation and pipelines. Supply chain characterization. Site location. Distribution planning. Vehicle routing. Fleet scheduling. Crew scheduling. Demand management. Replenishment management. Revenue management. Geographic information systems. Real\u2011time network control issues. Project.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4135",
+            "calendarTitle": "Logistics Network Models"
+          }
         },
         {
           "code": "INDU 321",
@@ -5964,7 +6684,13 @@
               "note": "Akgunduz is a confirmed INDU 321 teacher (his ENCS 'Courses Taught Before' list cites Tue/Thu 8:45-10:00 AM); section letter and future times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Lean fundamentals; lean manufacturing; lean engineering; lean principles, tools and techniques, practices, and implementation; five S\u2019s, process analysis/spaghetti charts, value engineering; value stream mapping; standardized work/ standard times; set\u2011up reduction/line balancing; unit manufacturing; cell layout/cellular manufacturing; total productive maintenance; anban; lean supply chain management; transition\u2011to\u2011lean roadmap; people/organizational issues in the lean enterprise; Six Sigma;TOM; agile manufacturing.",
+            "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4109",
+            "calendarTitle": "Lean Manufacturing"
+          }
         },
         {
           "code": "INDU 424",
@@ -6024,7 +6750,13 @@
               "note": "Only teacher for this course \u2014 Azami's RMP page carries INDU 424 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course covers the essential principles and techniques for the design and applications of Enterprise Resource Planning (ERP) systems. ERP has become an integral part of medium- to large-size companies in today\u2019s competitive world of business. ERP systems integrate different functions across various departments of a company in one system to meet all business process requirements quicker, more accurately and efficiently. The course describes the requirements of ERP systems followed by the introduction of ERP modules on Materials Management, Production Planning, Sales and Distribution, and Financial Accounting and Controlling. Various applications are illustrated using SAP ERP.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#45707",
+            "calendarTitle": "Introduction to Enterprise Resource Planning"
+          }
         },
         {
           "code": "INDU 466",
@@ -6084,7 +6816,13 @@
               "note": "Kandakoglu taught INDU 466 in Winter 2023 (course slides); section assignment estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Introduction to service strategy and operations. Service demand forecasting and development of new services. Service facility location and layout planning. Applications of decision models in service operations and service quality control. Cost analysis, queuing models, risk management and resource allocation models for service decisions. Service outsourcing and supply chain issues. Efficiency and effectiveness issues in different service sectors such as emergency force deployment, municipal resource allocation and health care. Case studies using operations research, operations management, and statistical techniques.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4159",
+            "calendarTitle": "Decision Models in Service Sector"
+          }
         },
         {
           "code": "INDU 480",
@@ -6144,7 +6882,13 @@
               "note": "Only teacher for this course \u2014 Terekhov developed INDU 480 and regularly teaches it; her Concordia page notes she is currently on leave \u2014 verify she is teaching it when the timetable publishes. Section times are estimated."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course uses the case teaching method to train industrial engineering students to analyze real\u2011 world situations using the tools of operations research. Students assume the roles of engineering consultants working together to solve a problem posed by the client in each case. As a consequence, students obtain experience dealing with all steps involved in solving a real problem, from identification of stakeholders, problem formulation and identification of data requirements, to model implementation and analysis of results. Students are required to participate in class discussions of the case and to present their solutions in either report or presentation form.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4167",
+            "calendarTitle": "Cases in Industrial Engineering"
+          }
         },
         {
           "code": "INDU 431",
@@ -6183,7 +6927,13 @@
               "note": "Doulabi is the Winter 2027 pattern teacher (Wed 2:45-5:30 PM) and the only teacher found publicly, but no public page, outline, or schedule names him as the INDU 431 instructor \u2014 plausible, not directly confirmed. RMP 2.7 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Topics include mathematical modelling and optimization methods in health\u2011care problems, health\u2011care staff planning and scheduling, operating room management, appointment scheduling in clinics, production and delivery of radio\u2011pharmaceuticals, resource allocation and capacity planning in hospitals, ambulance redeployment and dispatching, routing and scheduling of caregivers in home\u2011health industries, health\u2011care facility location, inventory management of blood products, kidney exchange optimization and optimization in radiation therapy (IMRT and VMAT). A project is required.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4151",
+            "calendarTitle": "Quantitative Methods in Health\u2011care Systems"
+          }
         },
         {
           "code": "MIAE 383",
@@ -6243,7 +6993,13 @@
               "note": "Yaakoubi designed MIAE 383 and launched it Fall 2026 (likely the instructor \u2014 not 100% confirmed as instructor of record); section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course introduces machine learning (ML) methods with a focus on mechanical, industrial, and aerospace engineering (MIAE) applications. Topics include data analytics (data handling, cleaning, outlier detection, domain-driven feature extraction), supervised learning (regression, classification, ensembles), unsupervised learning (clustering, dimensionality reduction), and advanced topics (e.g., neural networks, reinforcement learning for decision-making, and generative artificial intelligence (AI) for design). Ethical and safety considerations in high-risk fields are explored. Emphasis is placed on ML in critical systems and MIAE-centric use cases, such as rotating machinery vibration, flight anomaly detection, flow control, predictive maintenance, manufacturing quality inspection, thermo-fluid systems, digital twins, and data-driven design of components.",
+            "components": "Lecture 3 hours per week; Laboratory 12 hours total",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#70567",
+            "calendarTitle": "Applied Machine Learning in Mechanical, Industrial and Aerospace Engineering"
+          }
         },
         {
           "code": "MANA 300",
@@ -6302,7 +7058,13 @@
               "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This final\u2011year course offers students the opportunity to learn how to capitalize on their domain\u2011specific knowledge and recognize opportunities for self-employment or new venture creation. The course presumes that students have already developed an interest in entrepreneurial careers within their respective fields of study. The first phase of the course reviews fundamental concepts and issues in entrepreneurship and related business fields. The second phase introduces students to the elements of business planning in the context of entrepreneurial projects, followed by the third phase where students formulate their own business plans.",
+            "components": "Lecture",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-90-department-of-management/department-of-management-courses.html#3896",
+            "calendarTitle": "Entrepreneurship: Launching Your Business"
+          }
         },
         {
           "code": "BANA 478",
@@ -6342,7 +7104,13 @@
               "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "The course covers essential ideas and techniques for extracting information from large amounts of data. It discusses both supervised and unsupervised methods, and covers topics such as dimension reduction, classification and regression trees, K-nearest neighbours, neural networks, association rules, collaborative filtering, cluster analysis, ensemble methods, boosting and bagging. Illustrations of the concepts and methods are given, and students gain practical experience in data mining with the use of popular data mining software.",
+            "components": "Lecture; Workshop",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-50-department-of-supply-chain-and-business-technology-management/department-of-supply-chain-and-business-technology-management-courses.html#69149",
+            "calendarTitle": "Data Mining for Business Analytics"
+          }
         },
         {
           "code": "ENGR 411",
@@ -6400,7 +7168,13 @@
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Students must submit a report on a topic related to the students\u2019 discipline and approved by the Department. The report must present a review of a current engineering problem, a proposal for a design project, or a current engineering practice.",
+            "components": "Lecture",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3554",
+            "calendarTitle": "Special Technical Report"
+          }
         },
         {
           "code": "ENGR 412",
@@ -6461,7 +7235,13 @@
             }
           ],
           "coreq": null,
-          "note": "Credits conflict: the official 2026-27 table says 1.00 cr; the calendar (per teacher-list.md) says 3 cr \u2014 confirm with Sabrina before counting it."
+          "note": "Credits conflict: the official 2026-27 table says 1.00 cr; the calendar (per teacher-list.md) says 3 cr \u2014 confirm with Sabrina before counting it.",
+          "about": {
+            "description": "Students work on a research project in their area of concentration, selected in consultation with and conducted under the supervision of a faculty member of the Department. The student\u2019s work must culminate in a final report, as well as an oral presentation. Students planning to register for this course should consult with the Department prior to term of planned registration. Intended for students with potential interest in graduate programs.",
+            "components": "Research",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3555",
+            "calendarTitle": "Honours Research Project"
+          }
         }
       ]
     },
@@ -6535,7 +7315,13 @@
               "note": "Only teacher for this course \u2014 Voiculescu named as professor on a Fall 2024 INDU 410 assignment; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": "MIAE 312"
+          "coreq": "MIAE 312",
+          "about": {
+            "description": "This course focuses on the following topics: engineering design for the control of workplace hazards; occupational injuries and diseases; codes and standards; Workplace Hazardous Materials Information Systems (WHMIS); hazard evaluation and control; design criteria; risk assessment; safety in the manufacturing environment; applications in ventilation, air cleaning, noise and vibration.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4139",
+            "calendarTitle": "Safety Engineering"
+          }
         },
         {
           "code": "INDU 475",
@@ -6574,7 +7360,13 @@
               "note": "Evening section per the AITS Fall 2021-22 and Fall 2022-23 pattern (Tue 5:45-8:15 PM). No named instructor found publicly; the listed coordinator, Akif Asil Bulgak, is retired \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Statistical experimental design issues such as randomized blocks, factorial designs at two levels, applications on factorial designs, building models, Taguchi methods.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4162",
+            "calendarTitle": "Advanced Concepts in Quality Improvement"
+          }
         },
         {
           "code": "MANA 300",
@@ -6633,7 +7425,13 @@
               "note": "Estimated daytime slot \u2014 verify; the Winter 2027 section was a Thursday evening. IE students need department permission (official 2026-27 IE table; the JMSB calendar's 60-credit / ADMI rule is for business students). Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This final\u2011year course offers students the opportunity to learn how to capitalize on their domain\u2011specific knowledge and recognize opportunities for self-employment or new venture creation. The course presumes that students have already developed an interest in entrepreneurial careers within their respective fields of study. The first phase of the course reviews fundamental concepts and issues in entrepreneurship and related business fields. The second phase introduces students to the elements of business planning in the context of entrepreneurial projects, followed by the third phase where students formulate their own business plans.",
+            "components": "Lecture",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-90-department-of-management/department-of-management-courses.html#3896",
+            "calendarTitle": "Entrepreneurship: Launching Your Business"
+          }
         },
         {
           "code": "BANA 478",
@@ -6673,7 +7471,13 @@
               "note": "Dzieciolowski's Concordia teaching list includes Data Mining Techniques (listed there under the old code BSTA 478/678; renumbered BANA 478 in the current calendar); section assignment estimated \u2014 verify when the timetable publishes. Needs JMSB permission. Counts as an 'Other Industrial Engineering Elective' \u2014 at most one course from that list (BANA 478, BTM 480, ENGR 411, ENGR 412, MANA 300) in the degree."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "The course covers essential ideas and techniques for extracting information from large amounts of data. It discusses both supervised and unsupervised methods, and covers topics such as dimension reduction, classification and regression trees, K-nearest neighbours, neural networks, association rules, collaborative filtering, cluster analysis, ensemble methods, boosting and bagging. Illustrations of the concepts and methods are given, and students gain practical experience in data mining with the use of popular data mining software.",
+            "components": "Lecture; Workshop",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-50-department-of-supply-chain-and-business-technology-management/department-of-supply-chain-and-business-technology-management-courses.html#69149",
+            "calendarTitle": "Data Mining for Business Analytics"
+          }
         },
         {
           "code": "ENGR 411",
@@ -6731,7 +7535,13 @@
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Students must submit a report on a topic related to the students\u2019 discipline and approved by the Department. The report must present a review of a current engineering problem, a proposal for a design project, or a current engineering practice.",
+            "components": "Lecture",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3554",
+            "calendarTitle": "Special Technical Report"
+          }
         },
         {
           "code": "ENGR 412",
@@ -6792,7 +7602,13 @@
             }
           ],
           "coreq": null,
-          "note": "Credits conflict: the official 2026-27 table says 1.00 cr; the calendar (per teacher-list.md) says 3 cr \u2014 confirm with Sabrina before counting it."
+          "note": "Credits conflict: the official 2026-27 table says 1.00 cr; the calendar (per teacher-list.md) says 3 cr \u2014 confirm with Sabrina before counting it.",
+          "about": {
+            "description": "Students work on a research project in their area of concentration, selected in consultation with and conducted under the supervision of a faculty member of the Department. The student\u2019s work must culminate in a final report, as well as an oral presentation. Students planning to register for this course should consult with the Department prior to term of planned registration. Intended for students with potential interest in graduate programs.",
+            "components": "Research",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3555",
+            "calendarTitle": "Honours Research Project"
+          }
         }
       ]
     },
@@ -6865,7 +7681,13 @@
               "note": "Kandakoglu taught INDU 466 in Winter 2023 (course slides); section assignment estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Introduction to service strategy and operations. Service demand forecasting and development of new services. Service facility location and layout planning. Applications of decision models in service operations and service quality control. Cost analysis, queuing models, risk management and resource allocation models for service decisions. Service outsourcing and supply chain issues. Efficiency and effectiveness issues in different service sectors such as emergency force deployment, municipal resource allocation and health care. Case studies using operations research, operations management, and statistical techniques.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4159",
+            "calendarTitle": "Decision Models in Service Sector"
+          }
         },
         {
           "code": "INDU 424",
@@ -6925,7 +7747,13 @@
               "note": "Only teacher for this course \u2014 Azami's RMP page carries INDU 424 ratings; section times are estimated \u2014 verify when the timetable publishes."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "This course covers the essential principles and techniques for the design and applications of Enterprise Resource Planning (ERP) systems. ERP has become an integral part of medium- to large-size companies in today\u2019s competitive world of business. ERP systems integrate different functions across various departments of a company in one system to meet all business process requirements quicker, more accurately and efficiently. The course describes the requirements of ERP systems followed by the introduction of ERP modules on Materials Management, Production Planning, Sales and Distribution, and Financial Accounting and Controlling. Various applications are illustrated using SAP ERP.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#45707",
+            "calendarTitle": "Introduction to Enterprise Resource Planning"
+          }
         },
         {
           "code": "INDU 431",
@@ -6964,7 +7792,13 @@
               "note": "Doulabi is the Winter 2027 pattern teacher (Wed 2:45-5:30 PM) and the only teacher found publicly, but no public page, outline, or schedule names him as the INDU 431 instructor \u2014 plausible, not directly confirmed. RMP 2.7 per the Nov 29, 2026 check \u2014 profile URL not re-verified Nov 30."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Topics include mathematical modelling and optimization methods in health\u2011care problems, health\u2011care staff planning and scheduling, operating room management, appointment scheduling in clinics, production and delivery of radio\u2011pharmaceuticals, resource allocation and capacity planning in hospitals, ambulance redeployment and dispatching, routing and scheduling of caregivers in home\u2011health industries, health\u2011care facility location, inventory management of blood products, kidney exchange optimization and optimization in radiation therapy (IMRT and VMAT). A project is required.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4151",
+            "calendarTitle": "Quantitative Methods in Health\u2011care Systems"
+          }
         },
         {
           "code": "ENGR 411",
@@ -7022,7 +7856,13 @@
               "note": "No fixed teacher \u2014 a 1-credit unsupervised technical report under a faculty supervisor; needs department permission."
             }
           ],
-          "coreq": null
+          "coreq": null,
+          "about": {
+            "description": "Students must submit a report on a topic related to the students\u2019 discipline and approved by the Department. The report must present a review of a current engineering problem, a proposal for a design project, or a current engineering practice.",
+            "components": "Lecture",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3554",
+            "calendarTitle": "Special Technical Report"
+          }
         },
         {
           "code": "ENGR 412",
@@ -7083,7 +7923,13 @@
             }
           ],
           "coreq": null,
-          "note": "Credits conflict: the official 2026-27 table says 1.00 cr; the calendar (per teacher-list.md) says 3 cr \u2014 confirm with Sabrina before counting it."
+          "note": "Credits conflict: the official 2026-27 table says 1.00 cr; the calendar (per teacher-list.md) says 3 cr \u2014 confirm with Sabrina before counting it.",
+          "about": {
+            "description": "Students work on a research project in their area of concentration, selected in consultation with and conducted under the supervision of a faculty member of the Department. The student\u2019s work must culminate in a final report, as well as an oral presentation. Students planning to register for this course should consult with the Department prior to term of planned registration. Intended for students with potential interest in graduate programs.",
+            "components": "Research",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3555",
+            "calendarTitle": "Honours Research Project"
+          }
         },
         {
           "code": "INDU 411",
@@ -7104,7 +7950,13 @@
           "sections": [],
           "coreq": "MIAE 312",
           "status": "not offered",
-          "note": "Not offered in any 2026-27 term per the official 'Detailed Course Information, Industrial Engineering 2026-27' table (all term cells n/a) \u2014 check before planning. Confirmed teachers (when offered): Amar Sabih, Ali Akgunduz."
+          "note": "Not offered in any 2026-27 term per the official 'Detailed Course Information, Industrial Engineering 2026-27' table (all term cells n/a) \u2014 check before planning. Confirmed teachers (when offered): Amar Sabih, Ali Akgunduz.",
+          "about": {
+            "description": "This course focuses on concepts and benefits of computer integrated manufacturing (CIM); design for manufacturing; computer\u2011aided design, process planning, manufacturing (computer numerical control parts programming), and inspection; robots in CIM; production planning and scheduling in CIM; system integration.",
+            "components": "Lecture 3 hours per week; Laboratory 2 hours per week, alternate weeks",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4141",
+            "calendarTitle": "Computer Integrated Manufacturing"
+          }
         },
         {
           "code": "INDU 498",
@@ -7125,7 +7977,13 @@
           "sections": [],
           "coreq": null,
           "status": "not offered",
-          "note": "Not offered in any 2026-27 term per the official 'Detailed Course Information, Industrial Engineering 2026-27' table (all term cells n/a) \u2014 check before planning."
+          "note": "Not offered in any 2026-27 term per the official 'Detailed Course Information, Industrial Engineering 2026-27' table (all term cells n/a) \u2014 check before planning.",
+          "about": {
+            "description": "This course may be offered in a given year upon the authorization of the Mechanical, Industrial and Aerospace Engineering Department. The course content may vary from offering to offering and will be chosen to complement the elective courses available in the Industrial Engineering program.",
+            "components": "Lecture 3 hours per week",
+            "url": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4172",
+            "calendarTitle": "Topics in Industrial Engineering"
+          }
         },
         {
           "code": null,

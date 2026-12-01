@@ -774,6 +774,21 @@
     var subTxt = fmtCredits(course.credits) + ' cr · ' + difficultyText(course) + ' · Prereq: ' + (course.prereq || 'none');
     if (course.coreq) subTxt += ' · Co-req: ' + course.coreq;
     panel.appendChild(el('p', 'muted small', subTxt));
+    if (course.about && course.about.description) {
+      var ab = el('details', 'course-about');
+      ab.appendChild(el('summary', '', 'What this course is about'));
+      ab.appendChild(el('p', '', course.about.description));
+      if (course.about.components) ab.appendChild(el('p', 'muted small', 'Format: ' + course.about.components));
+      if (course.difficulty && course.difficulty.source === 'reddit' && course.difficulty.why) {
+        ab.appendChild(el('p', 'muted small', 'Students on Reddit: ' + course.difficulty.why));
+      }
+      if (course.about.url) {
+        var cl = el('a', 'td-src', 'Concordia calendar ↗');
+        cl.href = course.about.url; cl.target = '_blank'; cl.rel = 'noopener';
+        var cp = el('p', ''); cp.appendChild(cl); ab.appendChild(cp);
+      }
+      panel.appendChild(ab);
+    }
 
     if (course.difficulty && course.difficulty.source === 'reddit' && course.difficulty.sourceUrl) {
       var rl = document.createElement('a');

@@ -524,6 +524,118 @@
     renderDetail(code);
     if (shouldCenter) centerOn(code);
   }
+  /* ---------- detail sections: about (calendar), teachers, Reddit ---------- */
+  function initials(name) {
+    return String(name || '?').split(/\s+/).map(function (w) { return w[0] || ''; }).join('').slice(0, 2).toUpperCase();
+  }
+  function rmpCls(r) {
+    if (typeof r !== 'number') return 'none';
+    return r >= 3.5 ? 'good' : (r >= 2.5 ? 'mid' : 'bad');
+  }
+  function aboutSection(n) {
+    var box = el('div', 'td-section');
+    box.appendChild(el('h4', '', 'What this course is about'));
+    var a = n.about;
+    if (!a || !a.description) {
+      box.appendChild(el('p', 'muted small', 'No calendar description available.'));
+      return box;
+    }
+    var p = el('p', 'td-about' + (a.description.length > 320 ? ' clamped' : ''), a.description);
+    box.appendChild(p);
+    if (a.description.length > 320) {
+      var more = el('button', 'link-btn td-more', 'Read more');
+      more.type = 'button';
+      more.addEventListener('click', function () {
+        var open = p.classList.toggle('clamped');
+        more.textContent = open ? 'Read more' : 'Show less';
+      });
+      box.appendChild(more);
+    }
+    if (a.components) box.appendChild(el('p', 'muted small', 'Format: ' + a.components));
+    if (a.url) {
+      var l = el('a', 'td-src', 'Concordia calendar ↗');
+      l.href = a.url; l.target = '_blank'; l.rel = 'noopener';
+      box.appendChild(l);
+    }
+    return box;
+  }
+  function teacherSection(code, n) {
+    var box = el('div', 'td-section');
+    var names = teacherNamesFor(code).sort(function (a, b) {
+      var ra = rmpFor(a), rb = rmpFor(b);
+      return (typeof rb === 'number' ? rb : -1) - (typeof ra === 'number' ? ra : -1) || a.localeCompare(b);
+    });
+    box.appendChild(el('h4', '', 'Teachers' + (names.length ? ' (' + names.length + ')' : '')));
+    if (!names.length) {
+      box.appendChild(el('p', 'muted small', 'Not yet known — no teacher is published for this course.'));
+      return box;
+    }
+    if (names.length === 1) box.appendChild(el('p', 'muted small', 'Only one teacher is listed for this course.'));
+    var d = n.difficulty || {};
+    var list = el('div', 'td-teachers');
+    names.forEach(function (tn) {
+      var rec = teacherRecord(tn);
+      var r = rmpFor(tn);
+      var row = el('div', 'td-teacher');
+      var face = el('div', 'td-face');
+      if (rec && rec.photo) {
+        var img = document.createElement('img');
+        img.src = rec.photo; img.alt = ''; img.loading = 'lazy';
+        img.onerror = function () { img.replaceWith(el('span', 'td-initials', initials(tn))); };
+        face.appendChild(img);
+      } else {
+        face.appendChild(el('span', 'td-initials', initials(tn)));
+      }
+      row.appendChild(face);
+      var info = el('div', 'td-info');
+      info.appendChild(el('span', 'td-name', tn));
+      var sub = el('span', 'td-sub');
+      sub.appendChild(el('span', 'td-rmp ' + rmpCls(r), typeof r === 'number' ? r.toFixed(1) + ' / 5' : 'Unrated'));
+      if (rec && rec.rmpNote) sub.appendChild(el('span', 'td-note', rec.rmpNote));
+      info.appendChild(sub);
+      var tags = el('span', 'td-tags');
+      if (d.source === 'reddit' && d.bestTeacher && normName(d.bestTeacher) === normName(tn)) tags.appendChild(el('span', 'td-tag good', 'Reddit: recommended'));
+      if (d.source === 'reddit' && d.worstTeacher && normName(d.worstTeacher) === normName(tn)) tags.appendChild(el('span', 'td-tag bad', 'Reddit: students warn'));
+      if (tags.childNodes.length) info.appendChild(tags);
+      row.appendChild(info);
+      var link = el('a', 'td-link', 'RMP ↗');
+      link.href = rmpUrlFor(tn); link.target = '_blank'; link.rel = 'noopener';
+      link.title = 'Open ' + tn + ' on Rate My Professors';
+      row.appendChild(link);
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+    return box;
+  }
+  function opinionSection(n) {
+    var d = n.difficulty;
+    var box = el('div', 'td-section');
+    if (!d) {
+      box.appendChild(el('h4', '', 'Difficulty'));
+      box.appendChild(el('p', 'muted small', 'Prior / foundation course — no rating.'));
+      return box;
+    }
+    var reddit = d.source === 'reddit';
+    box.appendChild(el('h4', '', reddit ? 'What students say (Reddit r/Concordia)' : 'Difficulty'));
+    var lvl = el('p', 'td-level');
+    lvl.appendChild(el('span', 'td-diff ' + (d.score >= 4 ? 'bad' : d.score <= 2 ? 'good' : 'mid'), d.level + ' · ' + d.score + '/5'));
+    lvl.appendChild(document.createTextNode(reddit ? ' from Reddit threads' : ' first-pass estimate (no Reddit data found)'));
+    box.appendChild(lvl);
+    if (d.why) box.appendChild(el('p', 'muted small', d.why));
+    if (reddit && (d.bestTeacher || d.worstTeacher)) {
+      var picks = [];
+      if (d.bestTeacher) picks.push('recommended: ' + d.bestTeacher);
+      if (d.worstTeacher) picks.push('students warn about: ' + d.worstTeacher);
+      box.appendChild(el('p', 'muted small', 'Reddit picks — ' + picks.join(' · ')));
+    }
+    if (reddit && d.sourceUrl) {
+      var rl = el('a', 'reddit-link', 'Read the student thread on Reddit →');
+      rl.href = d.sourceUrl; rl.target = '_blank'; rl.rel = 'noopener';
+      box.appendChild(rl);
+    }
+    return box;
+  }
+
   function renderDetail(code) {
     var n = nodes[code];
     var host = $('#tree-detail');
@@ -540,6 +652,10 @@
       if (grp) host.appendChild(el('p', 'detail-elective-note', grp.title + ' — ' + grp.rule));
     }
     host.appendChild(store.statusControl(code, progress, schedules, refreshLocal));
+    host.appendChild(aboutSection(n));
+    host.appendChild(teacherSection(code, n));
+    var opinion = opinionSection(n);
+    if (opinion) host.appendChild(opinion);
 
     var terms = store.scheduledTermsOf(code, schedules);
     if (terms.length) {
@@ -573,50 +689,13 @@
       host.appendChild(el('p', 'muted small', 'Prereq readiness: ' + bits.join(' · ') + '.'));
     }
 
-    if (n.difficulty) {
-      var d = n.difficulty;
-      host.appendChild(el('p', '', 'Difficulty: ' + d.level + ' (' + d.score + '/5)' +
-        (d.source === 'reddit' ? ' · Reddit r/Concordia' : ' · first-pass estimate')));
-      if (d.why) host.appendChild(el('p', 'muted small', d.why));
-      if (d.source === 'reddit' && d.sourceUrl) {
-        var rl = document.createElement('a');
-        rl.href = d.sourceUrl; rl.target = '_blank'; rl.rel = 'noopener';
-        rl.className = 'reddit-link';
-        rl.textContent = 'Read student thread on Reddit →';
-        host.appendChild(rl);
-      }
-    } else {
-      host.appendChild(el('p', 'muted small', 'Difficulty: prior / foundation course.'));
-    }
-
-    host.appendChild(el('p', '', 'Offered: ' + (n.terms || []).join(', ')));
+    host.appendChild(el('p', '', 'Offered: ' + ((n.terms || []).join(', ') || '—')));
     host.appendChild(el('p', '', 'Prereq: ' + (n.prereqText || 'None')));
     if (n.gateNote) host.appendChild(el('p', 'muted small', n.gateNote));
     if (courseLevel(code) === 4) {
       var left = missing200(new Set(progress.completed));
       host.appendChild(el('p', 'muted small', '400-level rule (calendar 71.10.4): every required 200-level course must be completed before you can register. ' +
         (left.length ? ('Still to finish: ' + left.join(', ') + '.') : 'All done ✓')));
-    }
-
-    var teachers = teacherNamesFor(code).sort(function (a, b) {
-      var ra = rmpFor(a), rb = rmpFor(b);
-      return (typeof rb === 'number' ? rb : -1) - (typeof ra === 'number' ? ra : -1) || a.localeCompare(b);
-    });
-    if (teachers.length) {
-      var t = el('div', 'detail-teachers', '');
-      t.appendChild(el('strong', '', 'Teachers: '));
-      teachers.forEach(function (tn, i) {
-        var r = rmpFor(tn);
-        var a = document.createElement('a');
-        a.href = rmpUrlFor(tn); a.target = '_blank'; a.rel = 'noopener';
-        a.className = 'rmp-inline';
-        a.textContent = tn + (typeof r === 'number' ? ' (' + r.toFixed(1) + ')' : ' (unrated)');
-        t.appendChild(a);
-        if (i < teachers.length - 1) t.appendChild(document.createTextNode(' · '));
-      });
-      host.appendChild(t);
-    } else {
-      host.appendChild(el('p', 'muted small', 'Teachers: not listed in the builder data.'));
     }
 
     var needsP = el('p', '', 'Needs: ' + (prereqCodes.length ? '' : 'nothing — start here.'));

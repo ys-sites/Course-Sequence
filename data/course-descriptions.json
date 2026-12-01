@@ -1,0 +1,391 @@
+{
+  "checked": "2026-12-01",
+  "note": "Course descriptions from the current Concordia Undergraduate Calendar (2026-27). Source link per course.",
+  "courses": {
+    "ACCO 220": {
+      "title": "Financial and Managerial Accounting",
+      "credits": 3.0,
+      "description": "This course provides an introduction to accounting principles underlying the preparation of financial reports with an emphasis on the relationship between accounting information and production decisions. It examines the relationship between costs, production volume, and profit, as well as the practical benefits of standard costs for planning and control purposes. The role of accounting information in various manufacturing decisions is also highlighted.",
+      "components": "Lecture",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-40-department-of-accountancy/department-of-accountancy-courses.html#3945"
+    },
+    "BANA 478": {
+      "title": "Data Mining for Business Analytics",
+      "credits": 3.0,
+      "description": "The course covers essential ideas and techniques for extracting information from large amounts of data. It discusses both supervised and unsupervised methods, and covers topics such as dimension reduction, classification and regression trees, K-nearest neighbours, neural networks, association rules, collaborative filtering, cluster analysis, ensemble methods, boosting and bagging. Illustrations of the concepts and methods are given, and students gain practical experience in data mining with the use of popular data mining software.",
+      "components": "Lecture; Workshop",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-50-department-of-supply-chain-and-business-technology-management/department-of-supply-chain-and-business-technology-management-courses.html#69149"
+    },
+    "BTM 480": {
+      "title": "Project Management",
+      "credits": 3.0,
+      "description": "This course covers the theory, tools, and techniques associated with the management of projects including the use of project management software. Cases from various business contexts are used to illustrate essential steps in setting up project plans, scheduling work, monitoring progress, and exercising control to achieve desired results. The course integrates the Project Management Body of Knowledge with the Project Management Institute’s certification requirements. Students are introduced to project management agile methods.",
+      "components": "Lecture",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-50-department-of-supply-chain-and-business-technology-management/department-of-supply-chain-and-business-technology-management-courses.html#4034"
+    },
+    "CHEM 205": {
+      "title": "General Chemistry I",
+      "credits": 3.0,
+      "description": "This is a general chemistry course for science and engineering students. Topics include quantitative tools (measurements, precision, and accuracy), substances (formulas/names, composition, solutions, electrolytes, and properties of gases), chemical reactions (precipitation, acid-base, oxidation-reduction, and stoichiometry and analysis), properties of atoms (the quantum model, electron configurations, and periodic trends), and properties of molecules (orbitals and bonding, Lewis structures, and polarity).",
+      "components": "Lecture; Tutorial; Laboratory",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-31-faculty-of-arts-and-science/section-31-050-department-of-chemistry-and-biochemistry/department-of-chemistry-and-biochemistry-courses.html#2624"
+    },
+    "ENCS 282": {
+      "title": "Technical Writing and Communication",
+      "credits": 3.0,
+      "description": "Technical writing form and style. Technical and scientific papers, abstracts, reports. Library research and referencing methods for engineers and computer scientists. Technical communication using information technology: document processing software, computer‑assisted presentation, analysis and design of web presentation, choice and use of appropriate tools. Students will prepare an individual major report and make an oral presentation",
+      "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-and-computer-science-courses.html#3482"
+    },
+    "ENGR 201": {
+      "title": "Professional Practice and Responsibility",
+      "credits": 1.5,
+      "description": "Health and safety issues for engineering projects: Quebec and Canadian legislation; safe work practices; general laboratory safety common to all engineering disciplines, and specific laboratory safety pertaining to particular engineering disciplines. Review of the legal framework in Quebec, particularly the Professional Code and the Engineers Act, as well as professional ethics.",
+      "components": "Lecture 1.5 hours per week; Tutorial 1 hour per week, alternate weeks",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3525"
+    },
+    "ENGR 202": {
+      "title": "Sustainable Development and Environmental Stewardship",
+      "credits": 1.5,
+      "description": "Introduction to the concept of sustainable development and the approaches for achieving it. Relationships with economic, social, and technological development. Methods for evaluating sustainability of engineering projects, including utilization of relevant databases and software. Impact of engineering design and industrial development on the environment. Case studies.",
+      "components": "Lecture 1.5 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3526"
+    },
+    "ENGR 213": {
+      "title": "Applied Ordinary Differential Equations",
+      "credits": 3.0,
+      "description": "This course introduces Engineering students to the theory and application of ordinary differential equations. Definition and terminology, initial‑value problems, separable differential equations, linear equations, exact equations, solutions by substitution, linear models, orthogonal trajectories, complex numbers, form of complex numbers: powers and roots, theory: linear equations, homogeneous linear equations with constant coefficients, undetermined coefficients, variation of parameters, Cauchy‑Euler equation, reduction of order, linear models: initial value, review of power series, power series solutions, theory, homogeneous linear systems, solution by diagonalization, non‑homogeneous linear systems. Eigenvalues and eigenvectors.",
+      "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3530"
+    },
+    "ENGR 233": {
+      "title": "Applied Advanced Calculus",
+      "credits": 3.0,
+      "description": "This course introduces Engineering students to the theory and application of advanced calculus. Functions of several variables, partial derivatives, total and exact differentials, approximations with differentials. Tangent plane and normal line to a surface, directional derivatives, gradient. Double and triple integrals. Polar, cylindrical, and spherical coordinates. Change of variables in double and triple integrals. Vector differential calculus; divergence, curl, curvature, line integrals, Green’s theorem, surface integrals, divergence theorem, applications of divergence theorem, Stokes’ theorem.",
+      "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3531"
+    },
+    "ENGR 245": {
+      "title": "Mechanical Analysis",
+      "credits": 3.0,
+      "description": "This course covers the following topics: forces in a plane and in space, moments of forces, rigid bodies in equilibrium, and free‑body diagram; centroids and centres of gravity; distributed forces and moments of inertia; principle of virtual work; kinematics of particles and rigid bodies; forces and accelerations; work and energy; kinetics of particles and rigid bodies.",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3537"
+    },
+    "ENGR 251": {
+      "title": "Thermodynamics I",
+      "credits": 3.0,
+      "description": "Basic principles of thermodynamics and their application to various systems composed of pure substances and their homogeneous non‑reactive mixtures. Simple power production and utilization cycles.",
+      "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3539"
+    },
+    "ENGR 301": {
+      "title": "Engineering Management Principles and Economics",
+      "credits": 3.0,
+      "description": "Introduction to project delivery systems. Principles of project management; role and activity of a manager; enterprise organizational charts; cost estimating; planning and control. Company finances; interest and time value of money; discounted cash flow; evaluation of projects in private and public sectors; depreciation methods; business tax regulations; decision tree; sensitivity analysis.",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3542"
+    },
+    "ENGR 311": {
+      "title": "Transform Calculus and Partial Differential Equations",
+      "credits": 3.0,
+      "description": "This course covers the following topics: the Laplace transforms and their application to the solution of ordinary differential equations; Fourier series; elements of partial differential equations; Fourier method of separation of variables for the solution of partial differential equations; the one-dimensional transient heat conduction parabolic equation; the one-dimensional wave hyperbolic equation; the two-dimensional Laplace elliptic equation.",
+      "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3545"
+    },
+    "ENGR 371": {
+      "title": "Probability and Statistics in Engineering",
+      "credits": 3.0,
+      "description": "This course starts out with axioms of probability theory, events, conditional probability and Bayes theorem. Next, random variables are introduced. Here, mathematical expectation, discrete and continuous probability density functions are covered. In statistics sampling distributions, interval estimation and hypothesis testing are introduced. The course includes applications to engineering problems.",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3548"
+    },
+    "ENGR 391": {
+      "title": "Numerical Methods in Engineering",
+      "credits": 3.0,
+      "description": "This course focuses on roots of algebraic and transcendental equations; function approximation; solution of simultaneous algebraic equations; interpolation; regression; introduction to machine learning; numerical differentiation; numerical integration; numerical solutions of ordinary differential equations and partial differential equations; reliability; conditioning; error analysis. Implementation using GNU Octave/MATLAB.",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3550"
+    },
+    "ENGR 392": {
+      "title": "Impact of Technology on Society",
+      "credits": 3.0,
+      "description": "Social history of technology and of science including the industrial revolution and modern times. Engineering and scientific creativity, social and environmental problems created by uncontrolled technology, appropriate technology.",
+      "components": "Lecture 3 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3553"
+    },
+    "ENGR 411": {
+      "title": "Special Technical Report",
+      "credits": 1.0,
+      "description": "Students must submit a report on a topic related to the students’ discipline and approved by the Department. The report must present a review of a current engineering problem, a proposal for a design project, or a current engineering practice.",
+      "components": "Lecture",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3554"
+    },
+    "ENGR 412": {
+      "title": "Honours Research Project",
+      "credits": 3.0,
+      "description": "Students work on a research project in their area of concentration, selected in consultation with and conducted under the supervision of a faculty member of the Department. The student’s work must culminate in a final report, as well as an oral presentation. Students planning to register for this course should consult with the Department prior to term of planned registration. Intended for students with potential interest in graduate programs.",
+      "components": "Research",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/engineering-courses.html#3555"
+    },
+    "INDU 211": {
+      "title": "Introduction to Production and Manufacturing Systems",
+      "credits": 3.0,
+      "description": "History of industrial engineering. Role of industrial engineers. Types of manufacturing and production systems. Material flow systems. Job design and work measurement. Introduction to solution methodologies for problems which relate to the design and operation of integrated production systems of humans, machines, information, and materials.",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4101"
+    },
+    "INDU 311": {
+      "title": "Simulation of Industrial Systems",
+      "credits": 3.5,
+      "description": "Modelling techniques in simulation; application of discrete simulation techniques to model industrial systems; random number generation and testing; design of simulation experiments using different simulation languages; output data analysis.",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 2 hours per week, alternate weeks",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4105"
+    },
+    "INDU 320": {
+      "title": "Production Engineering",
+      "credits": 3.0,
+      "description": "The systems approach to production. Interrelationships among the component blocks of the system: forecasting, aggregate planning, production, material and capacity planning, operations scheduling. An overview of integrated production planning and control including MRP II, Just in Time manufacturing (JIT).",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4108"
+    },
+    "INDU 321": {
+      "title": "Lean Manufacturing",
+      "credits": 3.0,
+      "description": "Lean fundamentals; lean manufacturing; lean engineering; lean principles, tools and techniques, practices, and implementation; five S’s, process analysis/spaghetti charts, value engineering; value stream mapping; standardized work/ standard times; set‑up reduction/line balancing; unit manufacturing; cell layout/cellular manufacturing; total productive maintenance; anban; lean supply chain management; transition‑to‑lean roadmap; people/organizational issues in the lean enterprise; Six Sigma;TOM; agile manufacturing.",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4109"
+    },
+    "INDU 323": {
+      "title": "Operations Research I",
+      "credits": 3.5,
+      "description": "This course is an introduction to deterministic mathematical models with emphasis on linear programming. Applications to production, logistics, and service systems. Computer solution of optimization problems. ​",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 2 hours per week, alternate weeks",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4111"
+    },
+    "INDU 324": {
+      "title": "Operations Research II",
+      "credits": 3.5,
+      "description": "Integer programming (IP), including modelling and enumerative algorithms for solving IP problems; post‑optimality analysis. Network flows, dynamic programming and non‑linear programming. Applications in the design and operation of industrial systems.",
+      "components": "Lecture 3 hours per week; Tutorial 2 hours per week; Laboratory 2 hours per week, alternate weeks",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4128"
+    },
+    "INDU 330": {
+      "title": "Engineering Management",
+      "credits": 3.0,
+      "description": "Organizational structures, their growth and change. Motivation, leadership, and group behaviour. Design of alternatives for improving organizational performance and effectiveness. Planning, organization and management of engineering projects. Management for total quality.",
+      "components": "Lecture 3 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4134"
+    },
+    "INDU 342": {
+      "title": "Logistics Network Models",
+      "credits": 3.0,
+      "description": "Overview of transportation systems; airlines, railways, ocean liners, cargo, energy transportation and pipelines. Supply chain characterization. Site location. Distribution planning. Vehicle routing. Fleet scheduling. Crew scheduling. Demand management. Replenishment management. Revenue management. Geographic information systems. Real‑time network control issues. Project.",
+      "components": "Lecture 3 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4135"
+    },
+    "INDU 371": {
+      "title": "Stochastic Models in Industrial Engineering",
+      "credits": 3.0,
+      "description": "Overview of probability theory; probability distributions; exponential model and Poisson process; discrete‑time and continuous‑time Markov chains; classification of states; birth and death processes; queuing theory. Application to industrial engineering problems.",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4137"
+    },
+    "INDU 372": {
+      "title": "Quality Control and Reliability",
+      "credits": 3.0,
+      "description": "Importance of quality; total quality management; statistical concepts relevant to process control; control charts for variables and attributes; sampling plans. Introduction to reliability models and acceptance testing; issues of standardization.",
+      "components": "Lecture 3 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4138"
+    },
+    "INDU 410": {
+      "title": "Safety Engineering",
+      "credits": 3.0,
+      "description": "This course focuses on the following topics: engineering design for the control of workplace hazards; occupational injuries and diseases; codes and standards; Workplace Hazardous Materials Information Systems (WHMIS); hazard evaluation and control; design criteria; risk assessment; safety in the manufacturing environment; applications in ventilation, air cleaning, noise and vibration.",
+      "components": "Lecture 3 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4139"
+    },
+    "INDU 411": {
+      "title": "Computer Integrated Manufacturing",
+      "credits": 3.5,
+      "description": "This course focuses on concepts and benefits of computer integrated manufacturing (CIM); design for manufacturing; computer‑aided design, process planning, manufacturing (computer numerical control parts programming), and inspection; robots in CIM; production planning and scheduling in CIM; system integration.",
+      "components": "Lecture 3 hours per week; Laboratory 2 hours per week, alternate weeks",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4141"
+    },
+    "INDU 412": {
+      "title": "Human Factors Engineering",
+      "credits": 3.5,
+      "description": "Elements of anatomy, physiology, and psychology; engineering anthropometry; human capacities and limitations; manual material handling; design of workplaces; human‑machines system design; design of controls and displays; shift work. Applications to a manufacturing environment.",
+      "components": "Lecture 3 hours per week; Laboratory 2 hours per week, alternate weeks",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4143"
+    },
+    "INDU 421": {
+      "title": "Facilities Design and Material Handling Systems",
+      "credits": 3.5,
+      "description": "An introduction to planning and design of production and manufacturing. Facility layout and location. Material handling systems and equipment specifications. Computer‑aided facilities planning.",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 2 hours per week, alternate weeks",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4145"
+    },
+    "INDU 423": {
+      "title": "Inventory Control",
+      "credits": 3.5,
+      "description": "This course provides the fundamentals of inventory control and management within a company and its impact on the supply chain. The implications of inventory control decisions on production, distribution and logistics operations are emphasized. The methods of reducing inventory holding costs while providing an effective product availability are covered. The topics covered include an introduction to role of inventories and associated costs in a firm, optimal lot sizing and safety stock decisions, coordinated replenishment of items; perishable inventories, supply chain management.",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 2 hours per week, alternate weeks",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4148"
+    },
+    "INDU 424": {
+      "title": "Introduction to Enterprise Resource Planning",
+      "credits": 3.0,
+      "description": "This course covers the essential principles and techniques for the design and applications of Enterprise Resource Planning (ERP) systems. ERP has become an integral part of medium- to large-size companies in today’s competitive world of business. ERP systems integrate different functions across various departments of a company in one system to meet all business process requirements quicker, more accurately and efficiently. The course describes the requirements of ERP systems followed by the introduction of ERP modules on Materials Management, Production Planning, Sales and Distribution, and Financial Accounting and Controlling. Various applications are illustrated using SAP ERP.",
+      "components": "Lecture 3 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#45707"
+    },
+    "INDU 431": {
+      "title": "Quantitative Methods in Health‑care Systems",
+      "credits": 3.0,
+      "description": "Topics include mathematical modelling and optimization methods in health‑care problems, health‑care staff planning and scheduling, operating room management, appointment scheduling in clinics, production and delivery of radio‑pharmaceuticals, resource allocation and capacity planning in hospitals, ambulance redeployment and dispatching, routing and scheduling of caregivers in home‑health industries, health‑care facility location, inventory management of blood products, kidney exchange optimization and optimization in radiation therapy (IMRT and VMAT). A project is required.",
+      "components": "Lecture 3 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4151"
+    },
+    "INDU 441": {
+      "title": "Introduction to Six Sigma",
+      "credits": 3.0,
+      "description": "Overview of the Six Sigma concepts and tools. Six Sigma deployment practices: Define, Measure, Analyze, Improve and Control phases (DMAIC). Project development, and the DMAIC problem‑solving approach. Project.",
+      "components": "Lecture 3 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4153"
+    },
+    "INDU 466": {
+      "title": "Decision Models in Service Sector",
+      "credits": 3.0,
+      "description": "Introduction to service strategy and operations. Service demand forecasting and development of new services. Service facility location and layout planning. Applications of decision models in service operations and service quality control. Cost analysis, queuing models, risk management and resource allocation models for service decisions. Service outsourcing and supply chain issues. Efficiency and effectiveness issues in different service sectors such as emergency force deployment, municipal resource allocation and health care. Case studies using operations research, operations management, and statistical techniques.",
+      "components": "Lecture 3 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4159"
+    },
+    "INDU 475": {
+      "title": "Advanced Concepts in Quality Improvement",
+      "credits": 3.0,
+      "description": "Statistical experimental design issues such as randomized blocks, factorial designs at two levels, applications on factorial designs, building models, Taguchi methods.",
+      "components": "Lecture 3 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4162"
+    },
+    "INDU 480": {
+      "title": "Cases in Industrial Engineering",
+      "credits": 3.0,
+      "description": "This course uses the case teaching method to train industrial engineering students to analyze real‑ world situations using the tools of operations research. Students assume the roles of engineering consultants working together to solve a problem posed by the client in each case. As a consequence, students obtain experience dealing with all steps involved in solving a real problem, from identification of stakeholders, problem formulation and identification of data requirements, to model implementation and analysis of results. Students are required to participate in class discussions of the case and to present their solutions in either report or presentation form.",
+      "components": "Lecture 3 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4167"
+    },
+    "INDU 490": {
+      "title": "Capstone Industrial Engineering Design Project",
+      "credits": 6.0,
+      "description": "This course includes a supervised design, simulation or experimental capstone design project including a preliminary project proposal with complete project plan and a technical report at the end of the fall term, and a final report by the group and individual oral presentation at the end of the winter term.",
+      "components": "Lecture 1 hour per week, one term; Laboratory Equivalent time, 5 hours per week, two terms",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4169"
+    },
+    "INDU 498": {
+      "title": "Topics in Industrial Engineering",
+      "credits": 3.0,
+      "description": "This course may be offered in a given year upon the authorization of the Mechanical, Industrial and Aerospace Engineering Department. The course content may vary from offering to offering and will be chosen to complement the elective courses available in the Industrial Engineering program.",
+      "components": "Lecture 3 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/industrial-engineering-courses.html#4172"
+    },
+    "MANA 300": {
+      "title": "Entrepreneurship: Launching Your Business",
+      "credits": 3.0,
+      "description": "This final‑year course offers students the opportunity to learn how to capitalize on their domain‑specific knowledge and recognize opportunities for self-employment or new venture creation. The course presumes that students have already developed an interest in entrepreneurial careers within their respective fields of study. The first phase of the course reviews fundamental concepts and issues in entrepreneurship and related business fields. The second phase introduces students to the elements of business planning in the context of entrepreneurial projects, followed by the third phase where students formulate their own business plans.",
+      "components": "Lecture",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-61-john-molson-school-of-business/section-61-90-department-of-management/department-of-management-courses.html#3896"
+    },
+    "MATH 203": {
+      "title": "Differential and Integral Calculus I",
+      "credits": 3.0,
+      "description": "This course is the first of two connected calculus courses (followed by MATH 205\u0001\u0001 This course focuses on an overview of functions and limits; derivative as rate of change, differentiation of elementary functions (power, exponential, logarithmic, trigonometric); differentiation rules (product, quotient, and chain rules); implicit differentiation; higher derivatives; approximations using linearization and the differential. Applications include related rates; optimization, analysis of functions (determining maxima, minima and inflection points) and graphing.",
+      "components": "Lecture; Tutorial",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-31-faculty-of-arts-and-science/section-31-200-department-of-mathematics-and-statistics/department-of-mathematics-and-statistics-courses.html#2590"
+    },
+    "MATH 204": {
+      "title": "Vectors and Matrices",
+      "credits": 3.0,
+      "description": "This is an introductory course in elementary linear algebra. In this course, students learn algebra and geometry of vectors, dot and cross products, lines and planes. A key objective is learning methods to solve systems of linear equations, which are reformulated with matrix multiplication, matrix inversion, and determinants. Finally, these methods are clarified through linear transformations.",
+      "components": "Lecture; Tutorial",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-31-faculty-of-arts-and-science/section-31-200-department-of-mathematics-and-statistics/department-of-mathematics-and-statistics-courses.html#2592"
+    },
+    "MATH 205": {
+      "title": "Differential and Integral Calculus II",
+      "credits": 3.0,
+      "description": "This course is the second of two connected courses on differential and integral calculus (preceded by MATH 203\u0001\u0001 In this course, students learn about definite integrals and antiderivatives, the fundamental theorem of calculus, indefinite integrals and techniques of integration (substitutions, integration by parts, partial fractions, trigonometric functions), improper integrals, applications of integration (area between curves, volumes of solids of revolurion); infinite sequences and series: tests for convergence; power series, Taylor and Maclaurin series.",
+      "components": "Lecture; Tutorial",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-31-faculty-of-arts-and-science/section-31-200-department-of-mathematics-and-statistics/department-of-mathematics-and-statistics-courses.html#2594"
+    },
+    "MIAE 211": {
+      "title": "Mechanical Engineering Drawing",
+      "credits": 3.5,
+      "description": "This course is an introduction to graphic language and design — means and techniques. The following topics are covered: the third and the first angle projections; orthographic projection of points, lines, planes and solids; principal and auxiliary views; views in a given direction; sectional views; intersection of lines, planes and solids; development of surfaces; drafting prac tices; dimensioning, fits and tolerancing; computer ‑ aided drawing and solid modelling; working drawings — detail and assembly drawing; design practice; machine elements representation.",
+      "components": "Lecture 3 hours per week; Tutorial 2 hours per week — includes learning of a CAD software; Laboratory 2 hours per week, alternate weeks.",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4282"
+    },
+    "MIAE 215": {
+      "title": "Programming for Mechanical, Industrial and Aerospace Engineers",
+      "credits": 3.5,
+      "description": "This course focuses on writing programs using assignment and sequences; variables and types; operators and expressions; conditional and repetitive statements; input and output; file access; functions; program structure and organization; pointers and dynamic memory allocation; introduction to classes and objects\u0001 The course introduces Python programming for machine learning and includes mechanical and industrial engineering applications. ​ ​ ​ ​",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week; Laboratory 1 hour per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4287"
+    },
+    "MIAE 221": {
+      "title": "Materials Science",
+      "credits": 3.0,
+      "description": "This course focuses on relationships between properties and internal structure, atomic bonding; molecular, crystalline and amorphous structures, crystalline imperfections and mechanisms of structural change; microstructures and their development from phase diagrams; structures and mechanical properties of polymers and ceramics; thermal and optical properties of materials.",
+      "components": "Lecture 3 hours per week; Tutorial 1 hour per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4292"
+    },
+    "MIAE 311": {
+      "title": "Manufacturing Processes",
+      "credits": 3.0,
+      "description": "This course focuses on the fundamentals of manufacturing processes and their limitations, metrology, machine shop practice, safety and health considerations, forming, conventional machining and casting processes, welding and joining, plastic production, and non-conventional machining techniques; sustainable technologies.",
+      "components": "Lecture 3 hours per week; Tutorial 2 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4293"
+    },
+    "MIAE 312": {
+      "title": "Engineering Design and Manufacturing Processes Lab",
+      "credits": 1.0,
+      "description": "This laboratory includes instruction and practice on conventional and advanced machine tools and a manufacturing project.",
+      "components": "Laboratory Equivalent to 4 hours per week, alternate weeks",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#22104"
+    },
+    "MIAE 313": {
+      "title": "Machine Drawing and Design",
+      "credits": 3.5,
+      "description": "This course is an introduction to engineering design and design process. The following topics are covered: problem definition, solution formulation, model development and collaboration aspects of design process; the use of drawings and other graphical methods in the process of engineering design; industrial standards and specifications, design of fits, linear and geometrical tolerances. Design projects based on design philosophies will involve design and selection of many standard machine components like mechanical drives, cams, clutches, couplings, brakes, seals, fasteners, springs, and bearings. Drawing representation of standard components is also covered. Design projects are an integral part of this course.",
+      "components": "Lecture 3 hours per week; Tutorial 2 hours per week; Laboratory 12 hours total",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4295"
+    },
+    "MIAE 380": {
+      "title": "Product Design and Development",
+      "credits": 3.0,
+      "description": "This course focuses on development processes and organizations, product planning, identifying customer needs, product specifications, concept generation, concept selection, concept testing, product architecture, industrial design, design for manufacturing, prototyping robust design, patents and intellectual property.",
+      "components": "Lecture 3 hours per week",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#4297"
+    },
+    "MIAE 383": {
+      "title": "Applied Machine Learning in Mechanical, Industrial and Aerospace Engineering",
+      "credits": 3.5,
+      "description": "This course introduces machine learning (ML) methods with a focus on mechanical, industrial, and aerospace engineering (MIAE) applications. Topics include data analytics (data handling, cleaning, outlier detection, domain-driven feature extraction), supervised learning (regression, classification, ensembles), unsupervised learning (clustering, dimensionality reduction), and advanced topics (e.g., neural networks, reinforcement learning for decision-making, and generative artificial intelligence (AI) for design). Ethical and safety considerations in high-risk fields are explored. Emphasis is placed on ML in critical systems and MIAE-centric use cases, such as rotating machinery vibration, flight anomaly detection, flow control, predictive maintenance, manufacturing quality inspection, thermo-fluid systems, digital twins, and data-driven design of components.",
+      "components": "Lecture 3 hours per week; Laboratory 12 hours total",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-71-gina-cody-school-of-engineering-and-computer-science/section-71-60-engineering-course-descriptions/mechanical-and-industrial-engineering-courses.html#70567"
+    },
+    "PHYS 204": {
+      "title": "Mechanics",
+      "credits": 3.0,
+      "description": "Kinematics, Newton’s laws of motion. Statics, dynamics. Conservation of momentum and energy. Rotational motion. Periodic motion.",
+      "components": "Lecture",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-31-faculty-of-arts-and-science/section-31-230-department-of-physics/department-of-physics-courses.html#1995"
+    },
+    "PHYS 205": {
+      "title": "Electricity and Magnetism",
+      "credits": 3.0,
+      "description": "Electrical charge and Coulomb’s law. Electrical field and potential. Capacity, steady state, and transient currents. Electromagnetic induction and alternating currents.",
+      "components": "Lecture",
+      "source": "https://www.concordia.ca/academics/undergraduate/calendar/current/section-31-faculty-of-arts-and-science/section-31-230-department-of-physics/department-of-physics-courses.html#1996"
+    }
+  }
+}

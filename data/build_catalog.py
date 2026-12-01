@@ -38,6 +38,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(__file__).resolve().parent / "catalog.json"
 TEACHERS_PATH = Path(__file__).resolve().parent / "teachers.json"
+# Official course descriptions from the current Concordia calendar
+# (regenerated from the calendar pages; source URL per course).
+DESCRIPTIONS_PATH = Path(__file__).resolve().parent / "course-descriptions.json"
 
 DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri")
 
@@ -58,6 +61,18 @@ def _load_teacher_rmp():
 
 
 TEACHER_RMP = _load_teacher_rmp()
+
+
+def _load_about():
+    if not DESCRIPTIONS_PATH.is_file():
+        return {}
+    data = json.loads(DESCRIPTIONS_PATH.read_text(encoding="utf-8"))
+    return {code: {"description": d.get("description"), "components": d.get("components"),
+                   "url": d.get("source"), "calendarTitle": d.get("title")}
+            for code, d in data.get("courses", {}).items()}
+
+
+ABOUT = _load_about()
 
 
 def M(kind, days, s, e):
@@ -719,6 +734,9 @@ def build_graph(semesters):
                        "scheduleNote": WINTER_2027_DETAILS.get(code),
                        "prereqText": ", ".join(sorted(prereqs)) or "None"}
     nodes["BTM 480"] = dict(BTM_480_NODE)
+    for code, n in nodes.items():
+        if code in ABOUT:
+            n["about"] = ABOUT[code]
     for b in CREDIT_BLOCKS:
         got = sum(nodes[c]["credits"] for c in b["courses"])
         assert got == b["credits"], f"{b['title']} sums to {got}, calendar says {b['credits']}"
@@ -750,6 +768,8 @@ def build():
         courses = []
         for code in course_codes:
             c = dict(CAT[code])
+            if code in ABOUT:
+                c["about"] = ABOUT[code]
             if code == "INDU 490":
                 c["sections"] = [
                     s for s in c["sections"]
