@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Course Sequence — Mohamed's Concordia IE Plan</title>
+<meta name="description" content="Build your own Industrial Engineering schedule, semester by semester, to graduation.">
+<meta name="theme-color" content="#fafafa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="announce" href="#rules">Fall 2027 and later times and teachers are estimates <strong>*</strong> — planning only, nothing is enrolled. Read the rules →</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#c5f04a"/><rect x="6" y="8.5" width="11" height="3.5" rx="1.75" fill="#09090b"/><rect x="6" y="14.25" width="20" height="3.5" rx="1.75" fill="#09090b"/><rect x="6" y="20" width="8" height="3.5" rx="1.75" fill="#09090b"/><rect x="19.5" y="5.5" width="2.5" height="21" rx="1.25" fill="#09090b"/><rect x="17.25" y="5.5" width="7" height="2.5" rx="1.25" fill="#09090b"/></svg>Course Sequence</a>
+  <nav class="menu" aria-label="Main"><a href="#builder">Builder</a><a href="#path">Path</a><a href="#teachers">Teachers</a><a href="#rules">Rules</a></nav>
+  <a class="btn brand sm" href="#builder">Open builder</a>
+</div></header>
+
+<main id="top" class="wrap">
+  <!-- ============ LANDING ============ -->
+  <section class="hero">
+    <p class="eyebrow">Concordia &middot; Industrial Engineering &middot; September-entry Co-op</p>
+    <h1>Welcome to<br>Course Sequence</h1>
+    <p class="lede">Build your own schedule, semester by semester, all the way to graduation.
+      Pick classes, compare teachers, place sections on the grid — and play with it until the plan feels right.</p>
+    <div class="paths">
+      <div class="path">
+        <div class="mini" aria-hidden="true"><div class="tr" style="top:12px"><b style="left:0%;width:22%;background:#2e6fb7"></b><b style="left:30%;width:18%;background:#148f77"></b><b style="left:60%;width:26%;background:#7d3c98"></b></div><div class="tr" style="top:32px"><b style="left:0%;width:14%;background:#b9770e"></b><b style="left:20%;width:30%;background:#2e6fb7"></b><b style="left:56%;width:20%;background:#c0392b"></b></div><div class="tr" style="top:52px"><b style="left:0%;width:34%;background:#148f77"></b><b style="left:40%;width:22%;background:#7d3c98"></b></div><div class="tr" style="top:72px"><b style="left:0%;width:100%;background:#e4e4e7"></b></div></div>
+        <span class="kicker">Build your own schedule</span>
+        <h2>Pick classes, place sections, play with it</h2>
+        <button class="btn brand" id="start-builder">Open the builder</button>
+      </div>
+      <a class="path" href="#path" style="text-decoration:none;color:inherit">
+        <div class="chipwall" aria-hidden="true"><span>Fall 2027</span><span>Winter 2028</span><span>Fall 2028</span><span>Winter 2029</span><span>Fall 2029</span><span>Winter 2030</span><span>Fall 2030</span><span>Winter 2031</span></div>
+        <span class="kicker">Follow the recommended path</span>
+        <h2>A balanced 4-year path to graduation</h2>
+        <span class="btn dark">See the 4-year path</span>
+      </a>
+    </div>
+    <div class="numbers" id="hero-stats"></div>
+    <p class="proof">Built from the IE sequence &middot; 31 teachers in the guide &middot; planning only</p>
+  </section>
+
+  <section class="center" id="how">
+    <span class="label">How it works</span>
+    <h2 class="big" style="margin-top:12px">Three steps. That's it.</h2>
+    <ol class="three">
+      <li><span>1</span><h3>Pick a semester</h3><p>Fall 2027 through Winter 2031. The last two are overflow, in case the 4-year path does not fit everything.</p></li>
+      <li><span>2</span><h3>Click a class bubble</h3><p>Every class you are eligible for, with its workload colour. The panel shows all its sections — teacher face, rating, days and times.</p></li>
+      <li><span>3</span><h3>Place sections on the grid</h3><p>Overlaps stay visible side by side. The right panel shows the same class's sections that do not clash, so you can swap.</p></li>
+    </ol>
+  </section>
+
+  <section class="panel" id="path">
+    <h2>Your path to graduation</h2>
+    <p class="muted">Goal: finish in <strong>four years</strong> (through Winter 2030). Fall 2030 and Winter 2031 are overflow semesters in the picker, in case the 4-year path does not fit everything.</p>
+    <ol class="timeline" id="timeline"></ol>
+    <p class="muted" id="progress-line"></p>
+  </section>
+
+  <!-- ============ BUILDER ============ -->
+  <section class="panel" id="builder">
+    <h2>Schedule builder</h2>
+    <div class="semester-picker" id="semester-picker" role="tablist" aria-label="Semester"></div>
+
+    <div class="toolbar">
+      <span class="counter" id="class-counter">0/5 classes</span>
+      <span class="load-dots" id="load-dots" title="Workload balance of placed classes"></span>
+      <button class="btn sm brand" id="load-recommended">Load recommended</button>
+      <button class="btn sm ghost" id="clear-semester">Clear</button>
+    </div>
+    <p class="warning" id="max-warning" hidden>That would be a 6th class — max 5 per semester. Remove one first, or swap a section instead.</p>
+    <p class="muted" id="semester-note"></p>
+
+    <div class="builder-grid">
+      <!-- left: classes + sections -->
+      <div class="panel-col">
+        <h3>Classes you can take</h3>
+        <p class="muted small">Click a class to see its sections. Workload: <span class="dot green"></span> lighter <span class="dot yellow"></span> medium <span class="dot red"></span> heavy.</p>
+        <div class="search"><input data-filter=".bubble" placeholder="Search classes by code or title…" aria-label="Search classes"></div>
+        <div class="bubble-wall" id="bubble-wall"></div>
+        <div id="sections-panel"></div>
+      </div>
+
+      <!-- center: timetable -->
+      <div class="grid-col">
+        <h3 id="grid-title">Weekly timetable</h3>
+        <div class="timetable" id="timetable"></div>
+        <div id="online-bar"></div>
+        <p class="muted small">Click a block on the grid to select it. Click it again (or Remove) to take it off. Overlaps are allowed — both classes stay visible.</p>
+      </div>
+
+      <!-- right: alternatives -->
+      <div class="panel-col">
+        <h3>Alternatives</h3>
+        <p class="muted small">Other sections of the selected class that do <strong>not</strong> overlap anything on your grid. Click one to swap it in.</p>
+        <div id="alternatives-panel"><p class="muted">Select a class to see its non-overlapping sections here.</p></div>
+        <div id="placement-detail"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEACHERS ============ -->
+  <section class="panel" id="teachers">
+    <h2>Teachers in this plan</h2>
+    <p class="muted">Click a photo to open that teacher's Rate My Professors page. Badge colours: <span class="badge rmp-good">3.5+</span> good,
+      <span class="badge rmp-mid">2.5–3.5</span> mid, <span class="badge rmp-bad">&lt;2.5</span> low. Photos come from public Concordia pages — where no public photo could be found, the circle shows initials instead, never a wrong person's photo.</p>
+    <div class="teacher-grid" id="teacher-grid"></div>
+  </section>
+
+  <!-- ============ RULES ============ -->
+  <section class="panel" id="rules">
+    <h2>Rules this plan follows</h2>
+    <ul class="rules">
+      <li><strong>Online first</strong> — online sections are picked wherever they exist. Only PHYS 205 (eConcordia) is a confirmed online lecture; every IE core course was in person in 2026–27.</li>
+      <li><strong>Best teacher over mosque</strong> — if the best teacher for a course teaches a section that clashes with mosque time, that section is still offered and flagged with a <span class="badge badge-clash">clashes with mosque</span> badge.</li>
+      <li><strong>Mosque</strong> is otherwise blocked Mon–Thu 5:30–8:00 PM only. Monday 1:00–2:30 PM is free for classes.</li>
+      <li><strong>One teacher only?</strong> The guide says so plainly — it is not flagged as a problem and the course is not avoided.</li>
+      <li><strong>Max 5 classes per semester</strong>, with a balanced load — never all heavy classes in one term.</li>
+      <li><strong>ENCS 282 needs the Engineering Writing Test passed</strong> (or ENCS 272 with C−). Confirm EWT status before counting on it.</li>
+      <li><strong>Prerequisites are tracked</strong> — a class only appears in a semester once its prereqs are done on the recommended path.</li>
+    </ul>
+  </section>
+
+  <section class="center" id="faq">
+    <h2 class="big">Got questions?</h2>
+    <div class="faq">
+      <details><summary>Are the times and teachers real?</summary><p>No — Fall 2027 and later timetables and teachers are not published yet. Every time and teacher here is an estimate from the 2026–27 pattern, marked with *. Where a teacher is not published yet, the site says “not yet known” instead of guessing. Re-check everything when each term's timetable opens.</p></details>
+      <details><summary>Is anything enrolled or saved anywhere?</summary><p>No. This is planning only. Your placements live in your own browser's localStorage, and nothing is sent to Concordia, VSB, or the Student Centre.</p></details>
+      <details><summary>Where does the difficulty (easy / medium / hard) come from?</summary><p>First-pass estimates for now — Rate My Professors difficulty plus course reputation. Reddit scraping does not work from the environment this site was built in, so the real Reddit research is a separate step: copy the prompt in reddit-research-prompt.md, paste it to another AI, and paste its results back into data/catalog.json. Courses still on estimates say so on the class panel.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="final">
+      <h2 class="big">Ready to plan your degree?</h2>
+      <a class="btn brand" href="#builder">Open the builder</a>
+      <p>Planning only — nothing is enrolled or saved anywhere.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="#top"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#c5f04a"/><rect x="6" y="8.5" width="11" height="3.5" rx="1.75" fill="#09090b"/><rect x="6" y="14.25" width="20" height="3.5" rx="1.75" fill="#09090b"/><rect x="6" y="20" width="8" height="3.5" rx="1.75" fill="#09090b"/><rect x="19.5" y="5.5" width="2.5" height="21" rx="1.25" fill="#09090b"/><rect x="17.25" y="5.5" width="7" height="2.5" rx="1.25" fill="#09090b"/></svg>Course Sequence</a><p style="margin-top:12px;max-width:300px">An interactive schedule builder for Concordia Industrial Engineering — build your own timetable, semester by semester, to graduation.</p></div>
+    <div><h4>Plan</h4><a href="#builder">Builder</a><a href="#path">4-year path</a><a href="#teachers">Teachers</a><a href="#rules">Rules</a></div>
+    <div><h4>Data</h4><a href="https://www.concordia.ca/content/dam/ginacody/miae/docs/undergraduate/sequences/INDU/September-Entry-Coop-Industrial.pdf" target="_blank" rel="noopener">IE sequence PDF</a><a href="https://www.ratemyprofessors.com" target="_blank" rel="noopener">Rate My Professors</a><a href="https://vsb.concordia.ca" target="_blank" rel="noopener">Visual Schedule Builder</a></div>
+    <div><h4>Repo</h4><a href="https://github.com/ys-sites/Course-Sequence" target="_blank" rel="noopener">ys-sites/Course-Sequence</a><a href="reddit-research-prompt.md">Reddit research prompt</a><a href="#faq">FAQ</a></div>
+  </div>
+  <p class="legal">Built Nov 30, 2026. Sources: IE sequence PDF, 2026–27 class data, Rate My Professors, Reddit r/Concordia (research pending — see reddit-research-prompt.md). Planning only.</p>
+</div></footer>
+
+<script src="data/catalog.js"></script>
+<script src="data/teachers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
