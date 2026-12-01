@@ -93,8 +93,8 @@ window.PLAN_TEACHERS = {
         "ACCO 220"
       ],
       "name": "Yijing Jiang",
-      "photo": null,
-      "photoSource": null,
+      "photo": "images/jiang-y.jpg",
+      "photoSource": "https://www.concordia.ca/faculty/yijing-jiang.html",
       "rmp": null,
       "rmpNote": "no RMP page",
       "rmpUrl": null,
@@ -168,8 +168,8 @@ window.PLAN_TEACHERS = {
         "ENGR 251"
       ],
       "name": "Ida Karimfazli",
-      "photo": null,
-      "photoSource": null,
+      "photo": "images/karimfazli-e.jpg",
+      "photoSource": "https://www.concordia.ca/faculty/ida-karimfazli.html",
       "rmp": 2.1,
       "rmpNote": "lower-rated ENGR 251 alternative (Nguyen 2.5); RMP and Concordia list her as Ida Karimfazli",
       "rmpUrl": "https://www.ratemyprofessors.com/professor/2239239",
