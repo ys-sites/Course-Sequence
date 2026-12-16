@@ -55,3 +55,14 @@ h1{font-size:34px;margin:0 0 6px}
 #next-list ul{margin:0 0 18px;padding-left:18px;line-height:1.7}
 .foot{color:#8a86a3;font-size:13px;margin-top:16px}
 @media(max-width:640px){.bar-row{grid-template-columns:110px 1fr 54px}.electives{width:300px}}
+
+.head-actions{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.courses-menu{position:relative}
+#courses-btn{font:inherit;font-weight:600;color:#5b21b6;background:#fff;border:1px solid #ddd6f5;border-radius:10px;padding:8px 14px;cursor:pointer}
+#courses-dropdown{position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:min(680px,90vw);max-height:70vh;overflow:auto;background:#fff;border:1px solid #ddd6f5;border-radius:14px;box-shadow:0 18px 44px rgba(76,29,149,.18);padding:14px}
+#courses-dropdown h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5b21b6;margin:14px 0 6px}
+#courses-dropdown h4:first-child{margin-top:0}
+#courses-dropdown .course-links{display:flex;flex-wrap:wrap;gap:6px}
+#courses-dropdown .course-links button{font:inherit;font-size:13px;font-weight:600;color:#4b4763;background:#f4f2fc;border:1px solid #e3def5;border-radius:999px;padding:4px 10px;cursor:pointer}
+#courses-dropdown .course-links button:hover{background:#ede9fe;color:#5b21b6}
+.course.highlight{outline:3px solid #f59e0b;outline-offset:2px}
