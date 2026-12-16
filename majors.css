@@ -66,3 +66,20 @@ h1{font-size:34px;margin:0 0 6px}
 #courses-dropdown .course-links button{font:inherit;font-size:13px;font-weight:600;color:#4b4763;background:#f4f2fc;border:1px solid #e3def5;border-radius:999px;padding:4px 10px;cursor:pointer}
 #courses-dropdown .course-links button:hover{background:#ede9fe;color:#5b21b6}
 .course.highlight{outline:3px solid #f59e0b;outline-offset:2px}
+.major-wrap{position:relative;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #7c3aed;border-radius:10px;padding:6px 10px}
+.major-tag{font-size:11px;letter-spacing:.08em;color:#6b6785}
+#major-btn{border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:#5b21b6;cursor:pointer;padding:0}
+#major-menu{position:absolute;left:0;top:calc(100% + 8px);z-index:60;width:300px;max-width:90vw;background:#fff;border:1px solid #ddd6f5;border-radius:14px;box-shadow:0 18px 44px rgba(76,29,149,.18);padding:8px}
+.major-item{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:15px;color:#4b4763;padding:10px 12px;border-radius:10px;cursor:pointer}
+.major-item:hover{background:#f4f2fc}
+.major-item.current{background:#ede9fe;color:#5b21b6;font-weight:700}
+.major-item .check{color:#5b21b6;font-weight:700}
+.timetable{font:inherit;font-size:14px;color:#6b6785;background:#fff;border:1px solid #ddd6f5;border-radius:10px;padding:8px 14px;cursor:not-allowed}
+.timetable span{color:#5b21b6;font-weight:600;margin-left:6px}
+.map-frame{position:relative}
+.zoom{position:absolute;right:14px;bottom:14px;z-index:5;display:flex;gap:4px;align-items:center;background:#fff;border:1px solid #ddd6f5;border-radius:10px;padding:5px 8px;box-shadow:0 6px 20px rgba(76,29,149,.12);font-size:13px}
+.zoom button{border:0;background:none;font:inherit;font-weight:600;color:#4b4763;cursor:pointer;padding:3px 7px;border-radius:7px}
+.zoom button:hover{background:#ede9fe;color:#5b21b6}
+.pct{border:0;position:relative}
+.pct::after{content:"";position:absolute;inset:7px;background:#fff;border-radius:50%}
+.pct{z-index:0}.pct::after{z-index:-1}
