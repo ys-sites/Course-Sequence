@@ -2,11 +2,12 @@
 // Standalone: does not read or write Industrial Engineering state (index/builder/progress).
 (function () {
   'use strict';
-  var LS_KEY = 'majors-sequence-v1';
+  var LS_KEY = 'majors-sequence-v2';
   // Mohamed's already-completed foundation courses, seeded as completed in every major.
   var SEEDED_DONE = ['MATH 203', 'MATH 204', 'MATH 205', 'CHEM 205', 'PHYS 204'];
+  var IE_DONE = SEEDED_DONE.concat(['INDU 211', 'MIAE 215', 'MIAE 221', 'ENGR 213']);
+  var IE_PROG = ['ENGR 201', 'ENGR 202', 'ENGR 233', 'ENGR 245', 'PHYS 205'];
   var state = load();
-  var majorSel = document.getElementById('major-select');
   var variantWrap = document.getElementById('variant-wrap');
   var variantSel = document.getElementById('variant-select');
   var mapEl = document.getElementById('map');
@@ -27,7 +28,8 @@
     var k = statusKey(m);
     if (!state.status[k]) {
       state.status[k] = {};
-      SEEDED_DONE.forEach(function (c) { state.status[k][c] = 'done'; });
+      (m.id === 'industrial' ? IE_DONE : SEEDED_DONE).forEach(function (c) { state.status[k][c] = 'done'; });
+      if (m.id === 'industrial') IE_PROG.forEach(function (c) { state.status[k][c] = 'prog'; });
     }
     return state.status[k];
   }
@@ -69,10 +71,12 @@
         var s = st[c[0]];
         var avail = isAvailable(c, inProgram, st);
         var cls = s === 'done' ? 'done' : s === 'prog' ? 'prog' : avail ? 'avail' : 'notyet';
-        counts[cls]++;
-        if (cls === 'done') doneCredits += c[2] || 0;
-        if (cls === 'prog') { progCredits += c[2] || 0; progList.push(c); }
-        if (cls === 'avail') availList.push(c);
+        if (c[6] !== 'admission') {
+          counts[cls]++;
+          if (cls === 'done') doneCredits += c[2] || 0;
+          if (cls === 'prog') { progCredits += c[2] || 0; progList.push(c); }
+          if (cls === 'avail') availList.push(c);
+        }
         var b = document.createElement('button');
         b.className = 'course ' + cls;
         b.title = c[0] + ' — ' + c[1] + (c[2] ? ' (' + c[2] + ' credits)' : '');
@@ -170,7 +174,10 @@
     // header stats + bars (bars show category totals; fill = overall completed share)
     document.getElementById('credit-done').textContent = trim(doneCredits);
     document.getElementById('credit-inprog').textContent = progCredits ? '+' + trim(progCredits) + ' in progress' : '';
-    document.getElementById('pct').textContent = Math.round(doneCredits / m.total * 100) + '%';
+    var pctEl = document.getElementById('pct');
+    var pctVal = Math.round(doneCredits / m.total * 100);
+    pctEl.textContent = pctVal + '%';
+    pctEl.style.background = 'conic-gradient(#7c3aed ' + (pctVal * 3.6) + 'deg, #ede9fe 0deg)';
     document.getElementById('n-done').textContent = counts.done;
     document.getElementById('n-prog').textContent = counts.prog;
     document.getElementById('n-avail').textContent = counts.avail;
@@ -182,8 +189,11 @@
       row.className = 'bar-row';
       row.innerHTML = '<span></span><div class="bar-track"><div class="bar-fill"></div></div><span class="bar-num"></span>';
       row.children[0].textContent = bar[0];
-      row.querySelector('.bar-fill').style.width = Math.min(100, doneCredits / m.total * 100) + '%';
-      row.children[2].textContent = trim(bar[1]) + ' cr';
+      var barDone = bar[2] ? bar[2].reduce(function (sum, code) {
+        return sum + (st[code] === 'done' && inProgram[code] ? inProgram[code][2] || 0 : 0);
+      }, 0) : null;
+      row.querySelector('.bar-fill').style.width = Math.min(100, (barDone == null ? doneCredits / m.total : barDone / bar[1]) * 100) + '%';
+      row.children[2].textContent = barDone == null ? trim(bar[1]) + ' cr' : trim(barDone) + '/' + trim(bar[1]);
       bars.appendChild(row);
     });
     document.getElementById('foot-note').textContent =
@@ -207,23 +217,37 @@
   }
   function trim(n) { return (Math.round(n * 100) / 100).toString(); }
 
-  // dropdowns: Industrial first (links to its existing pages), then the seven majors
-  var ind = document.createElement('option');
-  ind.value = '__industrial';
-  ind.textContent = 'Industrial Engineering';
-  majorSel.appendChild(ind);
-  window.MAJORS_DATA.forEach(function (m) {
-    var o = document.createElement('option');
-    o.value = m.id; o.textContent = m.name;
-    majorSel.appendChild(o);
+  // Major dropdown: all eight majors selectable, checkmark on current. No "Soon" labels.
+  var majorBtn = document.getElementById('major-btn');
+  var majorMenu = document.getElementById('major-menu');
+  if (!state.major) state.major = 'industrial';
+  function syncMajorBtn() {
+    majorBtn.innerHTML = '';
+    majorBtn.appendChild(document.createTextNode(major().name + ' '));
+    var car = document.createElement('span'); car.textContent = '\u25be'; majorBtn.appendChild(car);
+    majorMenu.innerHTML = '';
+    window.MAJORS_DATA.forEach(function (m) {
+      var b = document.createElement('button');
+      b.className = 'major-item' + (m.id === state.major ? ' current' : '');
+      b.innerHTML = '<span></span>' + (m.id === state.major ? '<span class="check">\u2713</span>' : '');
+      b.children[0].textContent = m.name;
+      b.addEventListener('click', function () {
+        state.major = m.id; state.variant = 0; save();
+        majorMenu.hidden = true; majorBtn.setAttribute('aria-expanded', 'false');
+        syncMajorBtn(); syncVariants(); render();
+      });
+      majorMenu.appendChild(b);
+    });
+  }
+  majorBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    majorMenu.hidden = !majorMenu.hidden;
+    majorBtn.setAttribute('aria-expanded', String(!majorMenu.hidden));
   });
-  if (!state.major) state.major = window.MAJORS_DATA[0].id;
-  majorSel.value = state.major;
-  majorSel.addEventListener('change', function () {
-    if (majorSel.value === '__industrial') { window.location.href = 'progress.html'; return; }
-    state.major = majorSel.value;
-    state.variant = 0;
-    save(); syncVariants(); render();
+  document.addEventListener('click', function (e) {
+    if (!majorMenu.hidden && !majorMenu.contains(e.target)) {
+      majorMenu.hidden = true; majorBtn.setAttribute('aria-expanded', 'false');
+    }
   });
   function syncVariants() {
     var m = major();
@@ -261,16 +285,6 @@
   var coursesDrop = document.getElementById('courses-dropdown');
   function buildCoursesMenu() {
     coursesDrop.innerHTML = '';
-    var ih = document.createElement('h4');
-    ih.textContent = 'Industrial Engineering';
-    coursesDrop.appendChild(ih);
-    var il = document.createElement('div');
-    il.className = 'course-links';
-    var ib = document.createElement('button');
-    ib.textContent = 'Open Industrial plan';
-    ib.addEventListener('click', function () { window.location.href = 'progress.html'; });
-    il.appendChild(ib);
-    coursesDrop.appendChild(il);
     window.MAJORS_DATA.forEach(function (m) {
       var h = document.createElement('h4');
       h.textContent = m.name;
@@ -290,7 +304,7 @@
             state.major = m.id;
             state.variant = 0;
             save();
-            majorSel.value = m.id;
+            syncMajorBtn();
             syncVariants();
             render();
             coursesDrop.hidden = true;
@@ -323,6 +337,21 @@
   });
   buildCoursesMenu();
 
+  var zoom = 1;
+  function applyZoom() {
+    mapEl.style.transform = 'scale(' + zoom + ')';
+    mapEl.style.transformOrigin = 'top left';
+    document.getElementById('zoom-pct').textContent = Math.round(zoom * 100) + '%';
+  }
+  document.getElementById('zoom-in').addEventListener('click', function () { zoom = Math.min(1.6, zoom + 0.1); applyZoom(); });
+  document.getElementById('zoom-out').addEventListener('click', function () { zoom = Math.max(0.5, zoom - 0.1); applyZoom(); });
+  document.getElementById('zoom-reset').addEventListener('click', function () { zoom = 1; applyZoom(); });
+  document.getElementById('zoom-fit').addEventListener('click', function () {
+    var sc = document.getElementById('map-scroll');
+    zoom = Math.max(0.4, Math.min(1, sc.clientWidth / mapEl.scrollWidth));
+    applyZoom();
+  });
+  syncMajorBtn();
   syncVariants();
   render();
 })();
