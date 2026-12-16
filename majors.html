@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Course Sequence — All Engineering Majors</title>
+<title>My course sequence — Concordia Engineering</title>
 <meta name="description" content="Plan your Concordia engineering degree and track your credits, for every Gina Cody School major.">
 <link rel="stylesheet" href="majors.css">
 </head>
@@ -17,9 +17,7 @@
       <div class="brand"><span class="logo" aria-hidden="true">&#9135;</span>
         <div><strong>Course sequence</strong> <span class="beta">BETA</span>
           <div class="controls">
-            <label class="major-label">MAJOR
-              <select id="major-select" aria-label="Major"></select>
-            </label>
+            <div class="major-wrap"><span class="major-tag">MAJOR</span><button id="major-btn" aria-haspopup="true" aria-expanded="false"></button><div id="major-menu" hidden></div></div>
             <label class="major-label" id="variant-wrap" hidden>OPTION
               <select id="variant-select" aria-label="Option"></select>
             </label>
@@ -32,7 +30,7 @@
         <button id="courses-btn" aria-haspopup="true" aria-expanded="false">Courses &#9662;</button>
         <div id="courses-dropdown" hidden></div>
       </div>
-      <a class="soon" href="index.html">Industrial Engineering plan &rarr;</a>
+      <button class="timetable" disabled title="Timetable and teachers are coming soon">&#128274; Timetable &amp; teachers <span>Coming soon</span></button>
     </div>
     </div>
 
@@ -54,7 +52,7 @@
     </div>
     <p class="hint">Click a course to mark it in progress, click again for completed, once more to clear.</p>
 
-    <div id="map-scroll"><div id="map"></div></div>
+    <div class="map-frame"><div id="map-scroll"><div id="map"></div></div><div class="zoom"><button id="zoom-out" aria-label="Zoom out">&minus;</button><span id="zoom-pct">100%</span><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-fit">Fit</button><button id="zoom-reset">Reset</button></div></div>
     <div id="next-list" hidden></div>
   </section>
 
