@@ -1,0 +1,261 @@
+// All-majors course sequence page. Data: data/majors-data.js (window.MAJORS_DATA).
+// Standalone: does not read or write Industrial Engineering state (index/builder/progress).
+(function () {
+  'use strict';
+  var LS_KEY = 'majors-sequence-v1';
+  // Mohamed's already-completed foundation courses, seeded as completed in every major.
+  var SEEDED_DONE = ['MATH 203', 'MATH 204', 'MATH 205', 'CHEM 205', 'PHYS 204'];
+  var state = load();
+  var majorSel = document.getElementById('major-select');
+  var variantWrap = document.getElementById('variant-wrap');
+  var variantSel = document.getElementById('variant-select');
+  var mapEl = document.getElementById('map');
+  var nextEl = document.getElementById('next-list');
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function save() { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  function major() { return window.MAJORS_DATA.filter(function (m) { return m.id === state.major; })[0] || window.MAJORS_DATA[0]; }
+  function variant(m) {
+    var v = m.variants[state.variant || 0] || m.variants[0];
+    return v.aliasOf != null ? m.variants[v.aliasOf] : v;
+  }
+  function statusKey(m) { return m.id + ':' + (state.variant || 0); }
+  function statuses(m) {
+    state.status = state.status || {};
+    var k = statusKey(m);
+    if (!state.status[k]) {
+      state.status[k] = {};
+      SEEDED_DONE.forEach(function (c) { state.status[k][c] = 'done'; });
+    }
+    return state.status[k];
+  }
+
+  // course tuple: [code, title, credits, step, prereqGroups, coreqGroups]
+  function isAvailable(course, inProgram, st) {
+    if (st[course[0]]) return false;
+    return course[4].every(function (group) {
+      return group.some(function (code) {
+        return st[code] === 'done' || !inProgram[code]; // foundation/external prereqs don't block
+      });
+    });
+  }
+
+  function render() {
+    var m = major(), v = variant(m), st = statuses(m);
+    var inProgram = {};
+    v.courses.forEach(function (c) { inProgram[c[0]] = c; });
+    var counts = { done: 0, prog: 0, avail: 0, notyet: 0 };
+    var doneCredits = 0, progCredits = 0;
+    var availList = [], progList = [];
+
+    // columns by step
+    var steps = {};
+    v.courses.forEach(function (c) { (steps[c[3]] = steps[c[3]] || []).push(c); });
+    mapEl.innerHTML = '';
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'lines');
+    mapEl.appendChild(svg);
+    var cardEls = {};
+
+    Object.keys(steps).sort().forEach(function (step) {
+      var col = document.createElement('div');
+      col.className = 'col';
+      var h = document.createElement('h3');
+      h.textContent = step === '1' ? 'START' : 'STEP ' + step;
+      col.appendChild(h);
+      steps[step].forEach(function (c) {
+        var s = st[c[0]];
+        var avail = isAvailable(c, inProgram, st);
+        var cls = s === 'done' ? 'done' : s === 'prog' ? 'prog' : avail ? 'avail' : 'notyet';
+        counts[cls]++;
+        if (cls === 'done') doneCredits += c[2] || 0;
+        if (cls === 'prog') { progCredits += c[2] || 0; progList.push(c); }
+        if (cls === 'avail') availList.push(c);
+        var b = document.createElement('button');
+        b.className = 'course ' + cls;
+        b.title = c[0] + ' — ' + c[1] + (c[2] ? ' (' + c[2] + ' credits)' : '');
+        b.innerHTML = '';
+        var bold = document.createElement('b');
+        bold.textContent = (cls === 'done' ? '✓ ' : cls === 'prog' ? '◐ ' : cls === 'notyet' ? '🔒 ' : '') + c[0];
+        var span = document.createElement('span');
+        span.textContent = c[1];
+        b.appendChild(bold); b.appendChild(span);
+        b.addEventListener('click', function () {
+          var cur = st[c[0]];
+          if (!cur) st[c[0]] = 'prog';
+          else if (cur === 'prog') st[c[0]] = 'done';
+          else delete st[c[0]];
+          save(); render();
+        });
+        cardEls[c[0]] = b;
+        col.appendChild(b);
+      });
+      mapEl.appendChild(col);
+    });
+
+    // electives panel
+    var panel = document.createElement('div');
+    panel.className = 'col electives';
+    var ph = document.createElement('h3');
+    ph.textContent = 'ELECTIVES · CHOOSE LATER';
+    panel.appendChild(ph);
+    v.electives.forEach(function (g) {
+      var gh = document.createElement('h4');
+      gh.textContent = g.group;
+      panel.appendChild(gh);
+      if (!g.courses.length) {
+        var note = document.createElement('p');
+        note.className = 'note';
+        note.textContent = g.note || 'Course list not published in the source document.';
+        panel.appendChild(note);
+        return;
+      }
+      var grid = document.createElement('div');
+      grid.className = 'grid';
+      g.courses.forEach(function (c) {
+        var b = document.createElement('button');
+        var s = st[c[0]];
+        b.className = 'course ' + (s === 'done' ? 'done' : s === 'prog' ? 'prog' : 'avail');
+        b.title = c[0] + ' — ' + c[1] + (c[2] ? ' (' + c[2] + ' credits)' : '');
+        var bold = document.createElement('b'); bold.textContent = c[0];
+        var span = document.createElement('span'); span.textContent = c[1];
+        b.appendChild(bold); b.appendChild(span);
+        b.addEventListener('click', function () {
+          var cur = st[c[0]];
+          if (!cur) st[c[0]] = 'prog';
+          else if (cur === 'prog') st[c[0]] = 'done';
+          else delete st[c[0]];
+          save(); render();
+        });
+        grid.appendChild(b);
+      });
+      panel.appendChild(grid);
+      if (g.note) {
+        var n = document.createElement('p');
+        n.className = 'note'; n.textContent = g.note;
+        panel.appendChild(n);
+      }
+    });
+    mapEl.appendChild(panel);
+
+    // connector lines from prerequisites
+    requestAnimationFrame(function () {
+      var mapRect = mapEl.getBoundingClientRect();
+      svg.setAttribute('width', mapEl.scrollWidth);
+      svg.setAttribute('height', mapEl.scrollHeight);
+      v.courses.forEach(function (c) {
+        var to = cardEls[c[0]];
+        if (!to) return;
+        var tr = to.getBoundingClientRect();
+        c[4].forEach(function (group) {
+          group.forEach(function (code) {
+            var from = cardEls[code];
+            if (!from) return;
+            var fr = from.getBoundingClientRect();
+            var x1 = fr.right - mapRect.left, y1 = fr.top + fr.height / 2 - mapRect.top;
+            var x2 = tr.left - mapRect.left, y2 = tr.top + tr.height / 2 - mapRect.top;
+            var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', 'M' + x1 + ' ' + y1 + ' C ' + (x1 + 24) + ' ' + y1 + ', ' + (x2 - 24) + ' ' + y2 + ', ' + x2 + ' ' + y2);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', '#c9c2e8');
+            path.setAttribute('stroke-width', '1.2');
+            svg.appendChild(path);
+          });
+        });
+      });
+    });
+
+    // header stats + bars (bars show category totals; fill = overall completed share)
+    document.getElementById('credit-done').textContent = trim(doneCredits);
+    document.getElementById('credit-inprog').textContent = progCredits ? '+' + trim(progCredits) + ' in progress' : '';
+    document.getElementById('pct').textContent = Math.round(doneCredits / m.total * 100) + '%';
+    document.getElementById('n-done').textContent = counts.done;
+    document.getElementById('n-prog').textContent = counts.prog;
+    document.getElementById('n-avail').textContent = counts.avail;
+    document.getElementById('n-notyet').textContent = counts.notyet;
+    var bars = document.getElementById('bars');
+    bars.innerHTML = '';
+    m.bars.forEach(function (bar) {
+      var row = document.createElement('div');
+      row.className = 'bar-row';
+      row.innerHTML = '<span></span><div class="bar-track"><div class="bar-fill"></div></div><span class="bar-num"></span>';
+      row.children[0].textContent = bar[0];
+      row.querySelector('.bar-fill').style.width = Math.min(100, doneCredits / m.total * 100) + '%';
+      row.children[2].textContent = trim(bar[1]) + ' cr';
+      bars.appendChild(row);
+    });
+    document.getElementById('foot-note').textContent =
+      'Planning aid from the 2026-27 ' + m.name + ' course table. Confirm your plan with your program advisor before registering.';
+
+    // what to take next
+    nextEl.innerHTML = '';
+    function list(title, items) {
+      var h = document.createElement('h3'); h.textContent = title; nextEl.appendChild(h);
+      var ul = document.createElement('ul');
+      if (!items.length) { ul.innerHTML = '<li>Nothing here yet.</li>'; }
+      items.forEach(function (c) {
+        var li = document.createElement('li');
+        li.textContent = c[0] + ' — ' + c[1] + (c[2] ? ' (' + c[2] + ' credits)' : '');
+        ul.appendChild(li);
+      });
+      nextEl.appendChild(ul);
+    }
+    list('Available next term', availList);
+    list('In progress', progList);
+  }
+  function trim(n) { return (Math.round(n * 100) / 100).toString(); }
+
+  // dropdowns: Industrial first (links to its existing pages), then the seven majors
+  var ind = document.createElement('option');
+  ind.value = '__industrial';
+  ind.textContent = 'Industrial Engineering';
+  majorSel.appendChild(ind);
+  window.MAJORS_DATA.forEach(function (m) {
+    var o = document.createElement('option');
+    o.value = m.id; o.textContent = m.name;
+    majorSel.appendChild(o);
+  });
+  if (!state.major) state.major = window.MAJORS_DATA[0].id;
+  majorSel.value = state.major;
+  majorSel.addEventListener('change', function () {
+    if (majorSel.value === '__industrial') { window.location.href = 'progress.html'; return; }
+    state.major = majorSel.value;
+    state.variant = 0;
+    save(); syncVariants(); render();
+  });
+  function syncVariants() {
+    var m = major();
+    variantSel.innerHTML = '';
+    m.variants.forEach(function (v, i) {
+      var o = document.createElement('option');
+      o.value = i; o.textContent = v.name;
+      variantSel.appendChild(o);
+    });
+    variantWrap.hidden = m.variants.length < 2;
+    variantSel.value = state.variant || 0;
+  }
+  variantSel.addEventListener('change', function () {
+    state.variant = Number(variantSel.value);
+    save(); render();
+  });
+
+  var tabMap = document.getElementById('tab-map');
+  var tabNext = document.getElementById('tab-next');
+  tabMap.addEventListener('click', function () {
+    tabMap.setAttribute('aria-selected', 'true');
+    tabNext.setAttribute('aria-selected', 'false');
+    document.getElementById('map-scroll').hidden = false;
+    nextEl.hidden = true;
+  });
+  tabNext.addEventListener('click', function () {
+    tabNext.setAttribute('aria-selected', 'true');
+    tabMap.setAttribute('aria-selected', 'false');
+    document.getElementById('map-scroll').hidden = true;
+    nextEl.hidden = false;
+  });
+
+  syncVariants();
+  render();
+})();
