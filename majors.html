@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Course Sequence — All Engineering Majors</title>
+<meta name="description" content="Plan your Concordia engineering degree and track your credits, for every Gina Cody School major.">
+<link rel="stylesheet" href="majors.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>My course sequence</h1>
+  <p class="lede">Plan your degree and track your credits. Your sequence stays in this browser.</p>
+
+  <section class="card" aria-label="Course sequence">
+    <div class="head">
+      <div class="brand"><span class="logo" aria-hidden="true">&#9135;</span>
+        <div><strong>Course sequence</strong> <span class="beta">BETA</span>
+          <div class="controls">
+            <label class="major-label">MAJOR
+              <select id="major-select" aria-label="Major"></select>
+            </label>
+            <label class="major-label" id="variant-wrap" hidden>OPTION
+              <select id="variant-select" aria-label="Option"></select>
+            </label>
+            <span class="muted">2026-27 &middot; plan your degree, saved in this browser</span>
+          </div>
+        </div>
+      </div>
+      <a class="soon" href="index.html">Industrial Engineering plan &rarr;</a>
+    </div>
+
+    <div class="credits">
+      <div class="credit-total"><strong id="credit-done">0</strong><span>/ 120 credits</span><span class="inprog" id="credit-inprog"></span></div>
+      <div class="bars" id="bars"></div>
+      <div class="pct" id="pct">0%</div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button id="tab-map" role="tab" aria-selected="true">Prerequisite map</button>
+      <button id="tab-next" role="tab" aria-selected="false">What to take next</button>
+      <span class="legend">
+        <span><i class="dot done"></i>Completed <b id="n-done">0</b></span>
+        <span><i class="dot prog"></i>In progress <b id="n-prog">0</b></span>
+        <span><i class="dot avail"></i>Available next term <b id="n-avail">0</b></span>
+        <span><i class="dot notyet"></i>Not yet <b id="n-notyet">0</b></span>
+      </span>
+    </div>
+    <p class="hint">Click a course to mark it in progress, click again for completed, once more to clear.</p>
+
+    <div id="map-scroll"><div id="map"></div></div>
+    <div id="next-list" hidden></div>
+  </section>
+
+  <p class="foot" id="foot-note"></p>
+</main>
+<script src="data/majors-data.js"></script>
+<script src="majors.js"></script>
+</body>
+</html>
