@@ -256,6 +256,73 @@
     nextEl.hidden = false;
   });
 
+  // Courses dropdown: grouped by major; click switches to that major and highlights the course.
+  var coursesBtn = document.getElementById('courses-btn');
+  var coursesDrop = document.getElementById('courses-dropdown');
+  function buildCoursesMenu() {
+    coursesDrop.innerHTML = '';
+    var ih = document.createElement('h4');
+    ih.textContent = 'Industrial Engineering';
+    coursesDrop.appendChild(ih);
+    var il = document.createElement('div');
+    il.className = 'course-links';
+    var ib = document.createElement('button');
+    ib.textContent = 'Open Industrial plan';
+    ib.addEventListener('click', function () { window.location.href = 'progress.html'; });
+    il.appendChild(ib);
+    coursesDrop.appendChild(il);
+    window.MAJORS_DATA.forEach(function (m) {
+      var h = document.createElement('h4');
+      h.textContent = m.name;
+      coursesDrop.appendChild(h);
+      var list = document.createElement('div');
+      list.className = 'course-links';
+      var seen = {};
+      m.variants.forEach(function (v) {
+        var vv = v.aliasOf != null ? m.variants[v.aliasOf] : v;
+        (vv.courses || []).forEach(function (c) {
+          if (seen[c[0]]) return;
+          seen[c[0]] = true;
+          var b = document.createElement('button');
+          b.textContent = c[0];
+          b.title = c[0] + ' — ' + c[1];
+          b.addEventListener('click', function () {
+            state.major = m.id;
+            state.variant = 0;
+            save();
+            majorSel.value = m.id;
+            syncVariants();
+            render();
+            coursesDrop.hidden = true;
+            coursesBtn.setAttribute('aria-expanded', 'false');
+            var cards = mapEl.querySelectorAll('.course');
+            for (var i = 0; i < cards.length; i++) {
+              if (cards[i].title.indexOf(c[0] + ' —') === 0) {
+                cards[i].classList.add('highlight');
+                if (cards[i].scrollIntoView) cards[i].scrollIntoView({ block: 'center', inline: 'center' });
+                break;
+              }
+            }
+          });
+          list.appendChild(b);
+        });
+      });
+      coursesDrop.appendChild(list);
+    });
+  }
+  coursesBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    coursesDrop.hidden = !coursesDrop.hidden;
+    coursesBtn.setAttribute('aria-expanded', String(!coursesDrop.hidden));
+  });
+  document.addEventListener('click', function (e) {
+    if (!coursesDrop.hidden && !coursesDrop.contains(e.target)) {
+      coursesDrop.hidden = true;
+      coursesBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  buildCoursesMenu();
+
   syncVariants();
   render();
 })();
